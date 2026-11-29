@@ -1,5 +1,5 @@
-// Marea 77: guarda la app en el teléfono para que abra rápido y sin señal.
-const CACHE = 'marea77-v3';
+// Muelle 77: guarda la app en el teléfono para que abra rápido y sin señal.
+const CACHE = 'marea77-v4';
 const FILES = ['./', './index.html', './manifest.webmanifest',
   './img/hero_orilla.jpg', './img/orilla.jpg', './img/m77_mono_trim.png', './img/muelle77_icono_color-fondo-oscuro.png',
   './img/icon-192.png', './img/icon-512.png'];
