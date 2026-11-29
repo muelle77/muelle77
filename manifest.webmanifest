@@ -1,0 +1,17 @@
+{
+  "name": "Marea 77 · Muelle 77",
+  "short_name": "Marea 77",
+  "description": "Club de clientes del Muelle 77: junta sellos y gana premios.",
+  "lang": "es",
+  "start_url": "./#inicio",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#F5EBDA",
+  "theme_color": "#072E43",
+  "icons": [
+    { "src": "img/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "img/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "img/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
