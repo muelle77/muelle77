@@ -3508,8 +3508,8 @@ window.M77API = (function () {
     cliente('CDEMOCARLA', 'Carla Mena', '0981112233', '20/07/2001', 12);
     ag('Fichas', { id: 'LDEMO1', cliente_id: andrea.id, cantidad: 6, original: 6, creado: f(-19), vence: f(41), regalo: '', de: '', origen: 'story' });
     var px = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8/x8AAwMCAO+ip1sAAAAASUVORK5CYII=';
-    ag('Capturas', { id: 'KDEMO1', fecha: f(0), cliente_id: 'CDEMOCARLA', cliente: 'Carla Mena', accion: 'story', archivo_id: '', estado: 'PENDIENTE' });
-    ag('Capturas', { id: 'KDEMO2', fecha: f(0), cliente_id: 'CDEMOLUIS', cliente: 'Luis Ríos', accion: 'reel', archivo_id: '', estado: 'PENDIENTE' });
+    ag('Capturas', { id: 'KDEMO1', fecha: f(0), cliente_id: 'CDEMOCARLA', cliente: 'Carla Mena', accion: 'story', archivo_id: '', estado: 'PENDIENTE', usuario: 'carla.mena' });
+    ag('Capturas', { id: 'KDEMO2', fecha: f(0), cliente_id: 'CDEMOLUIS', cliente: 'Luis Ríos', accion: 'reel', archivo_id: '', estado: 'PENDIENTE', usuario: 'luis.rios', link: 'https://www.tiktok.com/@luis.rios/video/7312345678901234567' });
     ag('Regalos', { id: 'P7K2Q', fecha: f(-0.05), de_id: 'CDEMOCARLA', de_nombre: 'Carla Mena', de_celular: '0981112233', para_nombre: 'Pedro', para_celular: '0987650000', valor: 50, saldo: 0, mensaje: '', metodo: 'TRANSFERENCIA', estado: 'PENDIENTE' });
     _.bitacora_('Sistema', 'Demo', 'Datos de ejemplo creados');
     try { localStorage.setItem('marea77-v2', JSON.stringify({ t: andrea.token })); } catch (e) { }
@@ -3584,11 +3584,10 @@ window.M77S={"name":["Caballito de mar","Traje de buceo","Tanque de buceo","Boya
   // ways to earn fichas: everything that gives Muelle 77 free publicity. per: day | week | once | each
   function defaultEarn() {
     return [
-      { id: 'story', name: 'Historia etiquetando a @muelle77', f: 2, per: 'day', proof: true, how: 'Sube una historia en Instagram desde el Muelle, etiqueta a @muelle77 y envía la captura.' },
-      { id: 'reel', name: 'Reel o TikTok grabado en el Muelle', f: 5, per: 'week', proof: true, how: 'Publica un reel o TikTok grabado en el local con #Muelle77 y envía la captura.' },
-      { id: 'wa', name: 'Promo en tu estado de WhatsApp', f: 1, per: 'week', proof: true, how: 'Comparte la promo de Marea 77 en tu estado de WhatsApp y envía la captura.' },
-      { id: 'follow', name: 'Síguenos en Instagram y TikTok', f: 1, per: 'once', proof: true, how: 'Sigue a @muelle77 en Instagram y TikTok y envía la captura.' },
-      { id: 'invite', name: 'Amigo que se registra con tu código', f: 2, per: 'each', proof: false, how: 'Cuando un amigo se registra con tu código de Invitar, las fichas llegan solas.' }
+      { id: 'story', name: 'Historia etiquetando a @muelle77', f: 2, per: 'day', kind: 'ig', how: 'Sube una historia en Instagram desde el Muelle etiquetando a @muelle77. Escribe tu usuario y toca «Ya la subí»: el Muelle ve tu mención en Instagram y te suma las fichas.' },
+      { id: 'reel', name: 'Reel o TikTok grabado en el Muelle', f: 5, per: 'week', kind: 'ig', how: 'Publica un reel o TikTok grabado en el local etiquetando a @muelle77 y toca «Ya lo publiqué». El Muelle ve tu etiqueta y te suma las fichas.' },
+      { id: 'follow', name: 'Síguenos en Instagram y TikTok', f: 5, per: 'once', kind: 'staff', how: 'Sigue a @muelle77 en Instagram y TikTok y muéstraselo al mesero en el local. Él te suma las fichas en el momento.' },
+      { id: 'invite', name: 'Amigo que viene con tu código', f: 2, per: 'each', kind: 'auto', how: 'Cuando un amigo se registra con tu código y hace su primera compra, los dos ganan fichas.' }
     ];
   }
   var LEVELS;
@@ -4278,6 +4277,7 @@ window.M77S={"name":["Caballito de mar","Traje de buceo","Tanque de buceo","Boya
     box.innerHTML = '<div class="av" style="width:36px;height:36px;border-radius:50%;background:#DC795A;color:#fff;font:700 14px/36px DM Sans;text-align:center;flex:none">' + esc(c.name.charAt(0).toUpperCase()) + '</div>' +
       '<div class="nm">' + esc(c.name) + '<em>' + c.stamps + ' sellos · Nivel ' + c.lvl + ' ' + esc(c.lvlName) + (c.first ? ' · primera visita' + (S.cfg.firstDouble ? ' (doble)' : '') : '') + '</em>' +
       (c.bday ? '<em style="color:#B4553A;font-weight:700">Semana de cumpleaños: ' + esc(S.cfg.bday) + ' · <u data-act="bday-give" role="button" tabindex="0" style="cursor:pointer">Entregar</u></em>' : '') +
+      (c.follow ? '<em style="color:#072E43;font-weight:700">¿Ya nos sigue en Instagram y TikTok? Míralo en su teléfono · <u data-act="follow-give" role="button" tabindex="0" style="cursor:pointer;color:#DC795A">Dar +' + c.follow + ' fichas</u></em>' : '') +
       (c.prizes.length ? '<em style="color:#3E8E6E;font-weight:700">Premio por entregar: ' + c.prizes.map(function (p) { return esc(p.dish); }).join(', ') + ' (pide su código)</em>' : '') +
       '</div><div class="btn" data-act="inv-open" role="button" tabindex="0" style="height:40px;padding:0 14px;font-size:13px">+ Sello</div>';
   }
@@ -4303,6 +4303,10 @@ window.M77S={"name":["Caballito de mar","Traje de buceo","Tanque de buceo","Boya
       sheet('ov-qr', '<h2>Entrega el premio</h2><p class="t"><b>' + esc(r.premio.dish) + '</b> para ' + esc(r.premio.who) + ' (Nivel ' + r.premio.lvl + '). El código ya quedó usado.</p><div class="btn" data-act="close" role="button" tabindex="0">Listo</div>');
     });
   }
+  function followGive() {
+    if (!S.found) return;
+    callS('seguirDar', { celular: S.found.tel }).then(function (r) { if (!r.ok) return; S.found = r.cliente; renderPanel(); toast('+' + r.f + ' fichas para ' + esc(primer(r.cliente.name)) + ' por seguirnos.'); });
+  }
   function bdayGive() {
     if (!S.found) return;
     callS('cumpleEntregar', { celular: S.found.tel }).then(function (r) { if (!r.ok) return; S.found = r.cliente; renderPanel(); toast('Regalo de cumpleaños entregado: ' + esc(S.cfg.bday) + '.'); });
@@ -4317,7 +4321,7 @@ window.M77S={"name":["Caballito de mar","Traje de buceo","Tanque de buceo","Boya
       '<h3>NOMBRE</h3><input class="field" id="sn-name" maxlength="30" placeholder="Ejemplo: Daniela">' +
       '<h3>PIN DE 4 NÚMEROS</h3><input class="field" id="sn-pin" inputmode="numeric" maxlength="4" type="password" autocomplete="new-password">' +
       '<h3>ROL</h3><div class="osw pick" id="sn-rol"><div data-v="0" class="on">Mesero</div><div data-v="1">Socio</div></div>' +
-      '<p class="hint">Un socio puede cambiar ajustes, aprobar capturas y ver el control de premios.</p>' +
+      '<p class="hint">Un socio puede cambiar ajustes, aprobar publicaciones y ver el control de premios.</p>' +
       '<div class="err" id="sn-err" hidden style="margin-top:10px;font:600 12.5px DM Sans;color:#B4553A"></div>' +
       '<div class="btn" data-act="staff-save" role="button" tabindex="0">Agregar</div><div class="btn ghost" data-act="close" role="button" tabindex="0">Cancelar</div></div>');
   }
@@ -4400,8 +4404,8 @@ window.M77S={"name":["Caballito de mar","Traje de buceo","Tanque de buceo","Boya
     if (!box) { $('.tide', s).insertAdjacentHTML('afterend', '<div class="sh2 fh"><h3>Fichas Marea</h3></div><div class="fin"></div>'); box = $('.fin', s); }
     var n = S.fichas || 0, ts = turnState();
     var h = '<div class="ftop"><div class="t"><small>1 FICHA = 1 OPORTUNIDAD DE JUEGO</small><b>Juegos en el Muelle</b><span>' + (n ? nextExp() : 'Gánalas gratis compartiendo en tus redes.') + (giftedIn() ? ' ' + giftedIn() + ' te las regalaron.' : '') + '</span></div><div class="fc"><b>' + n + '</b><i>FICHAS</i></div></div>';
-    var SH = { story: 'Historia', reel: 'Reel', wa: 'Estado WA', follow: 'Síguenos', invite: 'Amigo' };
-    h += '<div class="earn2">' + S.cfg.earn.map(function (e) {
+    var SH = { story: 'Historia', reel: 'Reel/TikTok', follow: 'Síguenos', invite: 'Amigo' };
+    h += '<div class="earn2">' + S.cfg.earn.filter(function (e) { return !(e.per === 'once' && earnState(e) === 'done'); }).map(function (e) {
       var st = earnState(e);
       return '<div class="e2' + (st ? ' ' + st : '') + '" data-act="earn" data-id="' + e.id + '" role="button" tabindex="0" title="' + esc(e.name) + '"><div class="ei">' + line(st === 'done' ? P_CHECK : EICON[e.id] || P_PLUS, '#fff', 16, 2.1) + '</div><b>' + (st === 'done' ? 'Listo' : st === 'wait' ? 'Revisando' : '+' + e.f) + '</b><em>' + esc(SH[e.id] || e.name.split(' ')[0]) + '</em></div>';
     }).join('') + '</div>';
@@ -4421,9 +4425,9 @@ window.M77S={"name":["Caballito de mar","Traje de buceo","Tanque de buceo","Boya
   function openMyVid() {
     var mv = S.myVid; if (!mv) return;
     var u = vidUrl(mv.id) || mv.url;
-    sheet('ov-qr', '<h2>Tu video del turno</h2><p class="t">Descárgalo y súbelo como reel o TikTok etiquetando a <b>' + esc(S.cfg.ig) + '</b>. Luego envía la captura y ganas <b>+' + earnName('reel').f + ' fichas</b>.</p>' + vidBox(mv.id) +
+    sheet('ov-qr', '<h2>Tu video del turno</h2><p class="t">Descárgalo y súbelo como reel o TikTok etiquetando a <b>' + esc(S.cfg.ig) + '</b>. Luego toca «Ya lo publiqué» y ganas <b>+' + earnName('reel').f + ' fichas</b>.</p>' + vidBox(mv.id) +
       (u ? '<a class="btn ghost2" href="' + esc(u) + '" target="_blank" rel="noopener" style="display:flex;text-decoration:none">Ver y descargar video</a>' : '') +
-      '<div class="btn" data-act="earn" data-id="reel" role="button" tabindex="0">Ya lo publiqué: enviar captura</div><div class="btn ghost" data-act="close" role="button" tabindex="0">Después</div>');
+      '<div class="btn" data-act="earn" data-id="reel" role="button" tabindex="0">Ya lo publiqué</div><div class="btn ghost" data-act="close" role="button" tabindex="0">Después</div>');
   }
   // gifting: only to registered users, limited per month, received fichas can't be re-gifted, expiry is kept
   function giftedIn() { return S.giftedIn || 0; }
@@ -4457,44 +4461,32 @@ window.M77S={"name":["Caballito de mar","Traje de buceo","Tanque de buceo","Boya
       closeOv(); renderFin(); toast('Le regalaste ' + r.n + ' fichas a ' + esc(r.to) + '. Le llegan al abrir su app.');
     });
   }
-  // earn: the client sends a screenshot; an admin approves it from the panel (no waiter needed)
-  var PROOF = '';
+  // earn without screenshots: the client gives their @usuario once (the app remembers it) and taps one button;
+  // a socio checks the tag to @muelle77 on Instagram/TikTok. «Síguenos» is marked by the waiter at the local.
+  function igUrl() { return 'https://www.instagram.com/' + String(S.cfg.ig || '@muelle77').replace(/^@/, '') + '/'; }
   function openEarn(id) {
     var e = S.cfg.earn.filter(function (x) { return x.id === id; })[0]; if (!e) return;
-    var st = earnState(e);
-    if (st === 'wait') return toast('Tu captura está en revisión. Te sumamos las fichas apenas la aprueben.');
+    var st = earnState(e), kind = e.kind || (e.proof ? 'ig' : 'auto');
+    if (st === 'wait') return toast('Ya la estamos revisando. Te sumamos las fichas apenas la aprueben.');
     if (st === 'done') return toast(e.per === 'day' ? 'Ya ganaste esta hoy. Vuelve mañana.' : e.per === 'week' ? 'Ya ganaste esta semana. Vuelve la próxima.' : 'Ya ganaste estas fichas.');
-    if (!e.proof) return sheet('ov-qr', '<h2>' + esc(e.name) + '</h2><p class="t">' + esc(e.how) + '</p><div class="btn" data-go="invitar" role="button" tabindex="0">Invitar amigos</div><div class="btn ghost" data-act="close" role="button" tabindex="0">Cerrar</div>');
-    PROOF = '';
-    var o = sheet('ov-qr', '<div class="cfg"><h2>' + esc(e.name) + '</h2><p class="t">' + esc(e.how) + ' Ganas <b>' + e.f + ' ficha' + (e.f > 1 ? 's' : '') + '</b>.</p>' +
-      '<label class="ph-up" for="pf-file" id="pf-prev" style="height:220px"></label><input type="file" id="pf-file" accept="image/*" hidden>' +
-      '<p class="hint">El local revisa la captura y te suma las fichas. Si no se ve el post o la etiqueta, no cuenta.</p>' +
+    var tag = ' Ganas <b>' + e.f + ' ficha' + (e.f > 1 ? 's' : '') + '</b>.';
+    if (kind === 'auto') return sheet('ov-qr', '<h2>' + esc(e.name) + '</h2><p class="t">' + esc(e.how) + '</p><div class="btn" data-go="invitar" role="button" tabindex="0">Invitar amigos</div><div class="btn ghost" data-act="close" role="button" tabindex="0">Cerrar</div>');
+    if (kind === 'staff') return sheet('ov-qr', '<h2>' + esc(e.name) + '</h2><p class="t">' + esc(e.how) + tag + '</p>' +
+      '<a class="btn" href="' + esc(igUrl()) + '" target="_blank" rel="noopener" style="display:flex;text-decoration:none">Abrir ' + esc(S.cfg.ig) + ' en Instagram</a><div class="btn ghost" data-act="close" role="button" tabindex="0">Listo</div>');
+    var me = (S.user && S.user.ig) || '', reel = e.id === 'reel';
+    sheet('ov-qr', '<div class="cfg"><h2>' + esc(e.name) + '</h2><p class="t">' + esc(e.how) + tag + '</p>' +
+      '<h3>TU USUARIO DE ' + (reel ? 'INSTAGRAM O TIKTOK' : 'INSTAGRAM') + '</h3><input class="field" id="pf-user" autocapitalize="none" autocomplete="off" spellcheck="false" maxlength="40" placeholder="@tu.usuario" value="' + (me ? '@' + esc(me) : '') + '">' +
+      (reel ? '<h3>LINK DE TU PUBLICACIÓN (OPCIONAL)</h3><input class="field" id="pf-link" inputmode="url" autocapitalize="none" autocomplete="off" spellcheck="false" placeholder="Compartir → Copiar enlace">' : '') +
+      '<p class="hint">' + (me ? 'Tu usuario ya quedó guardado: solo toca el botón. ' : 'Lo escribes una sola vez; la app lo recuerda. ') + 'Si la ' + (reel ? 'publicación' : 'historia') + ' no etiqueta a ' + esc(S.cfg.ig) + ' o la borras antes de que la revisemos, no cuenta.</p>' +
       '<div class="err" id="pf-err" hidden style="margin-top:10px;font:600 12.5px DM Sans;color:#B4553A"></div>' +
-      '<div class="btn" data-act="proof" data-id="' + e.id + '" role="button" tabindex="0">Enviar captura</div><div class="btn ghost" data-act="close" role="button" tabindex="0">Después</div></div>');
-    function prev() { $('#pf-prev', o).innerHTML = PROOF ? '<img src="' + PROOF + '" alt="" style="object-fit:contain;background:#072E43"><span>Cambiar captura</span>' : '<div class="ph0">' + line(P_PLUS, '#6A7C86', 28, 2.4) + 'Captura de tu publicación</div><span>Subir captura</span>'; }
-    prev();
-    $('#pf-file', o).addEventListener('change', function () {
-      var f = this.files && this.files[0]; if (!f) return;
-      var rd = new FileReader();
-      rd.onload = function () {
-        var img = new Image();
-        img.onload = function () {
-          var k = Math.min(1, 640 / Math.max(img.width, img.height)), cv = document.createElement('canvas');
-          cv.width = Math.round(img.width * k); cv.height = Math.round(img.height * k);
-          cv.getContext('2d').drawImage(img, 0, 0, cv.width, cv.height);
-          PROOF = cv.toDataURL('image/jpeg', .72); prev();
-        };
-        img.src = rd.result;
-      };
-      rd.readAsDataURL(f);
-    });
+      '<div class="btn" data-act="proof" data-id="' + e.id + '" role="button" tabindex="0">' + (reel ? 'Ya lo publiqué' : 'Ya la subí') + '</div><div class="btn ghost" data-act="close" role="button" tabindex="0">Después</div></div>');
   }
   function sendProof(id) {
-    var er = $('#pf-err');
-    if (!PROOF) { er.textContent = 'Sube la captura de tu publicación.'; er.hidden = false; return; }
-    callC('capturaEnviar', { accion: id, img: PROOF }, { err: function (r) { er.textContent = r.error; er.hidden = false; return true; } }).then(function (r) {
+    var er = $('#pf-err'), u = (($('#pf-user') || {}).value || '').trim(), lk = (($('#pf-link') || {}).value || '').trim();
+    if (!/^@?[A-Za-z0-9._]{1,30}$/.test(u.replace(/^https?:\/\/(www\.)?instagram\.com\//i, '').replace(/\/.*$/, ''))) { er.textContent = 'Escribe tu usuario, por ejemplo @ana.paz'; er.hidden = false; return; }
+    callC('capturaEnviar', { accion: id, usuario: u, link: lk }, { err: function (r) { er.textContent = r.error; er.hidden = false; return true; } }).then(function (r) {
       if (!r.ok) return;
-      PROOF = ''; closeOv(); renderFin(); toast('¡Gracias! Te sumamos las fichas apenas revisemos tu captura.');
+      closeOv(); renderFin(); toast('¡Gracias! Apenas veamos tu etiqueta te sumamos las fichas.');
     });
   }
   function earnName(id) { var e = S.cfg.earn.filter(function (x) { return x.id === id; })[0]; return e || { name: id, f: 0 }; }
@@ -4680,16 +4672,16 @@ window.M77S={"name":["Caballito de mar","Traje de buceo","Tanque de buceo","Boya
   function renderProofs(s) {
     var box = $('.proofs', s), list = S.proofs || [];
     if (!box) { $('.dishes', s).insertAdjacentHTML('afterend', '<div class="c sec proofs"></div>'); box = $('.proofs', s); }
-    box.innerHTML = '<div class="h"><div class="h2" style="font-size:16px">Capturas por revisar</div><span class="chip c2" style="pointer-events:none">' + list.length + '</span></div>' +
-      '<p style="font:500 11.5px/1.4 DM Sans;color:#6A7C86;margin:0 0 4px">Revisa que se vea la publicación y la etiqueta a ' + esc(S.cfg.ig) + '. Al aprobar, las fichas llegan solas.</p>' +
+    box.innerHTML = '<div class="h"><div class="h2" style="font-size:16px">Publicaciones por revisar</div><span class="chip c2" style="pointer-events:none">' + list.length + '</span></div>' +
+      '<p style="font:500 11.5px/1.4 DM Sans;color:#6A7C86;margin:0 0 4px">Busca la etiqueta a ' + esc(S.cfg.ig) + ' en los mensajes y notificaciones de Instagram o TikTok. Toca el @ para abrir su perfil. Al aprobar, las fichas llegan solas.</p>' +
       (list.length ? list.map(function (x) {
         var e = earnName(x.act);
-        return '<div class="st"><div class="ig"' + (x.img ? ' data-act="pf-see" data-img="' + esc(x.img) + '" role="button" style="cursor:zoom-in;background:#072E43 url(' + x.img + ') center/cover"' : '') + '>' + (x.img ? '' : line(P_CAM, '#fff', 20, 2)) + '</div><div class="t">' + esc(x.who) + '<em>' + esc(e.name) + ' · +' + e.f + '</em></div><span class="sbt n" data-act="pf-no" data-id="' + esc(x.id) + '" role="button" tabindex="0" aria-label="Rechazar">' + line(P_X, '#DC795A', 18, 2.6) + '</span><span class="sbt y" data-act="pf-ok" data-id="' + esc(x.id) + '" role="button" tabindex="0" aria-label="Aprobar">' + line(P_CHECK, '#fff', 18, 2.8) + '</span></div>';
-      }).join('') : '<p style="font:500 13px DM Sans;color:#6A7C86;padding:6px 0">No hay capturas pendientes.</p>');
+        return '<div class="st"><div class="ig"' + (x.img ? ' data-act="pf-see" data-img="' + esc(x.img) + '" role="button" style="cursor:zoom-in;background:#072E43 url(' + x.img + ') center/cover"' : '') + '>' + (x.img ? '' : line(P_CAM, '#fff', 20, 2)) + '</div><div class="t">' + esc(x.who) + (x.user ? ' <a href="https://www.instagram.com/' + encodeURIComponent(x.user) + '/" target="_blank" rel="noopener" style="color:#DC795A;font-weight:700;text-decoration:none">@' + esc(x.user) + '</a>' : '') + '<em>' + esc(e.name) + ' · +' + e.f + (x.at ? ' · ' + esc(x.at.slice(8, 10) + '/' + x.at.slice(5, 7) + x.at.slice(10)) : '') + (x.link ? ' · <a href="' + esc(x.link) + '" target="_blank" rel="noopener" style="color:#DC795A;font-weight:700">ver link</a>' : '') + '</em></div><span class="sbt n" data-act="pf-no" data-id="' + esc(x.id) + '" role="button" tabindex="0" aria-label="Rechazar">' + line(P_X, '#DC795A', 18, 2.6) + '</span><span class="sbt y" data-act="pf-ok" data-id="' + esc(x.id) + '" role="button" tabindex="0" aria-label="Aprobar">' + line(P_CHECK, '#fff', 18, 2.8) + '</span></div>';
+      }).join('') : '<p style="font:500 13px DM Sans;color:#6A7C86;padding:6px 0">No hay publicaciones pendientes.</p>');
   }
   function judgeProof(id, ok) {
-    if (needSocio('aprobar capturas y dar fichas')) return;
-    callS('capturaRevisar', { id: id, ok: ok }).then(function (r) { if (r.ok) { renderPanel(); toast(ok ? '+' + r.f + ' fichas para ' + esc(r.who) + '.' : 'Captura rechazada. El cliente puede enviar otra.'); } });
+    if (needSocio('aprobar publicaciones y dar fichas')) return;
+    callS('capturaRevisar', { id: id, ok: ok }).then(function (r) { if (r.ok) { renderPanel(); toast(ok ? '+' + r.f + ' fichas para ' + esc(r.who) + '.' : 'Rechazada. El cliente puede volver a intentarlo.'); } });
   }
 
   /* Sala Marea: only in game hours, only inside the local (QR of the day), and ALL fichas are used at once */
@@ -4884,6 +4876,7 @@ window.M77S={"name":["Caballito de mar","Traje de buceo","Tanque de buceo","Boya
     if (act === 'win-close') return winClose();
     if (act === 'prize-go') return prizeGo(t.getAttribute('data-code'));
     if (act === 'bday-give') return bdayGive();
+    if (act === 'follow-give') return followGive();
     if (act === 'log-all') return openLogAll();
     if (act === 'staff-new') return needSocio('agregar personal') || openStaffNew();
     if (act === 'staff-save') return staffSave();
