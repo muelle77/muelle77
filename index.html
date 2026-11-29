@@ -439,6 +439,7 @@ a.tab{text-decoration:none}
 .fin .e2 .ei{width:32px;height:32px;margin:0 auto;border-radius:11px;display:flex;align-items:center;justify-content:center;background:linear-gradient(150deg,#FFB79B 0%,#E7835F 50%,#C95E3E 100%);border:1px solid rgba(255,255,255,.35)}
 .fin .e2 b{display:block;font:700 13px 'DM Sans';color:#F2A27E;margin-top:5px}
 .fin .e2 em{display:block;font:600 10px/1.15 'DM Sans';font-style:normal;color:#B7CAD4;margin-top:1px}
+.fin .e2 i{display:block;font:500 9px/1.15 'DM Sans';font-style:normal;color:#8FA9B7;margin-top:2px;white-space:nowrap}
 .fin .e2.done{opacity:.6}.fin .e2.done .ei{background:linear-gradient(150deg,#8FD3B0,#3E8E6E 60%,#2C6E54)}
 .fin .e2.done b{color:#8FD3B0}.fin .e2.wait .ei{background:rgba(255,240,216,.2)}
 .fin .salast{margin-top:10px}
@@ -4397,6 +4398,9 @@ window.M77S={"name":["Caballito de mar","Traje de buceo","Tanque de buceo","Boya
     var p = S.cfg.play, all = p.days.length === 7;
     return (all ? 'Todos los días' : p.days.slice().sort().map(function (d) { return DAYN[d].slice(0, 3); }).join(', ')) + ' de ' + p.from + ' a ' + p.to;
   }
+  // how often each one pays, shown on the tile and in its sheet so nobody misunderstands
+  function perTxt(e) { return { day: '1 al día', week: '1 por semana', once: '1 sola vez', each: 'por cada amigo' }[e.per] || ''; }
+  function perLong(e) { return { day: 'Vale 1 vez al día (máximo 7 por semana).', week: 'Vale 1 vez por semana.', once: 'Vale 1 sola vez.', each: 'Vale por cada amigo que venga.' }[e.per] || ''; }
   function earnState(e) { return (S.earnSt || {})[e.id] || ''; }
   function renderFin() {
     expire();
@@ -4407,7 +4411,7 @@ window.M77S={"name":["Caballito de mar","Traje de buceo","Tanque de buceo","Boya
     var SH = { story: 'Historia', reel: 'Reel/TikTok', follow: 'Síguenos', invite: 'Amigo' };
     h += '<div class="earn2">' + S.cfg.earn.filter(function (e) { return !(e.per === 'once' && earnState(e) === 'done'); }).map(function (e) {
       var st = earnState(e);
-      return '<div class="e2' + (st ? ' ' + st : '') + '" data-act="earn" data-id="' + e.id + '" role="button" tabindex="0" title="' + esc(e.name) + '"><div class="ei">' + line(st === 'done' ? P_CHECK : EICON[e.id] || P_PLUS, '#fff', 16, 2.1) + '</div><b>' + (st === 'done' ? 'Listo' : st === 'wait' ? 'Revisando' : '+' + e.f) + '</b><em>' + esc(SH[e.id] || e.name.split(' ')[0]) + '</em></div>';
+      return '<div class="e2' + (st ? ' ' + st : '') + '" data-act="earn" data-id="' + e.id + '" role="button" tabindex="0" title="' + esc(e.name) + '"><div class="ei">' + line(st === 'done' ? P_CHECK : EICON[e.id] || P_PLUS, '#fff', 16, 2.1) + '</div><b>' + (st === 'done' ? 'Listo' : st === 'wait' ? 'Revisando' : '+' + e.f) + '</b><em>' + esc(SH[e.id] || e.name.split(' ')[0]) + '</em><i>' + perTxt(e) + '</i></div>';
     }).join('') + '</div>';
     var fc = S.fcode ? S.fcode.code : '';
     if (fc && !ts) h += '<div class="fcode" data-act="play" role="button" tabindex="0"><small>TU CÓDIGO PARA JUGAR</small><b>' + fc + '</b><span>Dáselo al cajero. Cuando lo registre, sale como canjeado y te da tu turno.</span></div>';
@@ -4469,8 +4473,8 @@ window.M77S={"name":["Caballito de mar","Traje de buceo","Tanque de buceo","Boya
     var st = earnState(e), kind = e.kind || (e.proof ? 'ig' : 'auto');
     if (st === 'wait') return toast('Ya la estamos revisando. Te sumamos las fichas apenas la aprueben.');
     if (st === 'done') return toast(e.per === 'day' ? 'Ya ganaste esta hoy. Vuelve mañana.' : e.per === 'week' ? 'Ya ganaste esta semana. Vuelve la próxima.' : 'Ya ganaste estas fichas.');
-    var tag = ' Ganas <b>' + e.f + ' ficha' + (e.f > 1 ? 's' : '') + '</b>.';
-    if (kind === 'auto') return sheet('ov-qr', '<h2>' + esc(e.name) + '</h2><p class="t">' + esc(e.how) + '</p><div class="btn" data-go="invitar" role="button" tabindex="0">Invitar amigos</div><div class="btn ghost" data-act="close" role="button" tabindex="0">Cerrar</div>');
+    var tag = ' Ganas <b>' + e.f + ' ficha' + (e.f > 1 ? 's' : '') + '</b>. <b>' + perLong(e) + '</b>';
+    if (kind === 'auto') return sheet('ov-qr', '<h2>' + esc(e.name) + '</h2><p class="t">' + esc(e.how) + ' <b>' + perLong(e) + '</b></p><div class="btn" data-go="invitar" role="button" tabindex="0">Invitar amigos</div><div class="btn ghost" data-act="close" role="button" tabindex="0">Cerrar</div>');
     if (kind === 'staff') return sheet('ov-qr', '<h2>' + esc(e.name) + '</h2><p class="t">' + esc(e.how) + tag + '</p>' +
       '<a class="btn" href="' + esc(igUrl()) + '" target="_blank" rel="noopener" style="display:flex;text-decoration:none">Abrir ' + esc(S.cfg.ig) + ' en Instagram</a><div class="btn ghost" data-act="close" role="button" tabindex="0">Listo</div>');
     var me = (S.user && S.user.ig) || '', reel = e.id === 'reel';
