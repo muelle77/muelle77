@@ -4117,8 +4117,8 @@ var M77LOGO = {
   function openLogin() {
     var o = sheet('ov-login', '<h2>Panel del local</h2><p class="t">Cada socio y mesero entra con lo suyo, y todo queda registrado con su nombre.</p>' +
       '<p class="flab" style="margin-top:16px">¿QUIÉN ENTRA?</p><div class="osw pick" id="lg-who"><div class="on" style="font-size:12.5px">Cargando…</div></div>' +
-      '<div id="lg-pin"><div class="pin">' + [1, 2, 3, 4].map(function (i) { return '<input id="pin' + i + '" inputmode="numeric" maxlength="1" type="password" autocomplete="off" aria-label="Dígito ' + i + ' del PIN">'; }).join('') + '</div></div>' +
-      '<div id="lg-pwb" hidden><label class="flab" for="lg-pw" style="margin-top:14px;display:block">TU CLAVE DE SOCIO</label><input class="field" id="lg-pw" type="password" autocomplete="current-password" maxlength="64"><p class="hint" style="font:500 11.5px/1.4 DM Sans;color:#6A7C86;margin:6px 4px 0">¿Primera vez con clave? Escribe tu PIN de siempre: la app te pide crear tu clave nueva.</p></div>' +
+      '<div id="lg-pin"><div class="pin">' + [1, 2, 3, 4].map(function (i) { return '<input id="pin' + i + '" inputmode="numeric" maxlength="1" type="password" autocomplete="off" aria-label="Dígito ' + i + ' del PIN">'; }).join('') + '</div><p style="margin:8px 4px 0;text-align:center"><u data-act="olvide" role="button" tabindex="0" style="cursor:pointer;font:700 12.5px DM Sans;color:#DC795A">¿Olvidaste tu PIN?</u></p></div>' +
+      '<div id="lg-pwb" hidden><label class="flab" for="lg-pw" style="margin-top:14px;display:block">TU CLAVE DE SOCIO</label><input class="field" id="lg-pw" type="password" autocomplete="current-password" maxlength="64"><p class="hint" style="font:500 11.5px/1.4 DM Sans;color:#6A7C86;margin:6px 4px 0">¿Primera vez con clave? Escribe tu PIN de siempre: la app te pide crear tu clave nueva.</p><p style="margin:8px 4px 0"><u data-act="olvide" role="button" tabindex="0" style="cursor:pointer;font:700 12.5px DM Sans;color:#DC795A">¿Olvidaste tu clave?</u></p></div>' +
       (M77API.demo ? '<p class="t" style="text-align:center;font-size:12px">Demo: Fabricio 1234 la primera vez (luego te pide clave nueva y 2 pasos) · Juan 1111 · María 2222</p>' : '') +
       '<div class="err" id="lg-err" hidden style="margin-top:6px;text-align:center;font:600 12.5px DM Sans;color:#B4553A"></div>' +
       '<div class="btn" data-act="login" role="button" tabindex="0">Entrar</div><div class="btn ghost" data-act="close" role="button" tabindex="0">Cancelar</div>');
@@ -4141,6 +4141,28 @@ var M77LOGO = {
       mode();
     });
     setTimeout(function () { pins[0].focus(); }, 300);
+  }
+  function olvide() {
+    var w = $('#lg-who .on[data-v]'), er = $('#lg-err'); if (!w) return;
+    var id = w.getAttribute('data-v'), nombre = w.childNodes[0].textContent;
+    req('staffOlvide', { id: id }, { err: function (r) { er.textContent = r.error; er.hidden = false; return true; } }).then(function (r) {
+      if (!r.ok) return;
+      var so = r.socio !== false, q = so ? 'clave' : 'PIN', pin = so ? '' : ' inputmode="numeric" maxlength="4"';
+      var o = sheet('ov-login', '<div class="cfg"><h2>Cambia tu ' + q + '</h2><p class="t">' + esc(nombre) + ', ' + (so ? 'te enviamos un código de 6 números a <b>' + esc(r.a) + '</b>.' : 'enviamos un código de 6 números al correo de los socios. Pídele a un socio que te lo dé en persona.') + ' Vence en 15 minutos.</p>' +
+        '<label class="mini" for="ol-c">Código de 6 números</label><input class="field" id="ol-c" inputmode="numeric" maxlength="6" autocomplete="one-time-code">' +
+        '<label class="mini" for="ol-p1" style="margin-top:8px;display:block">' + (so ? 'Clave nueva (8 o más, con letras y números)' : 'PIN nuevo (4 números)') + '</label><input class="field" id="ol-p1" type="password" autocomplete="new-password"' + (so ? ' maxlength="64"' : pin) + '>' +
+        '<label class="mini" for="ol-p2" style="margin-top:8px;display:block">Repite ' + (so ? 'la clave nueva' : 'el PIN nuevo') + '</label><input class="field" id="ol-p2" type="password" autocomplete="new-password"' + (so ? ' maxlength="64"' : pin) + '>' +
+        (so ? '<p class="hint">Después entras con tu clave nueva y el código de Google Authenticator.</p>' : '') + errBox('ol-err') +
+        '<div class="btn" data-act="olvide-go" data-id="' + esc(id) + '" role="button" tabindex="0">Cambiar ' + q + '</div><div class="btn ghost" data-act="close" role="button" tabindex="0">Cancelar</div></div>');
+      setTimeout(function () { $('#ol-c', o).focus(); }, 300);
+    });
+  }
+  function olvideGo(id) {
+    var e = $('#ol-err'), p1 = $('#ol-p1').value;
+    if (p1 !== $('#ol-p2').value) { e.textContent = 'Lo que escribiste en los dos recuadros no es igual.'; e.hidden = false; return; }
+    req('staffOlvideCambiar', { id: id, codigo: $('#ol-c').value, clave: p1 }, { err: showErr('ol-err') }).then(function (r) {
+      if (!r.ok) return; openLogin(); toast('Listo. Ahora entra con lo nuevo.');
+    });
   }
   function doLogin() {
     var w = $('#lg-who .on[data-v]'), er = $('#lg-err');
@@ -4412,6 +4434,7 @@ var M77LOGO = {
     var o = sheet('ov-qr', '<div class="cfg"><h2>Ya tengo cuenta</h2><p class="t">Entra con tu celular y tu fecha de nacimiento. Tus sellos y fichas te esperan.</p>' +
       '<h3>TU CELULAR</h3><input class="field" id="rc-tel" inputmode="numeric" maxlength="10" placeholder="0991234567">' +
       '<h3>FECHA DE NACIMIENTO</h3><input class="field" id="rc-nac" inputmode="numeric" maxlength="10" placeholder="dd/mm/aaaa">' +
+      '<p class="hint">No necesitas clave: entras con tu celular y tu fecha de nacimiento. ¿Cambiaste de número? Pide en caja que lo actualicen y entra con el nuevo.</p>' +
       '<div class="err" id="rc-err" hidden style="margin-top:10px;font:600 12.5px DM Sans;color:#B4553A"></div>' +
       '<div class="btn" data-act="recover-go" role="button" tabindex="0">Entrar</div><div class="btn ghost" data-act="close" role="button" tabindex="0">Cancelar</div></div>');
     var nac = $('#rc-nac', o);
@@ -5725,6 +5748,8 @@ var M77LOGO = {
     var act = t.getAttribute('data-act'), to = t.getAttribute('data-go');
     if (act === 'close' || t.classList.contains('dim')) return closeOv();
     if (act === 'login') return doLogin();
+    if (act === 'olvide') return olvide();
+    if (act === 'olvide-go') return olvideGo(t.getAttribute('data-id'));
     if (act === 'cpush-on') return cpushOn();
     if (act === 'cpush-off') return cpushOff();
     if (act === 'rules') return openRules();
