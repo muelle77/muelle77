@@ -84,6 +84,8 @@ body{font-family:'DM Sans',system-ui,sans-serif;color:#072E43;-webkit-tap-highli
 [hidden]{display:none!important}
 #stage{display:flex;justify-content:center;min-height:100vh}
 #app{position:relative;width:390px;zoom:var(--z,1);background:#F5EBDA;box-shadow:0 0 60px rgba(7,46,67,.12)}
+/* apps del personal y de socios: fondo de playa detrás de la entrada */
+#app.entrar{min-height:100vh;background:#072E43 url(img/hero_orilla.jpg) center top/cover}
 .scr{position:relative;width:390px;min-height:var(--h);overflow:hidden;background:#F5EBDA}
 .flab{display:block}
 a.tab{text-decoration:none}
@@ -891,47 +893,6 @@ body.locked #stage{visibility:hidden}
 #s-cumple .qrw li{display:flex;gap:8px;align-items:flex-start;font:600 12.5px/1.35 'DM Sans';margin-bottom:10px}
 #s-cumple .qrw li .nn{width:22px;height:22px;flex:none;border-radius:50%;background:var(--coral);color:#fff;font:700 11px/22px 'DM Sans';text-align:center}
 #s-cumple .val{font:500 12px 'DM Sans';color:var(--mute);text-align:center;margin-top:12px}
-/* panel */
-#s-panel{background:#F5EBDA}
-#s-panel .hd{display:flex;align-items:center;gap:10px;height:56px}
-#s-panel .hd .who{flex:1}
-#s-panel .hd .who small{font:700 10.5px 'DM Sans';letter-spacing:1.3px;color:var(--mute)}
-#s-panel .hd .who b{display:block;font:600 22px 'Josefin Sans'}
-#s-panel .sell{margin-top:12px;padding:16px}
-#s-panel .sell .row{display:flex;gap:10px;margin-top:10px}
-#s-panel .sell .field{flex:1;background:#FFF8EC;height:52px;font-size:16px;gap:10px}
-#s-panel .sell .btn{height:52px;padding:0 16px;font-size:14px;border-radius:18px}
-#s-panel .found{display:flex;align-items:center;gap:10px;margin-top:12px;padding:10px 12px;border-radius:16px;background:#FFF8EC;color:var(--ink)}
-#s-panel .found .nm{flex:1;font:700 13.5px 'DM Sans'}
-#s-panel .found .nm em{display:block;font:500 11.5px 'DM Sans';font-style:normal;color:var(--mute)}
-#s-panel .kp{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px}
-#s-panel .k{padding:10px 8px;text-align:left;height:86px}
-#s-panel .k b{display:block;font:700 22px 'DM Sans';margin-top:4px}
-#s-panel .k small{font:600 10.5px/1.2 'DM Sans';color:var(--mute)}
-#s-panel .sec{margin-top:12px;padding:14px}
-#s-panel .sec .h{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
-#s-panel .pa{display:flex;gap:10px;align-items:center;padding:8px 0}
-#s-panel .pa .th{width:54px;height:54px;border-radius:14px;overflow:hidden;flex:none}
-#s-panel .pa div.t{flex:1;font:700 13px 'DM Sans'}
-#s-panel .pa div.t em{display:block;font:500 11px 'DM Sans';font-style:normal;color:var(--mute)}
-#s-panel .ok,#s-panel .no{width:38px;height:38px;border-radius:12px;display:flex;align-items:center;justify-content:center}
-#s-panel .ok{background:linear-gradient(180deg,#46A77F,#2F8A65)}
-#s-panel .no{background:rgba(220,121,90,.15)}
-#s-panel .w{display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid rgba(200,170,120,.25)}
-#s-panel .w:first-of-type{border:0}
-#s-panel .w .av{width:34px;height:34px;border-radius:50%;color:#fff;font:700 13px/34px 'DM Sans';text-align:center}
-#s-panel .w .nm{flex:1;font:700 13px 'DM Sans'}
-#s-panel .w .nm em{display:block;font:500 11px 'DM Sans';font-style:normal;color:var(--mute)}
-#s-panel .tg{flex:none;width:46px;height:28px;border-radius:14px;position:relative;background:#3E8E6E}
-#s-panel .tg:after{content:"";position:absolute;top:3px;right:3px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 2px 4px rgba(0,0,0,.25)}
-#s-panel .tg.off{background:#CDBDA3}
-#s-panel .tg.off:after{right:auto;left:3px}
-#s-panel .lg{display:flex;gap:10px;padding:7px 0;font:500 12px/1.35 'DM Sans'}
-#s-panel .lg .tm{font:700 11px 'DM Sans';color:var(--mute);width:38px;flex:none;padding-top:1px}
-#s-panel .lg b{font-weight:700}
-.adtabs{position:absolute;left:14px;right:14px;bottom:20px;height:70px;border-radius:28px;background:rgba(255,252,244,.94);border:1px solid #fff;display:flex;justify-content:space-around;align-items:center;z-index:55;box-shadow:0 18px 30px -12px rgba(7,46,67,.35),0 2px 8px rgba(7,46,67,.08)}
-.adtabs div{display:flex;flex-direction:column;align-items:center;gap:3px;color:#7E8E96;font:600 10.5px 'DM Sans';width:64px;padding:7px 0;border-radius:18px}
-.adtabs .on{color:#FFF0D8;background:linear-gradient(180deg,#164B66,#072E43);box-shadow:0 8px 14px -6px rgba(7,46,67,.7)}
 /* aviso overlay */
 #ov-aviso .dim{position:absolute;inset:0;z-index:20;background:rgba(7,46,67,.42);backdrop-filter:blur(3px)}
 #ov-aviso .push{position:absolute;left:12px;right:12px;top:56px;z-index:30;padding:12px 14px;border-radius:22px;background:rgba(255,252,244,.88);backdrop-filter:blur(14px);box-shadow:0 14px 30px -10px rgba(0,0,0,.45);display:flex;gap:11px;align-items:flex-start}
@@ -1264,17 +1225,7 @@ body.locked #stage{visibility:hidden}
  <div class="c qrw"><div class="q"><svg width="120" height="120" viewBox="0 0 120 120"><rect x="0.4" y="38.8" width="4.0" height="4.0" rx="1.44" fill="#072E43"/><rect x="0.4" y="53.199999999999996" width="4.0" height="4.0" rx="1.44" fill="#072E43"/><rect x="0.4" y="67.60000000000001" width="4.0" height="4.0" rx="1.44" fill="#072E43"/><rect x="5.2" y="43.599999999999994" width="4.0" height="4.0" rx="1.44" fill="#072E43"/><rect x="5.2" y="48.4" width="4.0" height="4.0" rx="1.44" fill="#072E43"/><rect x="5.2" y="53.199999999999996" width="4.0" height="4.0" rx="1.44" fill="#072E43"/><rect x="5.2" y="67.60000000000001" width="4.0" height="4.0" rx="1.44" fill="#072E43"/><rect x="10.0" y="48.4" width="4.0" height="4.0" rx="1.44" fill="#072E43"/><rect x="10.0" y="53.199999999999996" width="4.0" height="4.0" rx="1.44" fill="#072E43"/><rect x="10.0" y="62.8" width="4.0" height="4.0" rx="1.44" fill="#072E43"/><rect x="10.0" y="67.60000000000001" width="4.0" height="4.0" rx="1.44" fill="#072E43"/><rect x="10.0" y="72.4" width="4.0" height="4.0" rx="1.44" fill="#072E43"/><rect x="10.0" y="77.2" width="4.0" height="4.0" rx="1.44" fill="#072E43"/><rect x="14.799999999999999" y="38.8" width="4.0" height="4.0" rx="1.44" fill="#072E43"/><rect x="14.799999999999999" y="43.599999999999994" width="4.0" height="4.0" rx="1.44" fill="#072E43"/><rect x="14.799999999999999" y="72.4" width="4.0" height="4.0" rx="1.44" fill="#072E43"/><rect x="14.799999999999999" y="77.2" width="4.0" height="4.0" rx="1.44" fill="#072E43"/><rect x="19.599999999999998" y="57.99999999999999" width="4.0" height="4.0" rx="1.44" fill="#072E43"/><rect x="19.599999999999998" y="62.8" width="4.0" height="4.0" rx="1.44" fill="#072E43"/><rect x="19.599999999999998" y="67.60000000000001" width="4.0" height="4.0" rx="1.44" fill="#072E43"/><rect x="19.599999999999998" y="72.4" width="4.0" height="4.0" rx="1.44" fill="#072E43"/><rect x="24.4" y="38.8" width="4.0" height="4.0" rx="1.44" fill="#072E43"/><rect x="24.4" y="48.4" width="4.0" height="4.0" rx="1.44" fill="#072E43"/><rect x="24.4" y="62.8" width="4.0" height="4.0" rx="1.44" fill="#072E43"/><rect x="24.4" y="67.60000000000001" width="4.0" height="4.0" rx="1.44" fill="#072E43"/><rect x="24.4" y="77.2" width="4.0" height="4.0" rx="1.44" fill="#072E43"/><rect x="29.199999999999996" y="43.599999999999994" width="4.0" height="4.0" rx="1.44" fill="#072E43"/><rect x="29.199999999999996" y="48.4" width="4.0" height="4.0" rx="1.44" fill="#072E43"/><rect x="29.199999999999996" y="62.8" width="4.0" height="4.0" rx="1.44" fill="#072E43"/><rect x="29.199999999999996" y="67.60000000000001" width="4.0" height="4.0" rx="1.44" fill="#072E43"/><rect x="29.199999999999996" y="72.4" width="4.0" height="4.0" rx="1.44" fill="#072E43"/><rect x="34.0" y="43.599999999999994" width="4.0" height="4.0" rx="1.44" fill="#072E43"/><rect x="34.0" y="48.4" width="4.0" height="4.0" rx="1.44" fill="#072E43"/><rect x="34.0" y="53.199999999999996" width="4.0" height="4.0" rx="1.44" fill="#072E43"/><rect x="34.0" y="57.99999999999999" width="4.0" height="4.0" rx="1.44" fill="#072E43"/><rect x="34.0" y="67.60000000000001" width="4.0" height="4.0" rx="1.44" fill="#072E43"/><rect x="34.0" y="77.2" width="4.0" height="4.0" rx="1.44" fill="#072E43"/><rect x="38.8" y="0.4" width="4.0" height="4.0" rx="1.44" fill="#072E43"/><rect x="38.8" y="10.0" width="4.0" height="4.0" rx="1.44" fill="#072E43"/><rect x="38.8" y="19.599999999999998" width="4.0" height="4.0" rx="1.44" fill="#072E43"/><rect x="38.8" y="24.4" width="4.0" height="4.0" rx="1.44" fill="#072E43"/><rect x="38.8" y="29.199999999999996" width="4.0" height="4.0" rx="1.44" fill="#072E43"/><rect x="38.8" y="34.0" width="4.0" height="4.0" rx="1.44" fill="#072E43"/><rect x="38.8" y="48.4" width="4.0" height="4.0" rx="1.44" fill="#072E43"/><rect x="38.8" y="57.99999999999999" width="4.0" height="4.0" rx="1.44" fill="#072E43"/><rect x="38.8" y="62.8" width="4.0" height="4.0" rx="1.44" fill="#072E43"/><rect x="38.8" y="77.2" width="4.0" height="4.0" rx="1.44" fill="#072E43"/><rect x="38.8" y="86.8" width="4.0" height="4.0" rx="1.44" fill="#072E43"/><rect x="38.8" y="91.60000000000001" width="4.0" height="4.0" rx="1.44" fill="#072E43"/><rect x="38.8" y="101.2" width="4.0" height="4.0" rx="1.44" fill="#072E43"/><rect x="38.8" y="106.0" width="4.0" height="4.0" rx="1.44" fill="#072E43"/><rect x="38.8" y="110.8" width="4.0" height="4.0" rx="1.44" fill="#072E43"/><rect x="38.8" y="115.6" width="4.0" height="4.0" rx="1.44" fill="#072E43"/><rect x="43.599999999999994" y="5.2" width="4.0" height="4.0" rx="1.44" fill="#072E43"/><rect x="43.599999999999994" y="14.799999999999999" width="4.0" height="4.0" rx="1.44" fill="#072E43"/><rect x="43.599999999999994" y="19.599999999999998" width="4.0" height="4.0" rx="1.44" fill="#072E43"/><rect x="43.599999999999994" y="43.599999999999994" width="4.0" height="4.0" rx="1.44" fill="#072E43"/><rect x="43.599999999999994" y="48.4" width="4.0" height="4.0" rx="1.44" fill="#072E43"/><rect x="43.599999999999994" y="62.8" width="4.0" height="4.0" rx="1.44" fill="#072E43"/><rect x="43.599999999999994" y="67.60000000000001" width="4.0" height="4.0" rx="1.44" fill="#072E43"/><rect x="43.599999999999994" y="82.0" width="4.0" height="4.0" rx="1.44" fill="#072E43"/><rect x="43.599999999999994" y="101.2" width="4.0" height="4.0" rx="1.44" fill="#072E43"/><rect x="43.599999999999994" y="106.0" width="4.0" height="4.0" rx="1.44" fill="#072E43"/><rect x="43.599999999999994" y="110.8" width="4.0" height="4.0" rx="1.44" fill="#072E43"/><rect x="48.4" y="0.4" width="4.0" height="4.0" rx="1.44" fill="#072E43"/><rect x="48.4" y="10.0" width="4.0" height="4.0" rx="1.44" fill="#072E43"/><rect x="48.4" y="24.4" width="4.0" height="4.0" rx="1.44" fill="#072E43"/><rect x="48.4" y="29.199999999999996" width="4.0" height="4.0" rx="1.44" fill="#072E43"/><rect x="48.4" y="38.8" width="4.0" height="4.0" rx="1.44" fill="#072E43"/><rect x="48.4" y="43.599999999999994" width="4.0" height="4.0" rx="1.44" fill="#072E43"/><rect x="48.4" y="62.8" width="4.0" height="4.0" rx="1.44" fill="#072E43"/><rect x="48.4" y="72.4" width="4.0" height="4.0" rx="1.44" fill="#072E43"/><rect x="48.4" y="77.2" width="4.0" height="4.0" rx="1.44" fill="#072E43"/><rect x="48.4" y="82.0" width="4.0" height="4.0" rx="1.44" fill="#072E43"/><rect x="48.4" y="86.8" width="4.0" height="4.0" rx="1.44" fill="#072E43"/><rect x="48.4" y="91.60000000000001" width="4.0" height="4.0" rx="1.44" fill="#072E43"/><rect x="48.4" y="96.4" width="4.0" height="4.0" rx="1.44" fill="#072E43"/><rect x="48.4" y="101.2" width="4.0" height="4.0" rx="1.44" fill="#072E43"/><rect x="48.4" y="110.8" width="4.0" height="4.0" rx="1.44" fill="#072E43"/><rect x="48.4" y="115.6" width="4.0" height="4.0" rx="1.44" fill="#072E43"/><rect x="53.199999999999996" y="24.4" width="4.0" height="4.0" rx="1.44" fill="#072E43"/><rect x="53.199999999999996" y="29.199999999999996" width="4.0" height="4.0" rx="1.44" fill="#072E43"/><rect x="53.199999999999996" y="34.0" width="4.0" height="4.0" rx="1.44" fill="#072E43"/><rect x="53.199999999999996" y="53.199999999999996" width="4.0" height="4.0" rx="1.44" fill="#072E43"/><rect x="53.199999999999996" y="72.4" width="4.0" height="4.0" rx="1.44" fill="#072E43"/><rect x="53.199999999999996" y="82.0" width="4.0" height="4.0" rx="1.44" fill="#072E43"/><rect x="57.99999999999999" y="0.4" width="4.0" height="4.0" rx="1.44" fill="#072E43"/><rect x="57.99999999999999" y="19.599999999999998" width="4.0" height="4.0" rx="1.44" fill="#072E43"/><rect x="57.99999999999999" y="43.599999999999994" width="4.0" height="4.0" rx="1.44" fill="#072E43"/><rect x="57.99999999999999" y="57.99999999999999" width="4.0" height="4.0" rx="1.44" fill="#072E43"/><rect x="57.99999999999999" y="82.0" width="4.0" height="4.0" rx="1.44" fill="#072E43"/><rect x="57.99999999999999" y="96.4" width="4.0" height="4.0" rx="1.44" fill="#072E43"/><rect x="57.99999999999999" y="106.0" width="4.0" height="4.0" rx="1.44" fill="#072E43"/><rect x="57.99999999999999" y="115.6" width="4.0" height="4.0" rx="1.44" fill="#072E43"/><rect x="62.8" y="10.0" width="4.0" height="4.0" rx="1.44" fill="#072E43"/><rect x="62.8" y="34.0" width="4.0" height="4.0" rx="1.44" fill="#072E43"/><rect x="62.8" y="38.8" width="4.0" height="4.0" rx="1.44" fill="#072E43"/><rect x="62.8" y="43.599999999999994" width="4.0" height="4.0" rx="1.44" fill="#072E43"/><rect x="62.8" y="53.199999999999996" width="4.0" height="4.0" rx="1.44" fill="#072E43"/><rect x="62.8" y="57.99999999999999" width="4.0" height="4.0" rx="1.44" fill="#072E43"/><rect x="62.8" y="72.4" width="4.0" height="4.0" rx="1.44" fill="#072E43"/><rect x="62.8" y="82.0" width="4.0" height="4.0" rx="1.44" fill="#072E43"/><rect x="62.8" y="91.60000000000001" width="4.0" height="4.0" rx="1.44" fill="#072E43"/><rect x="62.8" y="96.4" width="4.0" height="4.0" rx="1.44" fill="#072E43"/><rect x="62.8" y="115.6" width="4.0" height="4.0" rx="1.44" fill="#072E43"/><rect x="67.60000000000001" y="5.2" width="4.0" height="4.0" rx="1.44" fill="#072E43"/><rect x="67.60000000000001" y="10.0" width="4.0" height="4.0" rx="1.44" fill="#072E43"/><rect x="67.60000000000001" y="38.8" width="4.0" height="4.0" rx="1.44" fill="#072E43"/><rect x="67.60000000000001" y="43.599999999999994" width="4.0" height="4.0" rx="1.44" fill="#072E43"/><rect x="67.60000000000001" y="48.4" width="4.0" height="4.0" rx="1.44" fill="#072E43"/><rect x="67.60000000000001" y="53.199999999999996" width="4.0" height="4.0" rx="1.44" fill="#072E43"/><rect x="67.60000000000001" y="57.99999999999999" width="4.0" height="4.0" rx="1.44" fill="#072E43"/><rect x="67.60000000000001" y="62.8" width="4.0" height="4.0" rx="1.44" fill="#072E43"/><rect x="67.60000000000001" y="77.2" width="4.0" height="4.0" rx="1.44" fill="#072E43"/><rect x="67.60000000000001" y="91.60000000000001" width="4.0" height="4.0" rx="1.44" fill="#072E43"/><rect x="67.60000000000001" y="96.4" width="4.0" height="4.0" rx="1.44" fill="#072E43"/><rect x="67.60000000000001" y="101.2" width="4.0" height="4.0" rx="1.44" fill="#072E43"/><rect x="67.60000000000001" y="110.8" width="4.0" height="4.0" rx="1.44" fill="#072E43"/><rect x="72.4" y="5.2" width="4.0" height="4.0" rx="1.44" fill="#072E43"/><rect x="72.4" y="14.799999999999999" width="4.0" height="4.0" rx="1.44" fill="#072E43"/><rect x="72.4" y="19.599999999999998" width="4.0" height="4.0" rx="1.44" fill="#072E43"/><rect x="72.4" y="24.4" width="4.0" height="4.0" rx="1.44" fill="#072E43"/><rect x="72.4" y="29.199999999999996" width="4.0" height="4.0" rx="1.44" fill="#072E43"/><rect x="72.4" y="38.8" width="4.0" height="4.0" rx="1.44" fill="#072E43"/><rect x="72.4" y="43.599999999999994" width="4.0" height="4.0" rx="1.44" fill="#072E43"/><rect x="72.4" y="48.4" width="4.0" height="4.0" rx="1.44" fill="#072E43"/><rect x="72.4" y="57.99999999999999" width="4.0" height="4.0" rx="1.44" fill="#072E43"/><rect x="72.4" y="86.8" width="4.0" height="4.0" rx="1.44" fill="#072E43"/><rect x="72.4" y="91.60000000000001" width="4.0" height="4.0" rx="1.44" fill="#072E43"/><rect x="72.4" y="96.4" width="4.0" height="4.0" rx="1.44" fill="#072E43"/><rect x="72.4" y="101.2" width="4.0" height="4.0" rx="1.44" fill="#072E43"/><rect x="72.4" y="106.0" width="4.0" height="4.0" rx="1.44" fill="#072E43"/><rect x="72.4" y="115.6" width="4.0" height="4.0" rx="1.44" fill="#072E43"/><rect x="77.2" y="0.4" width="4.0" height="4.0" rx="1.44" fill="#072E43"/><rect x="77.2" y="5.2" width="4.0" height="4.0" rx="1.44" fill="#072E43"/><rect x="77.2" y="29.199999999999996" width="4.0" height="4.0" rx="1.44" fill="#072E43"/><rect x="77.2" y="43.599999999999994" width="4.0" height="4.0" rx="1.44" fill="#072E43"/><rect x="77.2" y="57.99999999999999" width="4.0" height="4.0" rx="1.44" fill="#072E43"/><rect x="77.2" y="62.8" width="4.0" height="4.0" rx="1.44" fill="#072E43"/><rect x="77.2" y="77.2" width="4.0" height="4.0" rx="1.44" fill="#072E43"/><rect x="77.2" y="101.2" width="4.0" height="4.0" rx="1.44" fill="#072E43"/><rect x="77.2" y="110.8" width="4.0" height="4.0" rx="1.44" fill="#072E43"/><rect x="82.0" y="53.199999999999996" width="4.0" height="4.0" rx="1.44" fill="#072E43"/><rect x="82.0" y="82.0" width="4.0" height="4.0" rx="1.44" fill="#072E43"/><rect x="82.0" y="96.4" width="4.0" height="4.0" rx="1.44" fill="#072E43"/><rect x="82.0" y="101.2" width="4.0" height="4.0" rx="1.44" fill="#072E43"/><rect x="82.0" y="106.0" width="4.0" height="4.0" rx="1.44" fill="#072E43"/><rect x="86.8" y="43.599999999999994" width="4.0" height="4.0" rx="1.44" fill="#072E43"/><rect x="86.8" y="53.199999999999996" width="4.0" height="4.0" rx="1.44" fill="#072E43"/><rect x="86.8" y="62.8" width="4.0" height="4.0" rx="1.44" fill="#072E43"/><rect x="86.8" y="67.60000000000001" width="4.0" height="4.0" rx="1.44" fill="#072E43"/><rect x="86.8" y="77.2" width="4.0" height="4.0" rx="1.44" fill="#072E43"/><rect x="86.8" y="82.0" width="4.0" height="4.0" rx="1.44" fill="#072E43"/><rect x="91.60000000000001" y="38.8" width="4.0" height="4.0" rx="1.44" fill="#072E43"/><rect x="91.60000000000001" y="43.599999999999994" width="4.0" height="4.0" rx="1.44" fill="#072E43"/><rect x="91.60000000000001" y="53.199999999999996" width="4.0" height="4.0" rx="1.44" fill="#072E43"/><rect x="91.60000000000001" y="82.0" width="4.0" height="4.0" rx="1.44" fill="#072E43"/><rect x="91.60000000000001" y="86.8" width="4.0" height="4.0" rx="1.44" fill="#072E43"/><rect x="91.60000000000001" y="101.2" width="4.0" height="4.0" rx="1.44" fill="#072E43"/><rect x="96.4" y="43.599999999999994" width="4.0" height="4.0" rx="1.44" fill="#072E43"/><rect x="96.4" y="62.8" width="4.0" height="4.0" rx="1.44" fill="#072E43"/><rect x="96.4" y="77.2" width="4.0" height="4.0" rx="1.44" fill="#072E43"/><rect x="96.4" y="101.2" width="4.0" height="4.0" rx="1.44" fill="#072E43"/><rect x="96.4" y="110.8" width="4.0" height="4.0" rx="1.44" fill="#072E43"/><rect x="101.2" y="43.599999999999994" width="4.0" height="4.0" rx="1.44" fill="#072E43"/><rect x="101.2" y="48.4" width="4.0" height="4.0" rx="1.44" fill="#072E43"/><rect x="101.2" y="53.199999999999996" width="4.0" height="4.0" rx="1.44" fill="#072E43"/><rect x="101.2" y="57.99999999999999" width="4.0" height="4.0" rx="1.44" fill="#072E43"/><rect x="101.2" y="72.4" width="4.0" height="4.0" rx="1.44" fill="#072E43"/><rect x="101.2" y="77.2" width="4.0" height="4.0" rx="1.44" fill="#072E43"/><rect x="101.2" y="82.0" width="4.0" height="4.0" rx="1.44" fill="#072E43"/><rect x="101.2" y="96.4" width="4.0" height="4.0" rx="1.44" fill="#072E43"/><rect x="101.2" y="106.0" width="4.0" height="4.0" rx="1.44" fill="#072E43"/><rect x="101.2" y="110.8" width="4.0" height="4.0" rx="1.44" fill="#072E43"/><rect x="101.2" y="115.6" width="4.0" height="4.0" rx="1.44" fill="#072E43"/><rect x="106.0" y="43.599999999999994" width="4.0" height="4.0" rx="1.44" fill="#072E43"/><rect x="106.0" y="48.4" width="4.0" height="4.0" rx="1.44" fill="#072E43"/><rect x="106.0" y="57.99999999999999" width="4.0" height="4.0" rx="1.44" fill="#072E43"/><rect x="106.0" y="67.60000000000001" width="4.0" height="4.0" rx="1.44" fill="#072E43"/><rect x="106.0" y="77.2" width="4.0" height="4.0" rx="1.44" fill="#072E43"/><rect x="106.0" y="82.0" width="4.0" height="4.0" rx="1.44" fill="#072E43"/><rect x="106.0" y="91.60000000000001" width="4.0" height="4.0" rx="1.44" fill="#072E43"/><rect x="106.0" y="96.4" width="4.0" height="4.0" rx="1.44" fill="#072E43"/><rect x="106.0" y="101.2" width="4.0" height="4.0" rx="1.44" fill="#072E43"/><rect x="106.0" y="110.8" width="4.0" height="4.0" rx="1.44" fill="#072E43"/><rect x="106.0" y="115.6" width="4.0" height="4.0" rx="1.44" fill="#072E43"/><rect x="110.8" y="67.60000000000001" width="4.0" height="4.0" rx="1.44" fill="#072E43"/><rect x="110.8" y="86.8" width="4.0" height="4.0" rx="1.44" fill="#072E43"/><rect x="110.8" y="91.60000000000001" width="4.0" height="4.0" rx="1.44" fill="#072E43"/><rect x="110.8" y="101.2" width="4.0" height="4.0" rx="1.44" fill="#072E43"/><rect x="110.8" y="115.6" width="4.0" height="4.0" rx="1.44" fill="#072E43"/><rect x="115.6" y="38.8" width="4.0" height="4.0" rx="1.44" fill="#072E43"/><rect x="115.6" y="48.4" width="4.0" height="4.0" rx="1.44" fill="#072E43"/><rect x="115.6" y="53.199999999999996" width="4.0" height="4.0" rx="1.44" fill="#072E43"/><rect x="115.6" y="62.8" width="4.0" height="4.0" rx="1.44" fill="#072E43"/><rect x="115.6" y="72.4" width="4.0" height="4.0" rx="1.44" fill="#072E43"/><rect x="115.6" y="77.2" width="4.0" height="4.0" rx="1.44" fill="#072E43"/><rect x="115.6" y="86.8" width="4.0" height="4.0" rx="1.44" fill="#072E43"/><rect x="115.6" y="91.60000000000001" width="4.0" height="4.0" rx="1.44" fill="#072E43"/><rect x="115.6" y="110.8" width="4.0" height="4.0" rx="1.44" fill="#072E43"/><rect x="0.0" y="0.0" width="33.6" height="33.6" rx="4.8" fill="#072E43"/><rect x="4.8" y="4.8" width="24.0" height="24.0" rx="2.88" fill="#fff"/><rect x="9.6" y="9.6" width="14.399999999999999" height="14.399999999999999" rx="2.4" fill="#072E43"/><rect x="86.39999999999999" y="0.0" width="33.6" height="33.6" rx="4.8" fill="#072E43"/><rect x="91.2" y="4.8" width="24.0" height="24.0" rx="2.88" fill="#fff"/><rect x="96.0" y="9.6" width="14.399999999999999" height="14.399999999999999" rx="2.4" fill="#072E43"/><rect x="0.0" y="86.39999999999999" width="33.6" height="33.6" rx="4.8" fill="#072E43"/><rect x="4.8" y="91.2" width="24.0" height="24.0" rx="2.88" fill="#fff"/><rect x="9.6" y="96.0" width="14.399999999999999" height="14.399999999999999" rx="2.4" fill="#072E43"/></svg></div>
   <ol><li><span class="nn">1</span><span>Ven al Muelle durante tu mes de cumpleaños.</span></li><li><span class="nn">2</span><span>Muestra este QR y tu <b>cédula</b> al mesero.</span></li><li><span class="nn">3</span><span>Elige tu postre y disfrútalo.</span></li></ol></div>
  <div class="val"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#6A7C86" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2.5"/><path d="M6 16c.5-1.5 1.7-2.3 3-2.3s2.5.8 3 2.3M14 10h4M14 13h4"/></svg> Válido del 1 al 31 de diciembre · una vez por año</div>
-</div></section><section id="s-panel" class="scr" data-tab="" style="--h:1230px" hidden><svg class="bgtex" width="390" height="1230"><defs><radialGradient id="lt-panel" cx=".15" cy=".05" r=".8"><stop offset="0" stop-color="#FFF8EC"/><stop offset="1" stop-color="#F4E6CF" stop-opacity="0"/></radialGradient></defs><rect width="390" height="1230" fill="url(#lt-panel)"/><g fill="none" stroke="#B89464" stroke-opacity=".14" stroke-width="2" stroke-linecap="round"><path d="M-10 120 C60 100 130 140 210 118 S330 96 400 120"/><path d="M-10 400 C60 380 130 420 210 398 S330 376 400 400"/><path d="M-10 680 C60 660 130 700 210 678 S330 656 400 680"/><path d="M-10 960 C60 940 130 980 210 958 S330 936 400 960"/></g></svg><div class="wrap">
- <div class="hd"><div class="who"><small>PANEL MUELLE 77</small><b>Panel</b></div><div class="rb navy" role="button" tabindex="0" aria-label="Ajustes" style="border-radius:50%"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFF0D8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg></div></div>
- <div class="navy sell"><div class="lab" style="color:#B7CAD4">CAJA · SELLOS Y CÓDIGOS</div>
-  <div class="row"><label class="field"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#6A7C86" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="cx-q" inputmode="text" autocomplete="off" autocapitalize="characters" maxlength="20" placeholder="Celular o código" aria-label="Celular o código del cliente" style="flex:1;min-width:0;border:0;background:none;outline:none;font:600 16px 'DM Sans';color:var(--ink)"></label><div class="btn" role="button" tabindex="0">Buscar</div></div>
-  <div class="found" hidden></div></div>
- <div class="kp"><div class="c k"><small>Sellos hoy</small><b>18</b></div><div class="c k"><small>Clientes nuevos</small><b>5</b></div><div class="c k"><small>Premios canjeados</small><b>3</b></div><div class="coralc k"><small style="color:#7A2E16">Cumpleaños</small><b>2</b></div></div>
- <div class="c sec"></div>
- <div class="c sec"></div>
- <div class="c sec"><div class="h"><div class="h2" style="font-size:16px">Registro de cambios</div><span class="chip">Ver todo</span></div></div>
-</div>
-</section>
+</div></section>
 <div id="ov-aviso" class="ov" hidden><div class="dim"></div>
 <div class="push"><div class="ap"><img src="img/muelle77_icono_color-fondo-oscuro.png"></div><div><b>Muelle 77</b><p>Tu racha se acaba en 5 días. Ven antes del 3 de diciembre y conserva tu Nivel 2 (Surfista).</p></div><span class="tm">ahora</span></div>
 <div class="sheet"><div class="grab"></div>
@@ -1287,12 +1238,11 @@ body.locked #stage{visibility:hidden}
  <div class="btn ghost" style="margin-top:10px;height:46px;font-size:14.5px">Recordarme mañana</div>
 </div></div>
 <div id="ov-qr" class="ov" hidden></div>
-<div id="ov-login" class="ov" hidden></div>
+
 <div id="toast" hidden></div>
-<nav id="dock"><div class="tabs" id="tabs"><a class="tab" href="#inicio" data-go="inicio"><svg viewBox="0 0 24 24"><path d="M2 15c3-2 5-2 8 0s5 2 8 0 3-1 4-1M2 19c3-2 5-2 8 0s5 2 8 0 3-1 4-1"/><circle cx="12" cy="8" r="4"/></svg>Inicio</a><a class="tab" href="#coleccion" data-go="coleccion"><svg viewBox="0 0 24 24"><path d="M6 3h12v3a2 2 0 002 2v4a2 2 0 00-2 2v4a2 2 0 002 2v1H4v-1a2 2 0 002-2v-4a2 2 0 00-2-2V8a2 2 0 002-2z"/><path d="M9 12.5l2 2 4-4.5"/></svg>Sellos</a><a class="tab" href="#fotos" data-go="fotos"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="14" rx="3"/><circle cx="12" cy="13" r="3.5"/><path d="M8 6l1.5-2h5L16 6"/></svg>Fotos</a><a class="tab" href="#regalar" data-go="regalar"><svg viewBox="0 0 24 24"><rect x="3" y="9" width="18" height="12" rx="2"/><path d="M3 13h18M12 9v12M12 9C10 5 6 5 7 8c.5 1 3 1 5 1zM12 9c2-4 6-4 5-1-.5 1-3 1-5 1z"/></svg>Regalar</a><a class="tab" href="#invitar" data-go="invitar"><svg viewBox="0 0 24 24"><path d="M3 15V9c0-2 1-3 3-3h11c2 0 3 1 4 3v6z"/><path d="M3 12h18M7 6v6M12 6v6M17 6v6"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></svg>Invitar</a></div><div class="adtabs"><div class="on"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#F2A27E" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V10l7-6 7 6v11M10 21v-6h4v6"/></svg>Inicio</div><div class=""><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#7E8E96" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M3 20c.5-3.5 3-5 6-5s5.5 1.5 6 5M16 4.5a3.5 3.5 0 010 7M21 20c-.3-2.5-1.6-4-3.5-4.6"/></svg>Clientes</div><div class=""><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#7E8E96" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="14" rx="3"/><circle cx="12" cy="13" r="3.5"/><path d="M8 6l1.5-2h5L16 6"/></svg>Fotos</div><div class=""><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#7E8E96" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2.5"/><path d="M6 16c.5-1.5 1.7-2.3 3-2.3s2.5.8 3 2.3M14 10h4M14 13h4"/></svg>Equipo</div><div class=""><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#7E8E96" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>Registro</div></div></nav>
+<nav id="dock"><div class="tabs" id="tabs"><a class="tab" href="#inicio" data-go="inicio"><svg viewBox="0 0 24 24"><path d="M2 15c3-2 5-2 8 0s5 2 8 0 3-1 4-1M2 19c3-2 5-2 8 0s5 2 8 0 3-1 4-1"/><circle cx="12" cy="8" r="4"/></svg>Inicio</a><a class="tab" href="#coleccion" data-go="coleccion"><svg viewBox="0 0 24 24"><path d="M6 3h12v3a2 2 0 002 2v4a2 2 0 00-2 2v4a2 2 0 002 2v1H4v-1a2 2 0 002-2v-4a2 2 0 00-2-2V8a2 2 0 002-2z"/><path d="M9 12.5l2 2 4-4.5"/></svg>Sellos</a><a class="tab" href="#fotos" data-go="fotos"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="14" rx="3"/><circle cx="12" cy="13" r="3.5"/><path d="M8 6l1.5-2h5L16 6"/></svg>Fotos</a><a class="tab" href="#regalar" data-go="regalar"><svg viewBox="0 0 24 24"><rect x="3" y="9" width="18" height="12" rx="2"/><path d="M3 13h18M12 9v12M12 9C10 5 6 5 7 8c.5 1 3 1 5 1zM12 9c2-4 6-4 5-1-.5 1-3 1-5 1z"/></svg>Regalar</a><a class="tab" href="#invitar" data-go="invitar"><svg viewBox="0 0 24 24"><path d="M3 15V9c0-2 1-3 3-3h11c2 0 3 1 4 3v6z"/><path d="M3 12h18M7 6v6M12 6v6M17 6v6"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></svg>Invitar</a></div></nav>
 </div></div>
-<button id="demo-btn" type="button" aria-label="Opciones de demostración">Demo</button>
-<div id="demo" hidden></div>
+
 <script>
 //---------------------------------------------------------------------
 //
@@ -3686,6 +3636,8 @@ var M77LOGO = {
    para abrir rápido. En el demo, el mismo servidor corre dentro del navegador (api.js). */
 (function () {
   'use strict';
+  // qué app es: 'cliente', 'personal' (meseros), 'admin' (socios) o 'demo' (todo junto, para probar).
+  // Al armar cada app (build_app.py) estas pruebas se resuelven y se borra lo que esa app no usa.
 
   // Ajustes del programa: los edita un socio desde el panel del local
   function defaultCfg() {
@@ -3742,13 +3694,8 @@ var M77LOGO = {
     if (!r) return;
     if (r.cfg) { S.cfg = r.cfg; LEVELS = S.cfg.levels; setupStamps(); }
     if (r.open !== undefined) S.open = r.open;
-    if (r.me) Object.assign(S, r.me);
-    if (r.staff) {
-      S.staff = r.staff; S.admin = true;
-      ['kpi', 'log', 'turns', 'wins', 'photos', 'winsToday', 'capDay', 'ia', 'vapid', 'costos', 'costosCfg', 'backup', 'today', 'alerts', 'cfgFull', 'undo'].forEach(function (k) { if (r[k] !== undefined) S[k] = r[k]; });
-      S.pgcs = r.gcs || []; S.proofs = r.proofs || []; S.concurso = r.concurso || []; S.stats = r.stats || {}; S.vids = r.vids || []; S.waiters = r.waiters || []; S.dishesAll = r.dishesAll || null; S.claims = r.claims || [];
-      LOC.staff = r.staff;
-    }
+    { if (r.me) Object.assign(S, r.me); }
+    ;
     if (!fromSnap) { LOC.snap = LOC.snap || {}; if (r.cfg) LOC.snap.cfg = r.cfg; if (r.me) LOC.snap.me = r.me; if (r.open !== undefined) LOC.snap.open = r.open; save(); }
   }
   var BUSY = {};
@@ -3770,11 +3717,11 @@ var M77LOGO = {
     });
   }
   function callC(a, d, opt) { d = d || {}; d.t = LOC.t; return req(a, d, opt); }
-  function callS(a, d, opt) { d = d || {}; d.s = LOC.s; return req(a, d, opt); }
+  
   function refresh(route) {
     var r = route || location.hash.slice(1);
     var p = LOC.t ? callC('estado', {}, { quiet: true, again: true }) : req('inicio', {}, { quiet: true, again: true });
-    var q = (S.admin && r === 'panel') ? callS('panel', {}, { quiet: true, again: true }) : Promise.resolve();
+    var q = Promise.resolve();
     return Promise.all([p, q]).then(function () { if (!$('.ov:not([hidden])') || r === 'panel') render(location.hash.slice(1) || 'inicio'); });
   }
   /* ---------- Sellos: each card (series) shuffles the 107 stamps with its own seed ---------- */
@@ -3809,16 +3756,12 @@ var M77LOGO = {
 
   // the dish shown as the level's cover: the first one that has a photo
   function cover(n) { var ds = dishesOf(n); return ds.filter(function (d) { return d.photo; })[0] || ds[0]; }
-  function dThumb(d, w, h, r, icon) {
-    return '<div class="dthumb" style="width:' + w + 'px;height:' + h + 'px;border-radius:' + r + 'px">' +
-      (d && d.photo ? '<img src="' + d.photo + '" alt="">' : clay(icon || 'gift', Math.round(Math.min(w, h) * .7))) + '</div>';
-  }
 
   var $ = function (sel, root) { return (root || document).querySelector(sel); };
   var $$ = function (sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); };
-  var app = $('#app');
+  
   function sec(name) { return $('#s-' + name); }
-  function clay(name, size, extra) { return '<svg width="' + size + '" height="' + size + '" viewBox="0 0 100 100" ' + (extra || '') + '><use href="#i-' + name + '" width="100" height="100"/></svg>'; }
+  
   function line(path, color, size, sw) { return '<svg width="' + size + '" height="' + size + '" viewBox="0 0 24 24" fill="none" stroke="' + color + '" stroke-width="' + (sw || 2) + '" stroke-linecap="round" stroke-linejoin="round">' + path + '</svg>'; }
   var P_CHECK = '<path d="M5 12l5 5 9-10"/>', P_X = '<path d="M6 6l12 12M18 6L6 18"/>', P_PLUS = '<path d="M12 5v14M5 12h14"/>';
   var P_FP = '<path d="M7.5 4.6A8.5 8.5 0 0 1 20.5 12v1.5M3.5 15.5V12a8.4 8.4 0 0 1 1.6-5"/><path d="M8 20a14 14 0 0 0 1.5-6.5V12a2.5 2.5 0 0 1 5 0v1.5a18 18 0 0 1-1.2 6.5"/><path d="M6 17.5c.6-1.3 1-2.7 1-4.2V12a5 5 0 0 1 10 0v1.5c0 1.7-.2 3.3-.6 4.8"/><path d="M12 12v1.5a22 22 0 0 1-2 8.5"/>';
@@ -3846,13 +3789,11 @@ var M77LOGO = {
   function prevNeed() { return S.lvl ? LEVELS[S.lvl - 1].need : 0; }
   function ready() { return S.stamps >= cur().need; }
   // highest level the stamps fully cover (null if none)
-  function lastDone() { var d = null; LEVELS.forEach(function (l) { if (S.stamps >= l.need) d = l; }); return d; }
-  function kept() { var d = lastDone(); return d ? d.need : 0; }
+
   // marea baja: stamps beyond the last completed level are lost; that level's prize stays claimable
 
-
   /* ---------- router ---------- */
-  var ROUTES = ['registro', 'inicio', 'canje', 'coleccion', 'fotos', 'regalar', 'invitar', 'cumple', 'panel'];
+  var ROUTES = ['registro', 'inicio', 'canje', 'coleccion', 'fotos', 'regalar', 'invitar', 'cumple'];
   // screens were drawn with a fixed height; grow each one to fit the cards added at runtime so nothing is cut off
   function fitH(sc) {
     var base = parseInt(sc.style.getPropertyValue('--h'), 10) || 0, m = 0;
@@ -3871,6 +3812,7 @@ var M77LOGO = {
   }, 20000);
   function go(r) { if (location.hash !== '#' + r) location.hash = r; else show(r); }
   function show(r) {
+    ;
     if (ROUTES.indexOf(r) < 0) r = LOC.t ? 'inicio' : 'registro';
     if (!LOC.t && r !== 'registro' && r !== 'panel') r = 'registro';
     var login = false; if (r === 'panel' && !S.admin) { r = LOC.t ? 'inicio' : 'registro'; login = true; }
@@ -3884,7 +3826,7 @@ var M77LOGO = {
     closeOv();
     render(r);
     window.scrollTo(0, 0);
-    if (login) openLogin();
+    
   }
   window.addEventListener('hashchange', function () { show(location.hash.slice(1)); });
 
@@ -3894,7 +3836,7 @@ var M77LOGO = {
     if (r === 'coleccion') renderCol();
     if (r === 'invitar') renderInv();
     if (r === 'cumple') renderBday();
-    if (r === 'panel') renderPanel();
+    
     if (r === 'regalar') renderGift();
     if (r === 'fotos') renderFotos();
   }
@@ -4059,21 +4001,9 @@ var M77LOGO = {
     var tel = S.user ? S.user.tel : '';
     sheet('ov-qr', '<h2>' + title + '</h2><p class="t">' + sub + '</p><div class="qrbox">' + qrSvg(tel) + '</div><span class="code">' + tel.replace(/(\d{4})(\d{3})(\d{3})/, '$1 $2 $3') + '</span><div class="btn ghost" data-act="close" role="button" tabindex="0">Listo</div>');
   }
-  function openAviso() {
-    var o = $('#ov-aviso'), L = cur(), prev = S.lvl ? LEVELS[S.lvl - 1] : null;
-    var W = S.cfg.warn, d = new Date(Date.now() + W * 864e5);
-    var fecha = d.getDate() + ' de ' + ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'][d.getMonth()];
-    $('.push p', o).textContent = 'Tu racha se acaba en ' + W + ' días. Ven antes del ' + fecha + ' y conserva tus ' + S.stamps + ' sellos.';
-    $('.sheet h2', o).textContent = 'Tu racha se está acabando';
-    var keep = kept(), lost = S.stamps - keep, kl = lastDone();
-    $('.sheet .p', o).innerHTML = 'Tienes hasta el <b>' + fecha + '</b> para tu próxima visita. ' + (lost <= 0 ? 'Tus sellos están protegidos por tu nivel completo.' : kl ? 'Si no vuelves antes, pierdes los <b>' + lost + ' sellos</b> que llevas después del Nivel ' + kl.n + ' y quedas con ' + keep + '. El premio de ' + kl.name + ' sigue siendo tuyo.' : 'Si no vuelves antes, pierdes tus <b>' + lost + ' sellos</b> y tu tarjeta vuelve a 0.');
-    $('.lv .a', o).innerHTML = clay(L.icon, 24) + ' Hoy · ' + S.stamps;
-    $('.lv .b', o).textContent = kl ? kl.name + ' · ' + keep : '0 sellos';
-    $('.sheet', o).classList.remove('sheet-in'); void o.offsetWidth; $('.sheet', o).classList.add('sheet-in');
-    o.hidden = false;
-  }
+  
   function tiersOn() { var t = S.cfg.tiers; return !!(S.cfg.tiersOn && t && !Array.isArray(t) && t.paso > 0); }
-  function sellosDe(monto) { var t = S.cfg.tiers; if (!tiersOn()) return 1; return Math.max(1, Math.min(t.max || 3, Math.floor((monto + 0.001) / t.paso))); }
+  
   function tierTxt() {
     if (!tiersOn()) return 'Ganas <b>1 sello por cada factura desde $' + S.cfg.min + '</b>.';
     var t = S.cfg.tiers, ej = [];
@@ -4114,79 +4044,8 @@ var M77LOGO = {
       });
     });
   }
-  function openLogin() {
-    var o = sheet('ov-login', '<h2>Panel del local</h2><p class="t">Cada socio y mesero entra con lo suyo, y todo queda registrado con su nombre.</p>' +
-      '<p class="flab" style="margin-top:16px">¿QUIÉN ENTRA?</p><div class="osw pick" id="lg-who"><div class="on" style="font-size:12.5px">Cargando…</div></div>' +
-      '<div id="lg-pin"><div class="pin">' + [1, 2, 3, 4].map(function (i) { return '<input id="pin' + i + '" inputmode="numeric" maxlength="1" type="password" autocomplete="off" aria-label="Dígito ' + i + ' del PIN">'; }).join('') + '</div><p style="margin:8px 4px 0;text-align:center"><u data-act="olvide" role="button" tabindex="0" style="cursor:pointer;font:700 12.5px DM Sans;color:#DC795A">¿Olvidaste tu PIN?</u></p></div>' +
-      '<div id="lg-pwb" hidden><label class="flab" for="lg-pw" style="margin-top:14px;display:block">TU CLAVE DE SOCIO</label><input class="field" id="lg-pw" type="password" autocomplete="current-password" maxlength="64"><p class="hint" style="font:500 11.5px/1.4 DM Sans;color:#6A7C86;margin:6px 4px 0">¿Primera vez con clave? Escribe tu PIN de siempre: la app te pide crear tu clave nueva.</p><p style="margin:8px 4px 0"><u data-act="olvide" role="button" tabindex="0" style="cursor:pointer;font:700 12.5px DM Sans;color:#DC795A">¿Olvidaste tu clave?</u></p></div>' +
-      (M77API.demo ? '<p class="t" style="text-align:center;font-size:12px">Demo: Fabricio 1234 la primera vez (luego te pide clave nueva y 2 pasos) · Juan 1111 · María 2222</p>' : '') +
-      '<div class="err" id="lg-err" hidden style="margin-top:6px;text-align:center;font:600 12.5px DM Sans;color:#B4553A"></div>' +
-      '<div class="btn" data-act="login" role="button" tabindex="0">Entrar</div><div class="btn ghost" data-act="close" role="button" tabindex="0">Cancelar</div>');
-    var pins = $$('.pin input', o);
-    pins.forEach(function (p, i) {
-      p.addEventListener('input', function () { p.value = p.value.replace(/\D/g, ''); if (p.value && pins[i + 1]) pins[i + 1].focus(); if (i === 3 && p.value) doLogin(); });
-      p.addEventListener('keydown', function (e) { if (e.key === 'Backspace' && !p.value && pins[i - 1]) pins[i - 1].focus(); });
-    });
-    $('#lg-pw', o).addEventListener('keydown', function (e) { if (e.key === 'Enter') doLogin(); });
-    // socios use a password; waiters keep the 4-digit PIN
-    function mode() {
-      var w = $('#lg-who .on[data-v]', o), so = !!(w && w.getAttribute('data-r') === 'Socio');
-      $('#lg-pin', o).hidden = so; $('#lg-pwb', o).hidden = !so; $('#lg-err', o).hidden = true;
-      setTimeout(function () { (so ? $('#lg-pw', o) : pins[0]).focus(); }, 50);
-    }
-    $('#lg-who', o).addEventListener('click', function () { setTimeout(mode, 0); });
-    req('staffNombres', {}, { again: true }).then(function (r) {
-      if (!r.ok) return;
-      $('#lg-who', o).innerHTML = r.nombres.length ? r.nombres.map(function (p, i) { return '<div data-v="' + esc(p.id) + '" data-r="' + esc(p.rol) + '" class="' + (i ? '' : 'on') + '" style="font-size:12.5px;line-height:1.2">' + esc(p.nombre) + '<br><small style="font-weight:500;opacity:.7">' + esc(p.rol) + '</small></div>'; }).join('') : '<div style="font-size:12px">Aún no hay personal. El dueño crea el primer socio desde la hoja.</div>';
-      mode();
-    });
-    setTimeout(function () { pins[0].focus(); }, 300);
-  }
-  function olvide() {
-    var w = $('#lg-who .on[data-v]'), er = $('#lg-err'); if (!w) return;
-    var id = w.getAttribute('data-v'), nombre = w.childNodes[0].textContent;
-    req('staffOlvide', { id: id }, { err: function (r) { er.textContent = r.error; er.hidden = false; return true; } }).then(function (r) {
-      if (!r.ok) return;
-      var so = r.socio !== false, q = so ? 'clave' : 'PIN', pin = so ? '' : ' inputmode="numeric" maxlength="4"';
-      var o = sheet('ov-login', '<div class="cfg"><h2>Cambia tu ' + q + '</h2><p class="t">' + esc(nombre) + ', ' + (so ? 'te enviamos un código de 6 números a <b>' + esc(r.a) + '</b>.' : 'enviamos un código de 6 números al correo de los socios. Pídele a un socio que te lo dé en persona.') + ' Vence en 15 minutos.</p>' +
-        '<label class="mini" for="ol-c">Código de 6 números</label><input class="field" id="ol-c" inputmode="numeric" maxlength="6" autocomplete="one-time-code">' +
-        '<label class="mini" for="ol-p1" style="margin-top:8px;display:block">' + (so ? 'Clave nueva (8 o más, con letras y números)' : 'PIN nuevo (4 números)') + '</label><input class="field" id="ol-p1" type="password" autocomplete="new-password"' + (so ? ' maxlength="64"' : pin) + '>' +
-        '<label class="mini" for="ol-p2" style="margin-top:8px;display:block">Repite ' + (so ? 'la clave nueva' : 'el PIN nuevo') + '</label><input class="field" id="ol-p2" type="password" autocomplete="new-password"' + (so ? ' maxlength="64"' : pin) + '>' +
-        (so ? '<p class="hint">Después entras con tu clave nueva y el código de Google Authenticator.</p>' : '') + errBox('ol-err') +
-        '<div class="btn" data-act="olvide-go" data-id="' + esc(id) + '" role="button" tabindex="0">Cambiar ' + q + '</div><div class="btn ghost" data-act="close" role="button" tabindex="0">Cancelar</div></div>');
-      setTimeout(function () { $('#ol-c', o).focus(); }, 300);
-    });
-  }
-  function olvideGo(id) {
-    var e = $('#ol-err'), p1 = $('#ol-p1').value;
-    if (p1 !== $('#ol-p2').value) { e.textContent = 'Lo que escribiste en los dos recuadros no es igual.'; e.hidden = false; return; }
-    req('staffOlvideCambiar', { id: id, codigo: $('#ol-c').value, clave: p1 }, { err: showErr('ol-err') }).then(function (r) {
-      if (!r.ok) return; openLogin(); toast('Listo. Ahora entra con lo nuevo.');
-    });
-  }
-  function doLogin() {
-    var w = $('#lg-who .on[data-v]'), er = $('#lg-err');
-    if (!w) { er.textContent = 'Elige quién entra.'; er.hidden = false; return; }
-    var so = w.getAttribute('data-r') === 'Socio', pins = $$('#ov-login .pin input'), pin = so ? $('#lg-pw').value : pins.map(function (p) { return p.value; }).join('');
-    if (!so && pin.length < 4) { er.textContent = 'Escribe los 4 números de tu PIN.'; er.hidden = false; return; }
-    if (so && !pin) { er.textContent = 'Escribe tu clave.'; er.hidden = false; return; }
-    var id = w.getAttribute('data-v');
-    req('staffLogin', { id: id, pin: pin }, { err: function (r) { er.textContent = r.error; er.hidden = false; pins.forEach(function (p) { p.value = ''; }); $('#lg-pw').value = ''; (so ? $('#lg-pw') : pins[0]).focus(); return true; } }).then(function (r) {
-      if (!r.ok) return;
-      if (r.paso) return openPaso(r, id);
-      loggedIn(r);
-    });
-  }
-  function loggedIn(r) {
-    LOC.s = r.s; LOC.staff = { name: r.nombre, socio: r.socio }; S.staff = LOC.staff; S.admin = true; BIO.open.s = true; save(); closeOv();
-    callS('panel').then(function () { go('panel'); if (BIO.ok && !LOC.sbio && !LOC.sbioAsk) setTimeout(function () { offerBio('s'); }, 400); });
-  }
+
   function who() { return S.staff ? S.staff.name : ''; }
-  function socio() { return !!(S.staff && S.staff.socio); }
-  function needSocio(what) {
-    if (socio()) return false;
-    toast('Solo un socio puede ' + what + '.'); return true;
-  }
 
   /* ---------- Registro ---------- */
   (function () {
@@ -4377,12 +4236,7 @@ var M77LOGO = {
     $('.top .chip', s).textContent = 'Mis regalos' + (mine.length ? ' · ' + mine.length : '');
   }
   // gift cards: paid by transfer (account sent by WhatsApp) or cash at the till; staff confirms the payment and only then the code exists
-  function rcode(n) {
-    var A = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789', c = '', r = null;
-    try { r = crypto.getRandomValues(new Uint32Array(n)); } catch (e) { }
-    for (var i = 0; i < n; i++) c += A.charAt((r ? r[i] : Math.floor(Math.random() * 4e9)) % A.length);
-    return c;
-  }
+  
   function waTo(num, text) { var n = String(num || '').replace(/\D/g, ''); if (n.charAt(0) === '0') n = '593' + n.slice(1); return 'https://wa.me/' + n + '?text=' + encodeURIComponent(text); }
   function money(v) { return '$' + (v % 1 ? v.toFixed(2) : v); }
   function myGifts() { return (S.gcs || []).filter(function (g) { return S.user && g.btel === S.user.tel; }); }
@@ -4459,225 +4313,21 @@ var M77LOGO = {
 
   /* ---------- Panel del local ---------- */
   function now() { var d = new Date(); return ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2); }
-  function renderPanel() {
-    var s = sec('panel'), kb = $$('.kp .k b', s);
-    (S.kpi || []).forEach(function (v, n) { if (kb[n]) kb[n].textContent = v; });
-    renderFound(s); renderCtools(s); renderToday(s);
-    renderDishes(s); renderStampsAdm(s); renderCosts(s); renderBackup(s); renderProofs(s); renderClaims(s); renderConcurso(s); renderSala(s); renderWins(s); renderCtrl(s); renderAdsVids(s); renderGcards(s);
-    $$('.t-vid', s).forEach(function (inp) { inp.addEventListener('change', function () { attachVid(this.files && this.files[0], inp.getAttribute('data-tid')); }); });
-    var wb = $('.whob', s);
-    if (!wb) { $('.kp', s).insertAdjacentHTML('beforebegin', '<div class="whob"></div>'); wb = $('.whob', s); }
-    var hw = $('.hd .who b', s); if (hw) hw.textContent = who() + ' · ' + (socio() ? 'Socio' : 'Mesero');
-    wb.innerHTML = 'Entraste como <b>' + esc(who()) + '</b> · ' + (socio() ? 'Socio' : 'Mesero') + '<span data-act="logout" role="button" tabindex="0">Cambiar</span>';
-    var secs = $$('.sec:not(.dishes):not(.proofs):not(.concurso):not(.sala):not(.wins):not(.ctrl):not(.advids):not(.gcards):not(.stadm):not(.xadm)', s);
-    // fotos por aprobar
-    var ph = secs[0];
-    ph.innerHTML = '<div class="h"><div class="h2" style="font-size:16px">Fotos por aprobar</div><span class="chip c2" style="pointer-events:none">' + S.photos.length + '</span></div>' +
-      (S.photos.length ? S.photos.map(function (p) {
-        return '<div class="pa" data-id="' + esc(p.id) + '"><div class="th">' + (p.img ? '<img src="' + p.img + '" alt="" style="width:100%;height:100%;object-fit:cover">' : '') + '</div><div class="t">' + esc(p.who) + '<em>' + (p.t ? '“' + esc(p.t) + '”' : 'Sin título') + '</em></div>' +
-          '<div class="no" role="button" tabindex="0" aria-label="Rechazar">' + line(P_X, '#DC795A', 18, 2.6) + '</div><div class="ok" role="button" tabindex="0" aria-label="Aprobar">' + line(P_CHECK, '#fff', 18, 2.8) + '</div></div>';
-      }).join('') : '<p class="empty" style="font:500 13px DM Sans;color:#6A7C86;padding:6px 0">No hay fotos pendientes.</p>');
-    // personal
-    secs[1].innerHTML = '<div class="h"><div class="h2" style="font-size:16px">Acceso del personal</div><span class="chip" data-act="staff-new" role="button" tabindex="0">' + line(P_PLUS, '#072E43', 12, 3) + ' Agregar</span></div>' +
-      S.waiters.map(function (w) {
-        var st = !w.on ? 'Acceso desactivado' : w.locked ? (w.socio ? 'Bloqueado' : 'PIN bloqueado') + ' · toca para desbloquear' : w.socio ? (w.temp ? 'clave temporal' : w.two ? '2 pasos activos' : 'sin 2 pasos todavía') : 'activo';
-        return '<div class="w" data-id="' + esc(w.id) + '"><div class="av" style="background:' + (w.socio ? '#0F4562' : '#DC795A') + ';opacity:' + (w.on ? 1 : .5) + '">' + esc(w.name.charAt(0).toUpperCase()) + '</div><div class="nm" data-act="staff-pin" data-id="' + esc(w.id) + '" role="button" tabindex="0" style="cursor:pointer">' + esc(w.name) + '<em>' + (w.socio ? 'Socio' : 'Mesero') + ' · ' + st + '</em></div><div class="tg' + (w.on ? '' : ' off') + '" role="button" tabindex="0" aria-label="Activar o desactivar"></div></div>';
-      }).join('');
-    // a waiter only sees what a waiter can do; socio-only blocks are hidden, not just blocked
-    var so = socio();
-    [$('.dishes', s), $('.stadm', s), $('.proofs', s), $('.concurso', s), secs[1]].forEach(function (x) { if (x) x.hidden = !so; });
-    var gear = $('.rb', s); if (gear) gear.hidden = !so;
-    // registro
-    var lg = secs[2];
-    $$('.lg', lg).forEach(function (x) { x.remove(); });
-    lg.insertAdjacentHTML('beforeend', S.log.slice(0, 6).map(function (e) { return '<div class="lg"><span class="tm">' + esc(e[0]) + '</span><span>' + e[1] + '</span></div>'; }).join(''));
-    var vt = $('.chip', lg); if (vt) { vt.setAttribute('data-act', 'log-all'); vt.setAttribute('role', 'button'); }
-  }
+  
+  // acceso del personal: solo lo ven y lo cambian los socios
+  
   // caja: one field for a phone (find the client), a prize code or a gift-card code
-  function renderFound(s) {
-    var box = $('.found', s), c = S.found;
-    box.hidden = !c;
-    if (!c) return;
-    var L = LEVELS[c.lvl - 1] || cur();
-    box.innerHTML = '<div class="av" style="width:36px;height:36px;border-radius:50%;background:#DC795A;color:#fff;font:700 14px/36px DM Sans;text-align:center;flex:none">' + esc(c.name.charAt(0).toUpperCase()) + '</div>' +
-      '<div class="nm">' + esc(c.name) + '<em>' + c.stamps + ' sellos · Nivel ' + c.lvl + ' ' + esc(c.lvlName) + (c.first ? ' · primera visita' + (S.cfg.firstDouble ? ' (+1 sello)' : '') : '') + '</em>' +
-      (c.bday ? '<em style="color:#B4553A;font-weight:700">Semana de cumpleaños: ' + esc(S.cfg.bday) + ' · <u data-act="bday-give" role="button" tabindex="0" style="cursor:pointer">Entregar</u></em>' : '') +
-      (c.follow ? '<em style="color:#072E43;font-weight:700">¿Ya nos sigue en Instagram y TikTok? Míralo en su teléfono · <u data-act="follow-give" role="button" tabindex="0" style="cursor:pointer;color:#DC795A">Dar +' + c.follow + ' fichas</u></em>' : '') +
-      (c.test ? '<em style="color:#B4553A;font-weight:700">CLIENTE DE PRUEBA · no cuenta en ventas ni costos · <u data-act="prueba-pz" role="button" tabindex="0" style="cursor:pointer">Simular premio</u> · <u data-act="prueba-reset" role="button" tabindex="0" style="cursor:pointer">Reiniciar</u></em>' : '') +
-      (c.today && (c.today.stamps || c.today.prizes.length) ? '<em style="color:#B4553A;font-weight:700">Hoy ya ' + (c.today.stamps ? 'sumó ' + c.today.stamps + ' sello' + (c.today.stamps > 1 ? 's' : '') + ' (factura ' + c.today.bills.map(esc).join(', ') + ')' : '') + (c.today.stamps && c.today.prizes.length ? ' y ' : '') + (c.today.prizes.length ? 'canjeó ' + c.today.prizes.map(esc).join(', ') : '') + '</em>' : c.lastDays > 0 ? '<em>Última visita: hace ' + c.lastDays + ' día' + (c.lastDays > 1 ? 's' : '') + '</em>' : '') +
-      (c.locked ? '<em style="color:#B4553A;font-weight:700">Canjes bloqueados hoy (3 códigos equivocados)' + (socio() ? ' · <u data-act="ce-open" role="button" tabindex="0" style="cursor:pointer">Desbloquear</u>' : '. Avisa a un socio.') + '</em>' : '') +
-      (c.prizes || []).map(function (p) { return '<em style="color:#3E8E6E;font-weight:700">Premio por entregar: ' + esc(p.dish) + ' · <u data-act="pz-ask" role="button" tabindex="0" style="cursor:pointer">Pedir código</u> · <u data-act="nc-open" data-ref="' + esc(p.ref) + '" role="button" tabindex="0" style="cursor:pointer">Olvidó el código</u></em>'; }).join('') +
-      (socio() && !c.test ? '<em><u data-act="ce-open" role="button" tabindex="0" style="cursor:pointer">Cambiar celular o desbloquear</u></em>' : '') +
-      '</div><div class="btn" data-act="inv-open" role="button" tabindex="0" style="height:40px;padding:0 14px;font-size:13px">+ Sello</div>';
-  }
-  function cajaGo() {
-    var q = ($('#cx-q') || {}).value || '', t = q.replace(/\s/g, '');
-    if (!t) return toast('Escribe el celular del cliente o el código que te muestra.');
-    if (/^\d{9,12}$/.test(t)) return callS('buscarCliente', { celular: t }).then(function (r) { if (!r.ok) return; S.found = r.cliente; renderFound(sec('panel')); });
-    var u = t.toUpperCase().replace(/[^A-Z0-9]/g, '');
-    if (/^GC/.test(u)) { $('#gc-code') && ($('#gc-code').value = u); return gcFind(u); }
-    if (u.length === 8) return prizeConfirm(u.slice(0, 4) + '-' + u.slice(4));
-    if (u.length === 6) { var tc = $('#turn-code'); if (tc) { tc.value = u; tc.scrollIntoView({ block: 'center' }); } return toast('Es un código de fichas: elige abajo si juega ya o a una hora.'); }
-    toast('No reconozco ese dato. Escribe el celular (10 números) o el código del cliente.');
-  }
-  function prizeConfirm(code) {
-    var c = S.found;
-    sheet('ov-qr', '<div class="cfg"><h2>Entregar premio</h2><p class="t">' + (code ? 'Código <b>' + esc(code) + '</b>. ' : 'Pide al cliente el código de su app (nunca se lo pidas por mensaje). ') + 'Al confirmar, el código queda usado y no sirve otra vez. Con 3 códigos equivocados, sus canjes se bloquean hasta mañana.</p>' +
-      (code ? '' : '<label class="mini" for="pz-code" style="margin-top:12px;display:block">Código del premio</label><input class="field" id="pz-code" autocapitalize="characters" maxlength="9" placeholder="ABCD-1234">') +
-      (c ? '<p class="t" style="margin-top:8px">Cliente: <b>' + esc(c.name) + '</b> · ' + esc(fmtTel(c.tel)) + '</p>' : '<label class="mini" for="pz-cel" style="margin-top:12px;display:block">Celular del cliente</label><input class="field" id="pz-cel" inputmode="numeric" maxlength="10" placeholder="0900000000">') +
-      '<label class="mini" for="pz-fac" style="margin-top:12px;display:block">Número de factura (opcional)</label><input class="field" id="pz-fac" inputmode="numeric" placeholder="001-001-000123">' +
-      '<div class="btn" data-act="prize-go" data-code="' + esc(code) + '" role="button" tabindex="0">Confirmar y entregar</div><div class="btn ghost" data-act="close" role="button" tabindex="0">Cancelar</div></div>');
-  }
-  function prizeGo(code) {
-    var cel = S.found ? S.found.tel : (($('#pz-cel') || {}).value || '').replace(/\D/g, '');
-    if (!code) code = ($('#pz-code') || {}).value || '';
-    callS('canjearPremio', { codigo: code, celular: cel, factura: ($('#pz-fac') || {}).value || '' }).then(function (r) {
-      if (!r.ok) { if (S.found) callS('buscarCliente', { celular: S.found.tel }, { quiet: true }).then(function (x) { if (x.ok) { S.found = x.cliente; renderFound(sec('panel')); } }); return; }
-      prizeDone(r);
-    });
-  }
-  function prizeDone(r) {
-    {
-      closeOv(); $('#cx-q').value = ''; if (S.found) callS('buscarCliente', { celular: S.found.tel }, { quiet: true }).then(function (x) { if (x.ok) { S.found = x.cliente; renderPanel(); } }); renderPanel();
-      sheet('ov-qr', '<h2>Entrega el premio</h2><p class="t"><b>' + esc(r.premio.dish) + '</b> para ' + esc(r.premio.who) + ' (' + esc(r.premio.de || 'Nivel ' + r.premio.lvl) + '). El código ya quedó usado.</p><div class="btn" data-act="close" role="button" tabindex="0">Listo</div>');
-    }
-  }
-  function followGive() {
-    if (!S.found) return;
-    callS('seguirDar', { celular: S.found.tel }).then(function (r) { if (!r.ok) return; S.found = r.cliente; renderPanel(); toast('+' + r.f + ' fichas para ' + esc(primer(r.cliente.name)) + ' por seguirnos.'); });
-  }
-  function bdayGive() {
-    if (!S.found) return;
-    callS('cumpleEntregar', { celular: S.found.tel }).then(function (r) { if (!r.ok) return; S.found = r.cliente; renderPanel(); toast('Regalo de cumpleaños entregado: ' + esc(S.cfg.bday) + '.'); });
-  }
-  function openLogAll() {
-    sheet('ov-qr', '<h2>Registro de cambios</h2><p class="t">Todo lo que se hace en el panel queda con el nombre de quien lo hizo.</p><div style="max-height:60vh;overflow:auto;margin-top:8px">' +
-      S.log.map(function (e) { return '<div class="lg" style="display:flex;gap:10px;padding:7px 0;font:500 12px/1.35 DM Sans"><span style="font:700 11px DM Sans;color:#6A7C86;width:38px;flex:none">' + esc(e[0]) + '</span><span>' + e[1] + '</span></div>'; }).join('') +
-      '</div><div class="btn ghost" data-act="close" role="button" tabindex="0">Cerrar</div>');
-  }
-  function openStaffNew() {
-    var o = sheet('ov-qr', '<div class="cfg"><h2>Agregar al personal</h2><p class="t">Cada persona entra con lo suyo y todo queda registrado con su nombre.</p>' +
-      '<h3>NOMBRE</h3><input class="field" id="sn-name" maxlength="30" placeholder="Ejemplo: Daniela">' +
-      '<h3>ROL</h3><div class="osw pick" id="sn-rol"><div data-v="0" class="on">Mesero</div><div data-v="1">Socio</div></div>' +
-      '<h3 id="sn-lab">PIN DE 4 NÚMEROS</h3><input class="field" id="sn-pin" inputmode="numeric" maxlength="4" type="password" autocomplete="new-password">' +
-      '<p class="hint" id="sn-hint">El mesero entra con su PIN. Un socio puede cambiar ajustes, aprobar publicaciones y ver el control de premios.</p>' +
-      errBox('sn-err') +
-      '<div class="btn" data-act="staff-save" role="button" tabindex="0">Agregar</div><div class="btn ghost" data-act="close" role="button" tabindex="0">Cancelar</div></div>');
-    $('#sn-rol', o).addEventListener('click', function () {
-      setTimeout(function () {
-        var so = !!$('#sn-rol .on[data-v="1"]', o), f = $('#sn-pin', o); f.value = '';
-        $('#sn-lab', o).textContent = so ? 'CLAVE TEMPORAL' : 'PIN DE 4 NÚMEROS';
-        f.maxLength = so ? 64 : 4; f.inputMode = so ? 'text' : 'numeric';
-        $('#sn-hint', o).textContent = so ? '8 caracteres o más, con letras y números. Al entrar la primera vez la cambia por la suya y activa la verificación en 2 pasos.' : 'El mesero entra con su PIN. Un socio puede cambiar ajustes, aprobar publicaciones y ver el control de premios.';
-      }, 0);
-    });
-  }
-  function staffSave() {
-    var so = !!$('#sn-rol .on[data-v="1"]');
-    callS('personalGuardar', { nombre: $('#sn-name').value, pin: $('#sn-pin').value, socio: so }, { err: showErr('sn-err') })
-      .then(function (r) { if (!r.ok) return; closeOv(); renderPanel(); toast(so ? 'Listo. Dale la clave temporal en persona.' : 'Listo. Ya puede entrar con su PIN.'); });
-  }
-  function openStaffPin(id) {
-    var w = S.waiters.filter(function (x) { return x.id === id; })[0]; if (!w) return;
-    var me = w.name === who();
-    if (!w.socio) return sheet('ov-qr', '<div class="cfg"><h2>PIN de ' + esc(w.name) + '</h2><p class="t">' + (w.locked ? 'Su PIN está bloqueado por intentos fallidos. ' : '') + 'Escribe un PIN nuevo de 4 números y díselo en persona.</p>' +
-      '<input class="field" id="sp-pin" inputmode="numeric" maxlength="4" type="password" autocomplete="new-password" style="margin-top:12px">' + errBox('sp-err') +
-      '<div class="btn" data-act="staff-pin-go" data-id="' + esc(id) + '" role="button" tabindex="0">Cambiar PIN</div><div class="btn ghost" data-act="close" role="button" tabindex="0">Cancelar</div></div>');
-    if (me) return sheet('ov-qr', '<h2>Tu acceso</h2><p class="t">Entras con tu clave y el código de Google Authenticator. Si olvidas la clave o cambias de celular, pide a otro socio que te dé una clave temporal o te reinicie los 2 pasos.</p>' + CLOSE());
-    sheet('ov-qr', '<div class="cfg"><h2>Acceso de ' + esc(w.name) + '</h2><p class="t">' + (w.locked ? '<b>Está bloqueado por intentos fallidos.</b> ' : '') + (w.two ? 'Tiene la verificación en 2 pasos activa.' : 'Todavía no activa la verificación en 2 pasos.') + '</p>' +
-      (w.locked ? '<div class="btn" data-act="staff-unlock" data-id="' + esc(id) + '" role="button" tabindex="0">Desbloquear</div>' : '') +
-      '<h3>CLAVE TEMPORAL (SI LA OLVIDÓ)</h3><input class="field" id="sp-pin" maxlength="64" type="password" autocomplete="new-password">' +
-      '<p class="hint">8 caracteres o más, con letras y números. Al entrar la cambia por la suya.</p>' + errBox('sp-err') +
-      '<div class="btn ghost2" data-act="staff-pin-go" data-id="' + esc(id) + '" role="button" tabindex="0">Dar clave temporal</div>' +
-      (w.two ? '<div class="btn ghost2" data-act="staff-2fa" data-id="' + esc(id) + '" role="button" tabindex="0">Reiniciar sus 2 pasos (cambió de celular)</div>' : '') +
-      CLOSE('Cancelar') + '</div>');
-  }
+
   /* socios: add or remove album stamps */
-  var ST_NEW = '';
-  function renderStampsAdm(s) {
-    var box = $('.stadm', s);
-    if (!socio()) { if (box) box.remove(); return; }
-    if (!box) { $('.dishes', s).insertAdjacentHTML('afterend', '<div class="c sec stadm"></div>'); box = $('.stadm', s); }
-    setupStamps();
-    var ex = (S.cfg.stExtra || []).filter(function (x) { return x.on; }), off = (S.cfg.stHide || []).length;
-    box.innerHTML = '<div class="h"><div class="h2" style="font-size:16px">Sellos del álbum</div><span class="add" data-act="st-new" role="button" tabindex="0">+ Agregar sello</span></div>' +
-      '<p class="hint" style="font:500 11.5px/1.4 DM Sans;color:#6A7C86;margin:0 0 8px"><b style="color:#072E43">' + NST + ' sellos activos</b>' + (ex.length ? ' · ' + ex.length + ' agregados por ustedes' : '') + (off ? ' · ' + off + ' quitados' : '') + '. Los que ya tiene un cliente se quedan en su álbum.</p>' +
-      '<div class="btn ghost" data-act="st-adm" role="button" tabindex="0" style="height:44px;font-size:13.5px">Ver y quitar sellos</div>';
-  }
-  function openStAdm() {
-    var off = S.cfg.stHide || [], ex = S.cfg.stExtra || [], ids = [];
-    for (var i = 0; i < BASE_N; i++) ids.push(i);
-    ex.forEach(function (x) { ids.push(x.id); });
-    sheet('ov-qr', '<h2>Sellos del álbum</h2><p class="t">Toca un sello para quitarlo o volver a activarlo. Los quitados ya no salen en las tarjetas nuevas.</p>' +
-      '<div class="stg">' + ids.map(function (id) {
-        var on = id < BASE_N ? off.indexOf(id) < 0 : (ex.filter(function (x) { return x.id === id; })[0] || {}).on;
-        return '<div class="sti' + (on ? '' : ' off') + '" data-act="st-tog" data-id="' + id + '" role="button" tabindex="0" title="' + esc(M77S.name[id] || '') + '">' + stImg(id) + (on ? '' : '<i>Quitado</i>') + '</div>';
-      }).join('') + '</div><div class="btn ghost" data-act="close" role="button" tabindex="0">Listo</div>');
-  }
-  function stTog(id) {
-    var isEx = id >= BASE_N, on;
-    if (isEx) on = !((S.cfg.stExtra || []).filter(function (x) { return x.id === id; })[0] || {}).on;
-    else on = (S.cfg.stHide || []).indexOf(id) >= 0;
-    callS(isEx ? 'selloQuitar' : 'selloOcultar', { id: id, on: on }).then(function (r) {
-      if (!r.ok) return;
-      var g = $('.stg'), y = g ? g.scrollTop : 0; openStAdm(); var g2 = $('.stg'); if (g2) g2.scrollTop = y;
-      renderPanel(); toast(on ? 'Sello activado.' : 'Sello quitado: ya no sale en tarjetas nuevas.');
-    });
-  }
-  function openStNew() {
-    ST_NEW = '';
-    var o = sheet('ov-qr', '<div class="cfg"><h2>Agregar sello</h2><p class="t">Sube la imagen del sello (mejor cuadrada y con fondo transparente) y ponle un nombre.</p>' +
-      '<label class="ph-up" for="st-file" id="st-prev" style="aspect-ratio:1;max-width:180px;margin:10px auto 0;display:flex;align-items:center;justify-content:center;border-radius:22px;background:#F6EEDF;cursor:pointer;font:600 13px DM Sans;color:#6A7C86">Elegir imagen</label><input type="file" id="st-file" accept="image/*" hidden>' +
-      '<h3>NOMBRE DEL SELLO</h3><input class="field" id="st-name" maxlength="40" placeholder="Ej. Cangrejo surfista">' +
-      '<div class="err" id="st-err" hidden style="margin-top:10px;font:600 12.5px DM Sans;color:#B4553A"></div>' +
-      '<div class="btn" data-act="st-save" role="button" tabindex="0">Agregar al álbum</div><div class="btn ghost" data-act="close" role="button" tabindex="0">Cancelar</div></div>');
-    $('#st-file', o).addEventListener('change', function () {
-      var f = this.files && this.files[0]; if (!f) return;
-      var rd = new FileReader(); rd.onload = function () { var im = new Image(); im.onload = function () {
-        var n = Math.min(im.width, im.height), cv = document.createElement('canvas'); cv.width = cv.height = 360;
-        cv.getContext('2d').drawImage(im, (im.width - n) / 2, (im.height - n) / 2, n, n, 0, 0, 360, 360);
-        ST_NEW = cv.toDataURL('image/png'); if (ST_NEW.length > 900000) ST_NEW = cv.toDataURL('image/webp', .9);
-        $('#st-prev').innerHTML = '<img src="' + ST_NEW + '" alt="" style="width:100%;height:100%;object-fit:contain">';
-      }; im.src = rd.result; }; rd.readAsDataURL(f);
-    });
-  }
-  function stSave() {
-    var er = $('#st-err'), nm = ($('#st-name').value || '').trim();
-    function bad(m) { er.textContent = m; er.hidden = false; }
-    if (!ST_NEW) return bad('Elige la imagen del sello.');
-    if (nm.length < 2) return bad('Escribe el nombre del sello.');
-    callS('selloAgregar', { name: nm, photo: ST_NEW }, { err: function (r) { bad(r.error); return true; } }).then(function (r) {
-      if (!r.ok) return; closeOv(); renderPanel(); toast('Sello agregado: ya puede salir en las tarjetas.');
-    });
-  }
-  function renderDishes(s) {
-    var box = $('.dishes', s);
-    if (!box) { $('.kp', s).insertAdjacentHTML('afterend', '<div class="c sec dishes"></div>'); box = $('.dishes', s); }
-    var h = '<div class="h"><div class="h2" style="font-size:16px">Platos premio</div><span class="add" data-act="dish-new" role="button" tabindex="0">+ Agregar plato</span></div>' +
-      '<p class="hint" style="font:500 11.5px/1.4 DM Sans;color:#6A7C86;margin:0 0 4px">Platos del menú que se ganan en cada nivel. Los clientes ven la foto.</p>';
-    LEVELS.forEach(function (L) {
-      var ds = dishesOf(L.n, true);
-      h += '<div class="lvh">NIVEL ' + L.n + ' · ' + L.name.toUpperCase() + ' · ' + L.need + ' SELLOS</div>';
-      if (!dishesOf(L.n).length) h += '<div class="warn">Sin plato visible: los clientes verán «Premio por anunciar».</div>';
-      h += ds.map(function (d) {
-        return '<div class="dsh">' + dThumb(d, 48, 48, 12, L.icon) + '<div class="t">' + esc(d.name) + '<em class="' + (d.on ? '' : 'off') + '">' + (d.on ? (d.photo ? 'Visible para clientes' : 'Visible · falta la foto') : 'Oculto para clientes') + '</em></div><span class="ed" data-act="dish-edit" data-id="' + d.id + '" role="button" tabindex="0">Editar</span></div>';
-      }).join('');
-    });
-    box.innerHTML = h;
-  }
 
   /* ---------- Fichas 77: se ganan con publicidad, se juegan en la app ---------- */
   var P_CAM = '<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".8" fill="#fff"/>';
-  var P_DART = '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.4" fill="#fff"/>';
-  var P_SUN = '<circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/>';
+
   var P_PLAY = '<path d="M7 4.5v15l12-7.5z"/>';
   var EICON = { story: P_CAM, reel: '<rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9.5v5l4.5-2.5z"/>', wa: '<path d="M4 20l1.4-4A8 8 0 1 1 8 18.6z"/>', follow: '<circle cx="9" cy="8" r="3.5"/><path d="M3 20c.5-3.5 3-5.5 6-5.5s5.5 2 6 5.5M18 8v6M15 11h6"/>', invite: '<path d="M4 12h12M12 6l6 6-6 6"/>' };
   var DAYN = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'];
   var MES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
-  function today() { var d = new Date(); return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(); }
-  function week() { var d = new Date(), j = new Date(d.getFullYear(), 0, 1); return d.getFullYear() + 'w' + Math.ceil(((d - j) / 864e5 + j.getDay() + 1) / 7); }
-  function month() { var d = new Date(); return d.getFullYear() + '-' + (d.getMonth() + 1); }
-  function monthEnd() { var d = new Date(); return new Date(d.getFullYear(), d.getMonth() + 1, 0).getDate() + ' de ' + MES[d.getMonth()]; }
+
   function age() {
     if (!S.user || !S.user.birth) return 0;
     var p = S.user.birth.split('/'), b = new Date(+p[2], +p[1] - 1, +p[0]), n = new Date();
@@ -4685,8 +4335,6 @@ var M77LOGO = {
   }
   // fichas last one calendar month: on the 1st the unspent ones expire
   // each batch of fichas expires 60 days after it was earned
-  var FICHA_DAYS = 60;
-
 
   function expire() { return 0; } // the server drops expired fichas
   function fdate(ms) { var d = new Date(ms); return d.getDate() + ' de ' + MES[d.getMonth()]; }
@@ -4953,244 +4601,29 @@ var M77LOGO = {
       toast('Se guardó tu imagen. Ábrela en Instagram, súbela a tu historia y etiqueta a ' + esc(S.cfg.ig) + '.');
     });
   }
-  function renderSala(s) {
-    var box = $('.sala', s), m = S.cfg.playMode, open = playOpen(), so = socio();
-    if (!box) { $('.kp', s).insertAdjacentHTML('afterend', '<div class="c sec sala"></div>'); box = $('.sala', s); }
-    var d = new Date(), next = ('0' + (d.getHours() + 1) % 24).slice(-2) + ':00';
-    box.innerHTML = '<div class="h"><div class="h2" style="font-size:16px">Sala de Juegos (con fichas)</div><span class="chip c2" style="pointer-events:none;background:' + (open ? '#3E8E6E' : '#B4553A') + '">' + (open ? 'ABIERTA' : 'CERRADA') + '</span></div>' +
-      (so ? '<div class="osw" style="margin-top:8px">' + [['on', 'Abrir ya'], ['off', 'Cerrar ya'], ['auto', 'Por horario']].map(function (x) { return '<div data-act="sala-mode" data-v="' + x[0] + '" role="button" tabindex="0" style="cursor:pointer" class="' + (m === x[0] ? 'on' : '') + '">' + x[1] + '</div>'; }).join('') + '</div>' : '') +
-      '<p style="font:500 11.5px/1.4 DM Sans;color:#6A7C86;margin:8px 2px 0">' + (m === 'auto' ? 'Abierta ' + playTxt().toLowerCase() + '.' + (so ? ' Cámbialo en Ajustes.' : '') : m === 'on' ? 'Abierta hasta que un socio la cierre.' : 'Cerrada para todos. Los turnos que ya empezaron terminan normal; los demás quedan en pausa.') + '</p>' +
-      S.turns.map(function (t) {
-        return '<div class="turn"><div class="lab2">TURNO DE ' + esc(t.who.toUpperCase()) + ' · ' + t.used + ' DE ' + t.n + ' OPORTUNIDADES</div>' +
-          '<p class="tnow">' + (t.ready ? 'Jugando ahora.' : 'Programado a las ' + esc(t.at) + '.') + '</p>' +
-          (t.ready ? (m === 'off' && !t.used && !t.vid ? '<p class="capl" style="color:#B4553A;font-weight:600">Sala cerrada: este turno está en pausa y todavía no empieza.</p>' : turnPanel(t)) : '') +
-          '<p class="tnow"><span data-act="turn-end" data-tid="' + esc(t.id) + '" role="button" tabindex="0" style="margin:0">Terminar turno</span></p></div>';
-      }).join('') +
-      '<div class="turn"><div class="lab2">CANJEAR CÓDIGO DE FICHAS</div>' +
-      '<input class="field" id="turn-code" maxlength="6" autocapitalize="characters" autocomplete="off" placeholder="Código del cliente" style="margin-top:8px;text-transform:uppercase;letter-spacing:3px;font-weight:700">' +
-      '<div class="row3"><div class="btn' + (open ? '' : ' off') + '" data-act="turn-now" role="button" tabindex="0">Canjear y jugar ya</div><input class="field" id="turn-at" type="time" value="' + next + '" aria-label="Hora del turno"><div class="btn ghost2" data-act="turn-at" role="button" tabindex="0">Canjear y programar</div></div></div>';
-  }
-  function giveTurn(at) {
-    var typed = (($('#turn-code') || {}).value || '').trim().toUpperCase();
-    if (!typed) return toast('Escribe el código que te muestra el cliente.');
-    if (at !== 'now' && !/^\d{2}:\d{2}$/.test(at)) return toast('Elige la hora del turno.');
-    callS('turnoDar', { codigo: typed, at: at }).then(function (r) {
-      if (!r.ok) return;
-      renderPanel(); toast('Código canjeado: ' + r.n + ' oportunidades. ' + (at === 'now' ? 'Entrégale el juego a ' + esc(r.who) + '.' : 'Turno de ' + esc(r.who) + ' a las ' + esc(r.at) + '.'));
-    });
-  }
+
   // while the client plays, staff count each chance and record any prize won
-  function winsToday() { return S.winsToday || 0; }
 
-
-  function turnPanel(t) {
-    var left = t.n - t.used, cap = t.cap;
-    return '<div class="tp"><p class="capl">Premios entregados hoy: <b>' + winsToday() + ' de ' + S.cfg.capDay + '</b>' + (cap ? '<br><span>' + esc(cap) + '. Si acierta, juega solo por diversión.</span>' : '') + '</p>' +
-      vidPanel(t) + '<div class="btn ghost2" data-act="turn-try" data-tid="' + esc(t.id) + '" role="button" tabindex="0">Usó 1 oportunidad (quedan ' + left + ')</div>' +
-      S.cfg.games.filter(function (g) { return g.on; }).map(function (g) {
-        var p = g.adult && !t.adult ? g.prizeMinor : g.prize;
-        return '<div class="gwin' + (cap || !t.vid ? ' dis' : '') + '" data-act="turn-win" data-tid="' + esc(t.id) + '" data-id="' + g.id + '" role="button" tabindex="0"><span>' + esc(g.name) + '</span><b>Ganó: ' + esc(p) + '</b></div>';
-      }).join('') + '</div>';
-  }
-  function turnTry(tid) {
-    callS('turnoUsar', { id: tid }).then(function (r) { if (!r.ok) return; renderPanel(); if (r.fin) toast('Se acabaron las oportunidades. Turno terminado.'); });
-  }
   // the whole turn is filmed from a phone on a stand: the video proves each prize and, with consent, becomes ad content
   var VIDS = {}, P_SNAP = '<rect x="3" y="6" width="13" height="12" rx="2.5"/><path d="M16 10.5l5-3v9l-5-3z"/>';
-  function endTurn(tid) {
-    callS('turnoTerminar', { id: tid }).then(function (r) { if (r.ok) { renderPanel(); toast('Turno terminado.'); } });
-  }
+  
   function vidUrl(id) { return VIDS[id] || M77API.videos[id] || ''; }
   function vidBox(id, cls) {
     var u = vidUrl(id);
     return u ? '<video class="' + (cls || 'vplay') + '" src="' + u + '" controls playsinline preload="metadata"></video>' : '<div class="' + (cls || 'vplay') + ' vnone">' + line(P_SNAP, '#FFF0D8', 28, 2) + '<span>' + (M77API.demo ? 'En el demo el video se ve solo en el teléfono que lo grabó.' : 'El video está guardado en el Drive del Muelle.') + '</span></div>' +
       (!u && !M77API.demo ? '<a class="btn ghost2" href="https://drive.google.com/file/d/' + encodeURIComponent(id) + '/view" target="_blank" rel="noopener" style="display:flex;text-decoration:none;margin-top:8px">Abrir video</a>' : '');
   }
-  function attachVid(f, tid) {
-    if (!f || !tid) return;
-    if (f.size > 45 * 1048576) return toast('El video pesa más de 45 MB. Graba en calidad normal (no 4K) o un turno más corto.');
-    toast('Subiendo el video del turno…');
-    var rd = new FileReader();
-    rd.onload = function () {
-      var url = ''; try { url = URL.createObjectURL(f); } catch (e) { }
-      callS('turnoVideo', { id: tid, video: rd.result }).then(function (r) {
-        if (!r.ok) return;
-        var t = S.turns.filter(function (x) { return x.id === tid; })[0];
-        if (t && t.vid && url) { VIDS[t.vid.id] = url; M77API.videos[t.vid.id] = url; }
-        renderPanel(); toast('Video del turno guardado. Ya puedes registrar los premios.');
-      });
-    };
-    rd.readAsDataURL(f);
-  }
-  function turnWin(tid, gid) {
-    var t = S.turns.filter(function (x) { return x.id === tid; })[0]; if (!t) return;
-    if (t.cap) return toast(esc(t.cap) + '. Si acierta, juega solo por diversión.');
-    if (!t.vid) return toast('Primero graba el video del turno. Sin video no se puede registrar el premio.');
-    callS('turnoGano', { id: tid, juego: gid }).then(function (r) {
-      if (!r.ok) return;
-      renderPanel(); toast('Registrado: ' + esc(t.who) + ' ganó ' + esc(r.premio) + '. Entrégalo ahora.' + (r.fin ? ' Turno terminado.' : ''));
-    });
-  }
-  function vidPanel(t) {
-    var v = t.vid;
-    if (!v) return '<label class="vrec" for="t-vid-' + esc(t.id) + '">' + line(P_SNAP, '#fff', 18, 2.2) + 'Grabar el turno</label><input type="file" class="t-vid" id="t-vid-' + esc(t.id) + '" data-tid="' + esc(t.id) + '" accept="video/*" capture="environment" hidden>' +
-      '<p class="capl">Pon el celular en el soporte frente al juego y graba todo el turno. <b>Sin video no se registran premios.</b></p>';
-    return '<div class="vok" data-act="vid-see" data-id="' + esc(v.id) + '" role="button" tabindex="0">' + line(P_CHECK, '#3F8F6B', 16, 2.8) + '<span>Video del turno guardado<em>' + (t.ads ? 'El cliente aceptó usarlo en publicidad' : !t.adult ? 'Menor de edad: solo para control' : 'Sin permiso de publicidad: solo para control') + '</em></span><b>Ver</b></div>';
-  }
-  // socios see how often each waiter's clients win; a rate far above the rest raises an alert
-  function staffRows() {
-    var names = Object.keys(S.stats), T = 0, W = 0;
-    names.forEach(function (n) { T += S.stats[n].t; W += S.stats[n].w; });
-    return names.map(function (n) {
-      var x = S.stats[n], oT = T - x.t, oW = W - x.w, r = x.t ? x.w / x.t : 0, ro = oT ? oW / oT : 0;
-      return { n: n, t: x.t, w: x.w, r: r, flag: x.t >= 20 && x.w >= 4 && r > 2 * Math.max(ro, .02), k: ro ? r / ro : 0 };
-    });
-  }
-  function renderCtrl(s) {
-    var box = $('.ctrl', s);
-    if (!socio()) { if (box) box.remove(); return; }
-    if (!box) { $('.wins', s).insertAdjacentHTML('afterend', '<div class="c sec ctrl"></div>'); box = $('.ctrl', s); }
-    var rows = staffRows(), al = rows.filter(function (r) { return r.flag; });
-    box.innerHTML = '<div class="h"><div class="h2" style="font-size:16px">Control de premios</div><span class="chip ' + (al.length ? 'c2' : '') + '" style="pointer-events:none">' + (al.length ? al.length + ' alerta' + (al.length > 1 ? 's' : '') : 'Todo normal') + '</span></div>' +
-      '<p style="font:500 11.5px/1.4 DM Sans;color:#6A7C86;margin:0 0 6px">Cuántas veces ganan los clientes según quién registró el juego. Solo lo ven los socios.</p>' +
-      al.map(function (r) { return '<div class="alrt"><b>Revisar a ' + esc(r.n) + '</b>Sus clientes ganan ' + Math.round(r.r * 100) + '% de las veces, ' + (r.k >= 2 ? 'unas ' + Math.round(r.k) + ' veces más que con el resto' : 'mucho más que el resto') + '. Mira los videos de sus premios.</div>'; }).join('') +
-      rows.map(function (r) { return '<div class="sr' + (r.flag ? ' fl' : '') + '"><div class="t">' + esc(r.n) + '<em>' + r.t + ' oportunidades · ' + r.w + ' premio' + (r.w === 1 ? '' : 's') + '</em></div><b>' + Math.round(r.r * 100) + '%</b><span class="ed" data-act="ctrl-ph" data-n="' + esc(r.n) + '" role="button" tabindex="0">Videos</span></div>'; }).join('');
-  }
-  function ctrlPhotos(n) {
-    var w = (S.wins || []).filter(function (x) { return x.by === n; });
-    sheet('ov-qr', '<h2>Premios registrados por ' + esc(n) + '</h2><p class="t">Cada premio queda con el video del turno. Si el video no muestra el acierto, habla con ' + esc(n) + '.</p>' +
-      (w.length ? w.map(function (x) { return '<div class="vrow">' + (x.vid ? vidBox(x.vid) : '') + '<span>' + esc(x.time) + ' · ' + esc(x.who) + ' · ' + esc(x.t) + '</span></div>'; }).join('') : '<p class="t">No hay premios de ' + esc(n) + ' sin descontar del inventario.</p>') +
-      '<div class="btn ghost" data-act="close" role="button" tabindex="0">Cerrar</div>');
-  }
-  // socios: videos with the client's consent, ready to edit into ads
-  function renderAdsVids(s) {
-    var box = $('.advids', s), v = S.vids;
-    if (!socio()) { if (box) box.remove(); return; }
-    if (!box) { $('.ctrl', s).insertAdjacentHTML('afterend', '<div class="c sec advids"></div>'); box = $('.advids', s); }
-    box.innerHTML = '<div class="h"><div class="h2" style="font-size:16px">Videos para publicidad</div><span class="chip c2" style="pointer-events:none">' + v.length + '</span></div>' +
-      '<p style="font:500 11.5px/1.4 DM Sans;color:#6A7C86;margin:0 0 6px">Turnos grabados de clientes mayores de 18 que aceptaron salir en las redes del Muelle. Los de menores o sin permiso quedan solo para control.</p>' +
-      (v.length ? v.map(function (x) { var u = vidUrl(x.id) || (M77API.demo ? '' : x.url); return '<div class="sr"><div class="t">' + esc(x.who) + '<em>' + esc(x.date) + ' · ' + (x.wins ? x.wins + ' premio' + (x.wins > 1 ? 's' : '') : 'sin premio') + '</em></div>' + (u ? '<a class="ed" href="' + esc(u) + '" target="_blank" rel="noopener">Abrir</a>' : '<span class="ed" data-act="vid-see" data-id="' + esc(x.id) + '" role="button" tabindex="0">Ver</span>') + '</div>'; }).join('') : '<p style="font:500 13px DM Sans;color:#6A7C86;padding:6px 0">Todavía no hay videos con permiso.</p>');
-  }
 
-  function renderWins(s) {
-    var box = $('.wins', s), w = (S.wins || []).filter(function (x) { return !x.off; });
-    if (!box) { $('.sala', s).insertAdjacentHTML('afterend', '<div class="c sec wins"></div>'); box = $('.wins', s); }
-    var tot = {}; w.forEach(function (x) { tot[x.t] = (tot[x.t] || 0) + 1; });
-    var sum = Object.keys(tot).map(function (k) { return '<b>' + tot[k] + '</b> ' + esc(k); }).join(' · ');
-    box.innerHTML = '<div class="h"><div class="h2" style="font-size:16px">Premios de juegos por descontar</div><span class="chip c2" style="pointer-events:none">' + w.length + '</span></div>' +
-      '<p style="font:500 11.5px/1.4 DM Sans;color:#6A7C86;margin:0 0 6px">Entrega el premio en el momento y márcalo. Al cerrar caja, descuéntalos del inventario.</p>' +
-      (w.length ? '<div class="wsum">' + sum + '</div>' + w.map(function (x) {
-        return '<div class="wr"><span class="tm">' + esc(x.time) + '</span>' + (x.vid ? '<span class="wph vid" data-act="vid-see" data-id="' + esc(x.vid) + '" role="button" aria-label="Ver video">' + line(P_SNAP, '#FFF0D8', 16, 2) + '</span>' : '') + '<div class="t">' + esc(x.t) + '<em>' + esc(x.who) + ' · ' + esc(x.game) + (x.by ? ' · registró ' + esc(x.by) : '') + '</em></div><span class="gv' + (x.given ? ' on' : '') + '" data-act="win-give" data-id="' + esc(x.id) + '" role="button" tabindex="0">' + (x.given ? 'Entregado' : 'Entregar') + '</span></div>';
-      }).join('') + '<div class="btn" data-act="win-close" role="button" tabindex="0" style="margin-top:12px;height:48px;font-size:14px">Descontar entregados del inventario</div>' : '<p style="font:500 13px DM Sans;color:#6A7C86;padding:6px 0">No hay premios pendientes.</p>');
-  }
-  function renderGcards(s) {
-    var box = $('.gcards', s), P = S.pgcs.filter(function (g) { return g.st === 'pend'; }), A = S.pgcs.filter(function (g) { return g.st === 'ok' && g.bal > 0; });
-    if (!box) { $('.wins', s).insertAdjacentHTML('afterend', '<div class="c sec gcards"></div>'); box = $('.gcards', s); }
-    var tot = A.reduce(function (a, g) { return a + g.bal; }, 0);
-    box.innerHTML = '<div class="h"><div class="h2" style="font-size:16px">Tarjetas de regalo</div><span class="chip c2" style="pointer-events:none">' + P.length + '</span></div>' +
-      '<p style="font:500 11.5px/1.4 DM Sans;color:#6A7C86;margin:0 0 6px">El código se crea solo cuando confirmas el pago. Transferencias: solo un socio, después de ver el dinero en la cuenta.</p>' +
-      (P.length ? P.map(function (g) {
-        return '<div class="gq"><div class="t"><b>$' + g.amt + '</b> para ' + esc(g.to) + ' · de ' + esc(g.by) + '<em>' + (g.pay === 'tr' ? 'Transferencia' : 'Efectivo en caja') + ' · pedido ' + g.id + '</em></div><span class="sbt n" data-act="gc-no" data-id="' + g.id + '" role="button" tabindex="0" aria-label="Anular">' + line(P_X, '#DC795A', 16, 2.6) + '</span><span class="gv on" data-act="gc-ok" data-id="' + g.id + '" role="button" tabindex="0">Pago recibido</span></div>';
-      }).join('') : '<p style="font:500 13px DM Sans;color:#6A7C86;padding:4px 0">No hay pedidos esperando pago.</p>') +
-      '<div class="gfind"><input class="field" id="gc-code" placeholder="Código GC-…" maxlength="12" autocomplete="off" aria-label="Código de la tarjeta"><span class="gv on" data-act="gc-find" role="button" tabindex="0">Cobrar</span></div>' +
-      '<p style="font:600 11.5px DM Sans;color:#6A7C86;margin-top:8px">' + A.length + ' tarjeta' + (A.length === 1 ? '' : 's') + ' con saldo · ' + money(tot) + ' por consumir</p>';
-  }
-  function gcById(id) { return S.pgcs.filter(function (g) { return g.id === id; })[0]; }
-  function gcOk(id) {
-    var g = gcById(id); if (!g) return;
-    if (g.pay === 'tr' && needSocio('confirmar transferencias')) return;
-    callS('regaloPago', { id: id }).then(function (r) { if (r.ok) { renderPanel(); toast('Tarjeta ' + esc(r.code) + ' creada. ' + esc(r.by) + ' la recibe en Mis regalos para enviársela a ' + esc(r.to) + '.'); } });
-  }
-  function gcNo(id) {
-    if (needSocio('anular pedidos de tarjetas')) return;
-    callS('regaloAnular', { id: id }).then(function (r) { if (r.ok) { renderPanel(); toast('Pedido anulado.'); } });
-  }
-  function gcFind(code) {
-    var c = code || ($('#gc-code') || {}).value || '';
-    if (!c.trim()) return toast('Escribe el código de la tarjeta.');
-    callS('regaloBuscar', { codigo: c }).then(function (r) {
-      if (!r.ok) return;
-      var g = r.tarjeta;
-      sheet('ov-qr', '<div class="cfg"><h2>Tarjeta ' + esc(g.code) + '</h2><p class="t">Para <b>' + esc(g.to) + '</b>, de ' + esc(g.by) + '. Saldo: <b>' + money(g.bal) + '</b>.</p>' +
-        '<label class="mini" for="gc-amt" style="margin-top:14px;display:block">Valor de la factura</label><input class="field" id="gc-amt" inputmode="decimal" placeholder="$0.00">' +
-        '<p class="hint">Se descuenta hasta el saldo. Si la factura es mayor, el cliente paga la diferencia; si es menor, el saldo queda para otra visita.</p>' +
-        '<div class="err" id="gc-err" hidden style="margin-top:10px;font:600 12.5px DM Sans;color:#B4553A"></div>' +
-        '<div class="btn" data-act="gc-use" data-id="' + esc(g.id) + '" role="button" tabindex="0">Descontar</div><div class="btn ghost" data-act="close" role="button" tabindex="0">Cancelar</div></div>');
-    });
-  }
-  function gcUse(id) {
-    var er = $('#gc-err'), v = ($('#gc-amt').value || '').replace(',', '.');
-    if (!(parseFloat(v) > 0)) { er.textContent = 'Escribe el valor de la factura.'; er.hidden = false; return; }
-    callS('regaloCobrar', { id: id, monto: v }, { err: function (r) { er.textContent = r.error; er.hidden = false; return true; } }).then(function (r) {
-      if (!r.ok) return;
-      closeOv(); var q = $('#gc-code'); if (q) q.value = ''; renderPanel();
-      toast('Descontado $' + r.desc.toFixed(2) + '.' + (r.paga > 0 ? ' El cliente paga $' + r.paga.toFixed(2) + '.' : '') + (r.saldo > 0 ? ' Queda saldo de $' + r.saldo.toFixed(2) + '.' : ' Tarjeta usada completa.'));
-    });
-  }
-  function winGive(id) { callS('premioEntregar', { id: id }).then(function (r) { if (r.ok) renderPanel(); }); }
-  function winClose() {
-    if (needSocio('descontar del inventario')) return;
-    callS('premiosDescontar').then(function (r) { if (r.ok) { renderPanel(); toast('Descontado del inventario: ' + esc(r.txt) + '.'); } });
-  }
+  // socios see how often each waiter's clients win; a rate far above the rest raises an alert
+
+  // socios: videos with the client's consent, ready to edit into ads
+
   /* avisos al celular del socio: notificación cuando un cliente toca «Ya la subí» */
-  var PUSH = { st: '' };
+  
   function pushOk() { return 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window && window.isSecureContext && location.protocol !== 'file:'; }
   function iosNoApp() { return /iPhone|iPad|iPod/.test(navigator.userAgent) && !(window.navigator.standalone || matchMedia('(display-mode: standalone)').matches); }
-  function pushCheck() {
-    if (!pushOk() || PUSH.checked) return; PUSH.checked = 1;
-    navigator.serviceWorker.ready.then(function (r) { return r.pushManager.getSubscription(); }).then(function (sb) { PUSH.st = sb && Notification.permission === 'granted' ? 'on' : ''; if (PUSH.st) callS('avisoActivar', { endpoint: sb.endpoint }, { quiet: true }); var b = $('.pushb'); if (b) b.outerHTML = pushBox(); }).catch(function () { });
-  }
-  function pushBox() {
-    if (!S.vapid) return '';
-    setTimeout(pushCheck, 0);
-    if (PUSH.st === 'on') return '<div class="pushb on">' + line(P_CHECK, '#3E8E6E', 15, 3) + 'Avisos activos en este celular</div>';
-    if (iosNoApp()) return '<div class="pushb">En iPhone, primero instala la app (Compartir → Agregar a inicio) y ábrela desde el ícono para activar los avisos.</div>';
-    if (!pushOk()) return '<div class="pushb">Este navegador no permite avisos. Abre la app en Chrome o instálala en tu celular.</div>';
-    if (Notification.permission === 'denied') return '<div class="pushb">Bloqueaste las notificaciones. Actívalas en los ajustes del navegador para esta app.</div>';
-    return '<div class="pushb act" data-act="push-on" role="button" tabindex="0">' + line('<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/>', '#fff', 16, 2.2) + 'Activar avisos en este celular</div>';
-  }
-  function pushOn() {
-    function b64u(s) { s = s.replace(/-/g, '+').replace(/_/g, '/'); while (s.length % 4) s += '='; var r = atob(s), o = new Uint8Array(r.length); for (var i = 0; i < r.length; i++) o[i] = r.charCodeAt(i); return o; }
-    Notification.requestPermission().then(function (pm) {
-      if (pm !== 'granted') { toast('Sin permiso no podemos avisarte. Puedes activarlo después.'); return; }
-      return navigator.serviceWorker.ready.then(function (r) { return r.pushManager.getSubscription().then(function (sb) { return sb || r.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: b64u(S.vapid) }); }); })
-        .then(function (sb) { return callS('avisoActivar', { endpoint: sb.endpoint }); })
-        .then(function (r) { if (r && r.ok) { PUSH.st = 'on'; renderPanel(); toast('Listo. Te avisaremos en este celular cuando un cliente suba su publicación.'); } });
-    }).catch(function () { toast('No se pudieron activar los avisos en este celular.'); });
-  }
-  function renderProofs(s) {
-    var box = $('.proofs', s), list = S.proofs || [];
-    if (!box) { $('.dishes', s).insertAdjacentHTML('afterend', '<div class="c sec proofs"></div>'); box = $('.proofs', s); }
-    try { if (navigator.setAppBadge) list.length ? navigator.setAppBadge(list.length) : navigator.clearAppBadge(); } catch (e) { }
-    box.innerHTML = '<div class="h"><div class="h2" style="font-size:16px">Publicaciones por revisar</div><span class="chip c2" style="pointer-events:none">' + list.length + '</span></div>' +
-      pushBox() +
-      '<p style="font:500 11.5px/1.4 DM Sans;color:#6A7C86;margin:0 0 4px">Busca la etiqueta a ' + esc(S.cfg.ig) + ' en los mensajes y notificaciones de Instagram o TikTok. Toca el @ para abrir su perfil. Al aprobar, las fichas llegan solas.</p>' +
-      (list.length ? list.map(function (x) {
-        var e = earnName(x.act);
-        return '<div class="st"><div class="ig"' + (x.img ? ' data-act="pf-see" data-img="' + esc(x.img) + '" role="button" style="cursor:zoom-in;background:#072E43 url(' + x.img + ') center/cover"' : '') + '>' + (x.img ? '' : line(P_CAM, '#fff', 20, 2)) + '</div><div class="t">' + esc(x.who) + (x.user ? ' <a href="https://www.instagram.com/' + encodeURIComponent(x.user) + '/" target="_blank" rel="noopener" style="color:#DC795A;font-weight:700;text-decoration:none">@' + esc(x.user) + '</a>' : '') + '<em>' + esc(e.name) + ' · +' + e.f + (x.at ? ' · ' + esc(x.at.slice(8, 10) + '/' + x.at.slice(5, 7) + x.at.slice(10)) : '') + (x.link ? ' · <a href="' + esc(x.link) + '" target="_blank" rel="noopener" style="color:#DC795A;font-weight:700">ver link</a>' : '') + '</em></div><span class="sbt n" data-act="pf-no" data-id="' + esc(x.id) + '" role="button" tabindex="0" aria-label="Rechazar">' + line(P_X, '#DC795A', 18, 2.6) + '</span><span class="sbt y" data-act="pf-ok" data-id="' + esc(x.id) + '" role="button" tabindex="0" aria-label="Aprobar">' + line(P_CHECK, '#fff', 18, 2.8) + '</span></div>';
-      }).join('') : '<p style="font:500 13px DM Sans;color:#6A7C86;padding:6px 0">No hay publicaciones pendientes.</p>');
-  }
+
   // contest: the socio picks the most creative photo (this month, or last month if nobody picked one)
-  function renderConcurso(s) {
-    var box = $('.concurso', s), list = S.concurso || [];
-    if (!box) { $('.proofs', s).insertAdjacentHTML('afterend', '<div class="c sec concurso"></div>'); box = $('.concurso', s); }
-    var MES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
-    var prev = list.filter(function (x) { return x.prev; });
-    box.innerHTML = '<div class="h"><div class="h2" style="font-size:16px">Concurso de fotos</div><span class="chip c2" style="pointer-events:none">' + esc(S.cfg.fotoTema || '') + '</span></div>' +
-      '<p style="font:500 11.5px/1.4 DM Sans;color:#6A7C86;margin:0 0 4px">' + (prev.length ? '<b style="color:#B4553A">Falta elegir la más creativa de ' + MES[+prev[0].mes.slice(5, 7) - 1] + '.</b> Se le entrega el premio apenas la elijas. ' : '') + 'Toca la estrella en la foto más creativa: gana ' + esc(S.cfg.fotoPlato) + '. La más votada gana ' + S.cfg.fotoFichas + ' fichas sola al cerrar el mes.</p>' +
-      (list.length ? list.map(function (x) {
-        return '<div class="st"><div class="ig" style="background:#072E43 url(' + esc(x.img) + ') center/cover"></div><div class="t">' + esc(x.who) + (x.prev ? ' <span style="color:#B4553A;font-weight:700">(' + MES[+x.mes.slice(5, 7) - 1] + ')</span>' : '') + '<em>' + (x.t ? '“' + esc(x.t) + '” · ' : '') + x.votes + ' voto' + (x.votes === 1 ? '' : 's') + (x.pub ? ' · se puede publicar' : '') + '</em></div>' +
-          '<span class="sbt ' + (x.jurado ? 'y' : 'n') + '" data-act="creativa" data-id="' + esc(x.id) + '" role="button" tabindex="0" aria-label="Elegir como la más creativa" title="Más creativa">' + line('<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/>', x.jurado ? '#fff' : '#DC795A', 18, 2.2) + '</span></div>';
-      }).join('') : '<p style="font:500 13px DM Sans;color:#6A7C86;padding:6px 0">Aún no hay fotos aprobadas este mes.</p>');
-  }
-  function pickCreativa(id) {
-    if (needSocio('elegir la foto más creativa')) return;
-    callS('fotoCreativa', { id: id }).then(function (r) { if (r.ok) { renderPanel(); toast(r.pasado ? '¡Listo! ' + esc(r.who) + ' ya tiene su premio en la app.' : 'Elegida: la de ' + esc(r.who) + '. Se premia al cerrar el mes (puedes cambiarla hasta entonces).'); } });
-  }
-  function judgeProof(id, ok) {
-    if (needSocio('aprobar publicaciones y dar fichas')) return;
-    callS('capturaRevisar', { id: id, ok: ok }).then(function (r) { if (r.ok) { renderPanel(); toast(ok ? '+' + r.f + ' fichas para ' + esc(r.who) + '.' : 'Rechazada. El cliente puede volver a intentarlo.'); } });
-  }
 
   /* Sala de Juegos: only in game hours, only inside the local (QR of the day), and ALL fichas are used at once */
   function openPlay() {
@@ -5218,157 +4651,8 @@ var M77LOGO = {
       gs.map(function (g) { var p = g.adult && !adult ? g.prizeMinor : g.prize; return '<div class="rt"><b>' + esc(g.name) + '</b><p>' + esc(g.how) + '</p><span class="pr">Premio: ' + esc(p) + '</span>' + (g.adult && adult ? '<p style="font-size:12px;margin-top:6px">Solo mayores de 18.</p>' : '') + '</div>'; }).join('') +
       '<p class="t" style="font-size:12px">Para jugar: toca «Usar mis fichas», da tu código en caja y espera tu turno. Máximo ' + (S.cfg.capWeek > 1 ? S.cfg.capWeek + ' premios' : '1 premio') + ' por persona a la semana, y hasta ' + S.cfg.capDay + ' premios al día en todo el local.</p><div class="btn ghost" data-act="close" role="button" tabindex="0">Cerrar</div>');
   }
-  var DRAFT = null;
-  function openDish(id) {
-    var d = (S.dishesAll || S.cfg.dishes).filter(function (x) { return x.id === id; })[0];
-    DRAFT = d ? JSON.parse(JSON.stringify(d)) : { id: 0, lvl: Math.min(3, S.lvl + 1), name: '', desc: '', photo: '', on: true };
-    var o = sheet('ov-qr', '<div class="cfg"><h2>' + (d ? 'Editar plato' : 'Nuevo plato premio') + '</h2><p class="t">Elige un plato del menú. Los clientes verán esta foto al conocer su premio.</p>' +
-      '<label class="ph-up" for="d-file" id="d-prev"></label><input type="file" id="d-file" accept="image/*" hidden>' +
-      '<h3>NOMBRE DEL PLATO</h3><input class="field" id="d-name" maxlength="40" placeholder="Ej. Ceviche de camarón" value="' + esc(DRAFT.name) + '">' +
-      '<h3>DESCRIPCIÓN CORTA (OPCIONAL)</h3><input class="field" id="d-desc" maxlength="90" placeholder="Ej. Para compartir entre dos" value="' + esc(DRAFT.desc) + '">' +
-      '<h3>SE GANA EN</h3><div class="osw pick" id="d-lvl">' + LEVELS.map(function (L) { return '<div data-v="' + L.n + '" class="' + (DRAFT.lvl === L.n ? 'on' : '') + '">' + L.name + '<br><small style="font-weight:600;opacity:.8">' + L.need + ' sellos</small></div>'; }).join('') + '</div>' +
-      '<h3>¿LO VEN LOS CLIENTES?</h3><div class="osw pick" id="d-on"><div data-v="1" class="' + (DRAFT.on ? 'on' : '') + '">Sí, visible</div><div data-v="0" class="' + (DRAFT.on ? '' : 'on') + '">Oculto por ahora</div></div>' +
-      '<div class="err" id="d-err" hidden style="margin-top:12px;font:600 12.5px DM Sans;color:#B4553A"></div>' +
-      '<div class="btn" data-act="dish-save" role="button" tabindex="0">Guardar plato</div>' +
-      (d ? '<div class="btn ghost" data-act="dish-del" role="button" tabindex="0" style="color:#B4553A">Eliminar plato</div>' : '') +
-      '<div class="btn ghost" data-act="close" role="button" tabindex="0">Cancelar</div></div>');
-    function prev() {
-      $('#d-prev', o).innerHTML = DRAFT.photo ? '<img src="' + esc(DRAFT.photo) + '" alt=""><span>Cambiar foto</span>' : '<div class="ph0">' + line(P_PLUS, '#6A7C86', 28, 2.4) + 'Foto del plato</div><span>Tomar o subir foto</span>';
-    }
-    prev();
-    $('#d-file', o).addEventListener('change', function () {
-      var f = this.files && this.files[0]; if (!f) return;
-      var rd = new FileReader();
-      rd.onload = function () {
-        var img = new Image();
-        img.onload = function () {
-          // shrink to 720px and JPEG so it fits in the phone's storage
-          var k = Math.min(1, 720 / Math.max(img.width, img.height)), cv = document.createElement('canvas');
-          cv.width = Math.round(img.width * k); cv.height = Math.round(img.height * k);
-          cv.getContext('2d').drawImage(img, 0, 0, cv.width, cv.height);
-          DRAFT.photo = cv.toDataURL('image/jpeg', .78); prev();
-        };
-        img.onerror = function () { toast('No se pudo leer esa imagen. Prueba con otra foto.'); };
-        img.src = rd.result;
-      };
-      rd.readAsDataURL(f);
-    });
-  }
-  function saveDish() {
-    var err = $('#d-err'), name = $('#d-name').value.trim();
-    if (name.length < 3) { err.textContent = 'Escribe el nombre del plato.'; err.hidden = false; return; }
-    var d = { id: DRAFT.id, name: name, desc: $('#d-desc').value.trim(), lvl: +$('#d-lvl .on').getAttribute('data-v'), on: !!$('#d-on .on[data-v="1"]') };
-    if (/^data:/.test(DRAFT.photo || '')) d.photo = DRAFT.photo;
-    callS('platoGuardar', d, { err: function (r) { err.textContent = r.error; err.hidden = false; return true; } }).then(function (r) {
-      if (!r.ok) return;
-      closeOv(); renderPanel(); toast(!d.on ? 'Plato guardado como oculto.' : d.id ? 'Plato guardado.' : 'Plato agregado. Ya lo ven los clientes.');
-    });
-  }
-  function delDish() {
-    callS('platoBorrar', { id: DRAFT.id }).then(function (r) { if (!r.ok) return; closeOv(); renderPanel(); toast('Plato eliminado.'); });
-  }
-
 
   // the waiter types the bill number: one stamp per bill, the same bill never counts twice
-  function openInvoice() {
-    var c = S.found; if (!c) return;
-    var o = sheet('ov-qr', '<div class="cfg"><h2>Sumar sello</h2><p class="t">' + esc(c.name) + ' · ' + (tiersOn() ? '1 sello por cada ' + money(S.cfg.tiers.paso) + ' (máximo ' + S.cfg.tiers.max + '), desde $' + S.cfg.min : '1 sello por factura desde $' + S.cfg.min) + '.' + (c.first && S.cfg.firstDouble ? ' Primera visita: +1 sello.' : '') + ' Si dividen la cuenta, no da sellos extra.</p>' +
-      '<label class="mini" for="inv-n" style="margin-top:14px;display:block">Número de factura</label><input class="field" id="inv-n" inputmode="numeric" placeholder="001-001-000123">' +
-      '<label class="mini" for="inv-m" style="margin-top:10px;display:block">Valor de la factura</label><input class="field" id="inv-m" inputmode="decimal" placeholder="$0.00">' +
-      '<p class="hint" id="inv-prev" style="margin-top:8px;font:700 13px DM Sans;color:#3E8E6E"></p>' +
-      '<div class="err" id="inv-err" hidden style="margin-top:10px;font:600 12.5px DM Sans;color:#B4553A"></div>' +
-      '<div class="btn" data-act="inv" role="button" tabindex="0">Sumar sello</div><div class="btn ghost" data-act="close" role="button" tabindex="0">Cancelar</div></div>');
-    var im = $('#inv-m', o), pv = $('#inv-prev', o);
-    im.addEventListener('input', function () { var v = parseFloat(im.value.replace(',', '.')) || 0; if (v < S.cfg.min) { pv.textContent = v ? 'Menos de $' + S.cfg.min + ': no suma sello.' : ''; return; } var n = sellosDe(v) + (c.first && S.cfg.firstDouble ? 1 : 0); pv.textContent = 'Suma ' + n + ' sello' + (n > 1 ? 's' : '') + '.'; });
-    setTimeout(function () { $('#inv-n', o).focus(); }, 300);
-  }
-  function stampInvoice() {
-    var c = S.found, err = $('#inv-err'); if (!c) return;
-    callS('sumarSello', { celular: c.tel, factura: $('#inv-n').value, monto: $('#inv-m').value }, { err: function (r) { err.textContent = r.error; err.hidden = false; return true; } }).then(function (r) {
-      if (!r.ok) return;
-      S.found = r.cliente; closeOv(); renderPanel();
-      toast('+' + r.sumados + ' sello' + (r.sumados > 1 ? 's' : '') + ' para ' + esc(primer(r.cliente.name)) + '. Ahora tiene ' + r.cliente.stamps + '.');
-    });
-  }
-
-  function openCfg() {
-    if (needSocio('cambiar los ajustes')) return;
-    var c = S.cfg;
-    function num(id, v, pre) { return (pre ? '<div class="pre"><span>' + pre + '</span>' : '') + '<input class="field" id="' + id + '" inputmode="decimal" value="' + v + '">' + (pre ? '</div>' : ''); }
-    var lv = c.levels.map(function (l, i) {
-      return '<div class="lvrow"><b>' + l.name + '<small>NIVEL ' + l.n + '</small></b><div class="row2" style="grid-template-columns:90px 1fr;align-items:end"><div><label class="mini" for="c-need' + i + '">Sellos</label>' + num('c-need' + i, l.need) + '</div><p class="hint" style="margin:0 0 6px">' + esc(l.prize) + '</p></div></div>';
-    }).join('');
-    var F = S.cfgFull || c, T = tiersOn() ? c.tiers : (c.tiers && !Array.isArray(c.tiers) ? c.tiers : { paso: 15, max: 3 });
-    sheet('ov-qr', '<div class="cfg"><h2>Ajustes del programa</h2><p class="t">Solo los socios pueden cambiarlos. Cada cambio queda en el registro y los clientes ven en su campana los que los tocan.</p>' +
-      (S.undo ? '<div class="btn ghost2" data-act="cfg-undo" role="button" tabindex="0" style="margin-top:10px">Deshacer el último cambio (' + esc(S.undo.who) + ', ' + esc(S.undo.at) + ')</div>' : '') +
-      '<h3>SELLOS</h3><div class="row2"><div><label class="mini" for="c-min">Factura mínima</label>' + num('c-min', c.min, '$') + '</div><div><label class="mini" for="c-marea">Racha (días)</label>' + num('c-marea', c.marea) + '</div></div>' +
-      '<div class="row2" style="margin-top:8px"><div><label class="mini" for="c-warn">Avisar antes (días)</label>' + num('c-warn', c.warn) + '</div><div></div></div>' +
-      '<p class="hint">Cada consumo renueva la racha.</p>' +
-      '<h3>SELLOS SEGÚN EL VALOR DE LA FACTURA</h3><div class="osw pick" id="c-ton"><div data-v="1" class="' + (tiersOn() ? 'on' : '') + '" style="font-size:12px">Por cada monto</div><div data-v="0" class="' + (tiersOn() ? '' : 'on') + '" style="font-size:12px">1 por factura</div></div>' +
-      '<div class="row2" style="margin-top:8px"><div><label class="mini" for="c-tpaso">1 sello por cada</label>' + num('c-tpaso', T.paso, '$') + '</div><div><label class="mini" for="c-tmax">Máximo por factura</label>' + num('c-tmax', T.max) + '</div></div>' +
-      '<p class="hint">Justo para todos: cada ' + money(T.paso) + ' vale lo mismo para cualquier cliente y dividir la cuenta no da sellos extra. Si alguien divide la cuenta en el tope, te avisamos en «Lo de hoy».</p>' +
-      '<h3>PRIMERA VISITA</h3><div class="osw pick" id="c-fd"><div data-v="1" class="' + (c.firstDouble ? 'on' : '') + '">+1 sello extra</div><div data-v="0" class="' + (c.firstDouble ? '' : 'on') + '">Sin extra</div></div>' +
-      '<h3>SELLOS POR NIVEL</h3>' + lv + '<p class="hint">Los premios se cambian en «Platos premio» del panel.</p>' +
-      '<h3>SALA DE JUEGOS (HORARIO)</h3><div class="row2"><div><label class="mini" for="c-pf">Desde</label><input class="field" id="c-pf" type="time" value="' + c.play.from + '"></div><div><label class="mini" for="c-pt">Hasta</label><input class="field" id="c-pt" type="time" value="' + c.play.to + '"></div></div>' +
-      '<div class="osw pick multi" id="c-pd" style="gap:5px">' + [1, 2, 3, 4, 5, 6, 0].map(function (d) { return '<div data-v="' + d + '" class="' + (c.play.days.indexOf(d) >= 0 ? 'on' : '') + '" style="padding:8px 0;font-size:12px">' + DAYN[d].slice(0, 2).toUpperCase() + '</div>'; }).join('') + '</div>' +
-      '<p class="hint">Fuera de este horario los juegos se cierran, para no descuidar las horas pico.</p>' +
-      '<h3>FICHAS POR ACCIÓN</h3>' + c.earn.map(function (e, i) { return '<div class="lvrow" style="grid-template-columns:1fr 72px"><span style="font:600 13px/1.3 DM Sans;color:#072E43">' + esc(e.name) + '</span>' + num('c-e' + i, e.f) + '</div>'; }).join('') +
-      '<h3>JUEGOS DEL LOCAL</h3>' + c.games.map(function (g, i) {
-        return '<div class="gcfg"><label class="mini" for="c-gn' + i + '">Juego ' + (i + 1) + '</label><input class="field" id="c-gn' + i + '" value="' + esc(g.name) + '">' +
-          '<label class="mini" for="c-gh' + i + '" style="margin-top:6px">Cómo se juega</label><input class="field" id="c-gh' + i + '" value="' + esc(g.how) + '">' +
-          '<div class="row2" style="margin-top:6px"><div><label class="mini" for="c-gp' + i + '">Premio</label><input class="field" id="c-gp' + i + '" value="' + esc(g.prize) + '"></div><div><label class="mini" for="c-gm' + i + '">Si es menor de 18</label><input class="field" id="c-gm' + i + '" placeholder="Solo si el premio tiene alcohol" value="' + esc(g.prizeMinor) + '"></div></div>' +
-          '<div class="osw pick" id="c-ga' + i + '" style="margin-top:6px"><div data-v="1" class="' + (g.adult ? 'on' : '') + '" style="font-size:12px">Premio con alcohol</div><div data-v="0" class="' + (g.adult ? '' : 'on') + '" style="font-size:12px">Sin alcohol</div></div>' +
-          '<div class="osw pick" id="c-go' + i + '" style="margin-top:6px"><div data-v="1" class="' + (g.on ? 'on' : '') + '" style="font-size:12px">Activo</div><div data-v="0" class="' + (g.on ? '' : 'on') + '" style="font-size:12px">Oculto</div></div></div>';
-      }).join('') +
-      '<h3>CONTROL DE PREMIOS</h3><div class="row2"><div><label class="mini" for="c-cd">Premios por día (todo el local)</label>' + num('c-cd', c.capDay) + '</div><div><label class="mini" for="c-cw">Premios por cliente a la semana</label>' + num('c-cw', c.capWeek) + '</div></div>' +
-      '<p class="hint">Cada premio se registra con el video del turno y con el nombre de quien lo registró.</p>' +
-      '<h3>REGALAR FICHAS</h3><div class="row2"><div class="osw pick" id="c-gon" style="margin:0"><div data-v="1" class="' + (c.giftOn ? 'on' : '') + '" style="font-size:12px">Permitido</div><div data-v="0" class="' + (c.giftOn ? '' : 'on') + '" style="font-size:12px">Apagado</div></div><div><label class="mini" for="c-gmax">Regalos por persona al mes</label>' + num('c-gmax', c.giftMax) + '</div></div>' +
-      '<p class="hint">Solo a clientes registrados. Las fichas recibidas no se pueden volver a regalar y vencen en su misma fecha.</p>' +
-      '<h3>CUMPLEAÑOS</h3><input class="field" id="c-bday" value="' + esc(c.bday) + '" aria-label="Regalo de cumpleaños">' +
-      '<h3>CONCURSO DE FOTOS</h3><label class="mini" for="c-ftema">Tema del mes</label><input class="field" id="c-ftema" maxlength="50" value="' + esc(c.fotoTema || '') + '">' +
-      '<div class="row2" style="margin-top:8px"><div><label class="mini" for="c-fplato">Premio a la más creativa</label><input class="field" id="c-fplato" maxlength="50" value="' + esc(c.fotoPlato || '') + '"></div><div><label class="mini" for="c-ffichas">Fichas a la más votada</label>' + num('c-ffichas', c.fotoFichas) + '</div></div>' +
-      cfgIa() +
-      '<h3>TARJETAS DE REGALO</h3><div class="row2" style="grid-template-columns:1fr 1fr 1fr">' + c.gifts.map(function (g, i) { return num('c-gift' + i, g, '$'); }).join('') + '</div>' +
-      '<label class="mini" for="c-wa" style="margin-top:8px;display:block">WhatsApp del Muelle (aquí piden la cuenta)</label><input class="field" id="c-wa" inputmode="numeric" maxlength="10" value="' + esc(c.wa) + '">' +
-      '<p class="hint">Se pagan por transferencia o en efectivo en caja. El código se crea cuando confirman el pago.</p>' +
-      '<h3>SEGURIDAD</h3><label class="mini" for="c-mails">Correos de los socios (errores y resumen de los lunes)</label><input class="field" id="c-mails" type="email" multiple maxlength="300" placeholder="Si lo dejas vacío, llega al dueño de la hoja" value="' + esc(F.correos || '') + '">' +
-      '<label class="mini" for="c-facv" style="margin-top:8px;display:block">Marcar «Revisar» si el número de factura es menor que la última por más de</label>' + num('c-facv', F.facVentana || 300) +
-      '<p class="hint">Así se detectan facturas viejas o inventadas. Cada lunes también te mostramos 10 facturas al azar para comparar con el sistema de facturación.</p>' +
-      '<div class="err" id="c-err" hidden style="margin-top:12px;font:600 12.5px DM Sans;color:#B4553A"></div>' +
-      '<div class="btn" data-act="cfg-save" role="button" tabindex="0">Guardar cambios</div>' +
-      '<div class="btn ghost" data-act="logout" role="button" tabindex="0">Cerrar sesión del panel</div></div>');
-  }
-  function cfgIa() {
-    var I = S.ia; if (!I) return '';
-    return '<h3>CREA TU IMAGEN (IA)</h3><div class="osw pick" id="c-ion"><div data-v="1" class="' + (I.on ? 'on' : '') + '" style="font-size:12px">Encendida</div><div data-v="0" class="' + (I.on ? '' : 'on') + '" style="font-size:12px">Apagada</div></div>' +
-      '<div class="row2" style="margin-top:8px"><div><label class="mini" for="c-in">Imágenes por cliente (1 o 2)</label>' + '<input class="field" id="c-in" inputmode="numeric" value="' + I.n + '"></div><div><label class="mini" for="c-itope">Tope de imágenes al mes</label><input class="field" id="c-itope" inputmode="numeric" value="' + I.tope + '"></div></div>' +
-      '<p class="hint">Este mes: <b>' + I.mes + ' de ' + I.tope + '</b> imágenes (unos $' + (I.mes * 0.034).toFixed(2) + '). ' + (I.key ? 'Clave de Gemini conectada.' : '<b style="color:#B4553A">Falta pegar la clave de Gemini en el servidor.</b>') + ' Cada imagen cuesta unos $0,034.</p>' +
-      '<label class="mini" for="c-iesc">Fondos (uno por línea, en inglés). La IA elige el que va con la foto.</label><textarea class="field" id="c-iesc" rows="6" style="height:auto;padding:10px 12px;font:500 12.5px/1.4 DM Sans">' + esc(I.escenas.join('\n')) + '</textarea>';
-  }
-  function saveCfg(force) {
-    function v(id) { return ($('#' + id).value || '').trim(); }
-    function on(id) { return !!$('#' + id + ' .on[data-v="1"]'); }
-    var err = $('#c-err'), c = S.cfg;
-    var n = {
-      min: v('c-min').replace(',', '.'), marea: v('c-marea'), warn: v('c-warn'),
-      needs: [0, 1, 2].map(function (i) { return v('c-need' + i); }),
-      gifts: [0, 1, 2].map(function (i) { return v('c-gift' + i); }),
-      play: { days: $$('#c-pd .on').map(function (x) { return +x.getAttribute('data-v'); }), from: v('c-pf'), to: v('c-pt') },
-      earnF: c.earn.map(function (e, i) { return v('c-e' + i); }),
-      games: c.games.map(function (g, i) { return { name: v('c-gn' + i), how: v('c-gh' + i), prize: v('c-gp' + i), prizeMinor: v('c-gm' + i), adult: on('c-ga' + i), on: on('c-go' + i) }; }),
-      capDay: v('c-cd'), capWeek: v('c-cw'), giftOn: on('c-gon'), giftMax: v('c-gmax'), wa: v('c-wa'), bday: v('c-bday'), firstDouble: on('c-fd'), fotoTema: v('c-ftema'), fotoPlato: v('c-fplato'), fotoFichas: v('c-ffichas'),
-      tiersOn: on('c-ton'), tierPaso: v('c-tpaso').replace(',', '.'), tierMax: v('c-tmax'), correos: v('c-mails'), facVentana: v('c-facv')
-    };
-    if ($('#c-ion')) n.ia = { on: on('c-ion'), n: v('c-in'), tope: v('c-itope'), escenas: v('c-iesc').split('\n') };
-    callS('ajustesGuardar', { cfg: n, confirmar: !!force }, { err: function (r) {
-      err.innerHTML = esc(r.error) + (r.revisar ? '<ul style="margin:6px 0 0 18px;color:#072E43;font-weight:500">' + r.revisar.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul><div class="btn" data-act="cfg-force" role="button" tabindex="0" style="margin-top:10px">Entendido, guardar igual</div>' : '');
-      err.hidden = false; err.scrollIntoView({ block: 'center', behavior: 'smooth' }); return true;
-    } }).then(function (r) {
-      if (!r.ok) return;
-      if (S.gift && S.cfg.gifts.indexOf(S.gift) < 0) { S.gift = S.cfg.gifts[1]; save(); }
-      closeOv(); renderPanel(); toast(r.cambios ? 'Ajustes guardados. Puedes deshacerlos durante 7 días.' : 'No había cambios.');
-    });
-  }
 
   /* ====================== Ideas de La Herencia (6-dic-2026) ====================== */
   var MESC = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
@@ -5478,114 +4762,8 @@ var M77LOGO = {
   }
 
   /* ---------- (22) entrada de socios: clave y 2 pasos ---------- */
-  var PASO = null;
-  function demoCode(id, sec) {
-    if (!M77API.demo) return '';
-    try {
-      var _ = M77API.servidor()._; _.reset();
-      var s2 = sec || (_.buscar_('Personal', 'id', id) || {}).totp; if (!s2) return '';
-      var off = 0; try { off = +localStorage.getItem('marea77-demo-off') || 0; } catch (e) { }
-      return '<p class="t" style="text-align:center;font-size:12px">Demo (cambia cada 30 segundos): el código de ahora es <b>' + _.totpCodigo_(s2, Math.floor((Date.now() + off) / 30000)) + '</b></p>';
-    } catch (e) { return ''; }
-  }
-  function openPaso(r, id) {
-    PASO = { p: r.p, paso: r.paso, id: id, sec: r.sec };
-    var h = '';
-    if (r.paso === 'clave') {
-      h = '<div class="cfg"><h2>Crea tu clave de socio</h2><p class="t">Los socios ahora entran con una clave más fuerte: <b>8 caracteres o más, con letras y números</b>. No uses tu nombre ni la de otras cuentas.</p>' +
-        '<h3>CLAVE NUEVA</h3><input class="field" id="ps-c1" type="password" autocomplete="new-password" maxlength="64">' +
-        '<h3>REPÍTELA</h3><input class="field" id="ps-c2" type="password" autocomplete="new-password" maxlength="64">';
-    } else if (r.paso === 'otp-nuevo') {
-      h = '<div class="cfg"><h2>Activa la verificación en 2 pasos</h2><p class="t">Desde ahora, además de tu clave, entras con un código de 6 números que cambia cada 30 segundos.</p>' +
-        '<ol class="steps-i"><li><span class="nn">1</span><span>Instala <b>Google Authenticator</b> en tu celular (Play Store o App Store).</span></li>' +
-        '<li><span class="nn">2</span><span>Toca <b>+</b> y <b>Escanear código QR</b>. Si estás en el mismo celular, toca el botón de abajo o usa <b>Ingresar clave de configuración</b> con esta clave.</span></li>' +
-        '<li><span class="nn">3</span><span>Escribe aquí el código de 6 números que aparece en <b>Muelle 77</b>.</span></li></ol>' +
-        '<div class="qrbox" style="max-width:190px;margin:10px auto">' + qrSvg(r.uri) + '</div>' +
-        '<p class="code" style="text-align:center;font:700 12.5px/1.4 ui-monospace,Menlo,monospace;letter-spacing:1px;word-break:break-all;user-select:all">' + esc(r.sec.replace(/(.{4})/g, '$1 ').trim()) + '</p>' +
-        '<a class="btn ghost2" href="' + esc(r.uri) + '" style="display:flex;text-decoration:none;color:#072E43">Abrir en Google Authenticator</a>' +
-        '<h3>CÓDIGO DE 6 NÚMEROS</h3><input class="field otp" id="ps-otp" inputmode="numeric" autocomplete="one-time-code" maxlength="6">' + demoCode(id, r.sec);
-    } else {
-      h = '<div class="cfg"><h2>Código de verificación</h2><p class="t">Abre <b>Google Authenticator</b> y escribe el código de <b>Muelle 77</b>.</p>' +
-        '<input class="field otp" id="ps-otp" inputmode="numeric" autocomplete="one-time-code" maxlength="6" style="margin-top:12px">' + demoCode(id) +
-        '<p class="hint">¿Cambiaste de celular? Pide a otro socio que te reinicie los 2 pasos desde el panel.</p>';
-    }
-    var o = sheet('ov-login', h + errBox('ps-err') + '<div class="btn" data-act="paso-go" role="button" tabindex="0">' + (r.paso === 'clave' ? 'Guardar clave' : 'Entrar') + '</div>' + CLOSE('Cancelar') + '</div>');
-    var otp = $('#ps-otp', o);
-    if (otp) otp.addEventListener('input', function () { otp.value = otp.value.replace(/\D/g, '').slice(0, 6); if (otp.value.length === 6) pasoGo(); });
-    setTimeout(function () { var f = $('#ps-c1', o) || otp; if (f) f.focus(); }, 300);
-  }
-  function pasoGo() {
-    if (!PASO) return;
-    var d = { p: PASO.p, paso: PASO.paso }, er = $('#ps-err');
-    if (PASO.paso === 'clave') {
-      d.clave = $('#ps-c1').value;
-      if (d.clave !== $('#ps-c2').value) { er.textContent = 'Las dos claves no son iguales.'; er.hidden = false; return; }
-    } else d.codigo = $('#ps-otp').value;
-    req('staffPaso', d, { err: function (r) { er.textContent = r.error; er.hidden = false; var o = $('#ps-otp'); if (o) { o.value = ''; o.focus(); } if (/5 minutos|clave\./.test(r.error)) setTimeout(openLogin, 1800); return true; } }).then(function (r) {
-      if (!r.ok) return;
-      if (r.paso) return openPaso(r, PASO.id);
-      PASO = null; loggedIn(r);
-    });
-  }
 
   /* ---------- panel de socios: reclamos, costos y copias ---------- */
-  function renderClaims(s) {
-    var box = $('.claims', s);
-    if (!socio()) { if (box) box.remove(); return; }
-    if (!box) { $('.proofs', s).insertAdjacentHTML('beforebegin', '<div class="c sec xadm claims"></div>'); box = $('.claims', s); }
-    var L = S.claims || [];
-    box.innerHTML = '<div class="h"><div class="h2" style="font-size:16px">Sellos reclamados</div><span class="chip c2" style="pointer-events:none">' + L.length + '</span></div>' +
-      '<p class="hint" style="font:500 11.5px/1.4 DM Sans;color:#6A7C86;margin:0 0 4px">Clientes que dicen que no les sumaron el sello. Revisa la factura en caja: al aprobar, el sello llega solo.</p>' +
-      (L.length ? L.map(function (c) {
-        return '<div class="clm"><div class="t"><b>' + esc(c.who) + '</b><em>Factura ' + esc(c.fac) + ' · ' + money(c.amt) + ' · del ' + fd(Date.parse(c.day + 'T12:00:00')) + ' · tiene ' + c.stamps + ' sello' + (c.stamps === 1 ? '' : 's') + '</em></div>' +
-          '<div class="cno" data-act="cl-no" data-id="' + esc(c.id) + '" role="button" tabindex="0" aria-label="Rechazar">' + line(P_X, '#DC795A', 16, 2.6) + '</div><div class="cok" data-act="cl-ok" data-id="' + esc(c.id) + '" role="button" tabindex="0" aria-label="Aprobar">' + line(P_CHECK, '#fff', 16, 2.8) + '</div></div>';
-      }).join('') : '<p style="font:500 13px DM Sans;color:#6A7C86;padding:6px 0">No hay reclamos pendientes.</p>');
-  }
-  function claimJudge(id, ok) {
-    if (ok) return callS('reclamoRevisar', { id: id, ok: true }).then(function (r) { if (r.ok) { renderPanel(); toast('Aprobado: +' + r.sumados + ' sello' + (r.sumados > 1 ? 's' : '') + ' para ' + esc(r.who) + '.'); } });
-    sheet('ov-qr', '<div class="cfg"><h2>Rechazar reclamo</h2><p class="t">El cliente verá el motivo en su historial.</p><h3>MOTIVO (OPCIONAL)</h3><input class="field" id="cln-txt" maxlength="80" placeholder="Ej. La factura no está en caja">' +
-      '<div class="btn" data-act="cl-no-go" data-id="' + esc(id) + '" role="button" tabindex="0">Rechazar</div>' + CLOSE('Cancelar') + '</div>');
-  }
-  function renderCosts(s) {
-    var box = $('.costs', s);
-    if (!socio() || !S.costos) { if (box) box.remove(); return; }
-    if (!box) { ($('.stadm', s) || $('.dishes', s)).insertAdjacentHTML('afterend', '<div class="c sec xadm costs"></div>'); box = $('.costs', s); }
-    var k = S.costos, mes = MES_L[+k.mes.slice(5, 7) - 1] || '', pct = Math.min(100, k.tope ? k.pct / k.tope * 100 : 0);
-    var col = k.alerta ? '#B4553A' : k.cerca ? '#D9922E' : '#3E8E6E';
-    box.innerHTML = '<div class="h"><div class="h2" style="font-size:16px">Control de costos · ' + mes + '</div><span class="chip" data-act="costs-edit" role="button" tabindex="0">Editar costos</span></div>' +
-      '<div class="kc"><div><b>' + money(k.ventas) + '</b><small>Ventas con sello<br>' + k.facturas + ' factura' + (k.facturas === 1 ? '' : 's') + '</small></div><div><b>' + money(k.costo) + '</b><small>Costo de premios</small></div><div><b style="color:' + col + '">' + k.pct + ' %</b><small>de la ganancia<br>tope ' + k.tope + ' %</small></div></div>' +
-      '<div class="kbar"><i style="width:' + pct + '%;background:' + col + '"></i></div>' +
-      (k.alerta ? '<p class="kal">Pasaste el tope: los premios se llevaron el ' + k.pct + ' % de la ganancia del mes (tope ' + k.tope + ' %). Revisa los premios o el costo de los platos.</p>' : k.cerca ? '<p class="kal am">Cerca del tope del mes (' + k.pct + ' % de ' + k.tope + ' %).</p>' : '') +
-      '<div class="kd"><span>Platos canjeados: ' + money(k.platos) + ' (' + k.nPlatos + ')</span><span>Premios de juegos: ' + money(k.juegos) + ' (' + k.nJuegos + ')</span><span>Cumpleaños: ' + money(k.cumple) + ' (' + k.nCumple + ')</span></div>' +
-      '<p class="hint" style="font:500 11.5px/1.4 DM Sans;color:#6A7C86;margin:6px 0 0">Ganancia estimada: ' + money(k.ganancia) + ' (' + k.margen + ' % de las ventas).' + (k.sinCosto ? ' <b style="color:#B4553A">' + k.sinCosto + ' premio' + (k.sinCosto > 1 ? 's' : '') + ' sin costo cargado:</b> toca Editar costos.' : '') + '</p>';
-  }
-  var MES_L = ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre'];
-  function openCosts() {
-    var K = S.costosCfg || {}, D = S.dishesAll || [], G = K.games || [];
-    function n(id, v, ph) { return '<input class="field" id="' + id + '" inputmode="decimal" value="' + (v === undefined ? '' : v) + '" placeholder="' + (ph || '0') + '">'; }
-    sheet('ov-qr', '<div class="cfg"><h2>Costos del programa</h2><p class="t">Cuánto le cuesta al Muelle cada premio (lo que cuesta prepararlo, no el precio de venta).</p>' +
-      '<div class="row2"><div><label class="mini" for="k-mg">Ganancia (%)</label>' + n('k-mg', K.margen, '60') + '</div><div><label class="mini" for="k-tp">Tope de premios (%)</label>' + n('k-tp', K.tope, '10') + '</div></div>' +
-      '<p class="hint">Ganancia: cuánto de cada venta le queda al Muelle. Tope: el máximo de esa ganancia que puede irse en premios; si se pasa, el panel avisa.</p>' +
-      '<h3>PLATOS PREMIO ($ c/u)</h3>' + (D.length ? D.map(function (d) { return '<div class="kr"><span>' + esc(d.name) + ' <em>Nivel ' + d.lvl + '</em></span>' + n('k-d' + d.id, d.cost) + '</div>'; }).join('') : '<p class="hint">Aún no hay platos.</p>') +
-      '<h3>PREMIOS DE LOS JUEGOS ($ c/u)</h3>' + G.map(function (g, i) { return '<div class="kr"><span>' + esc(g.name) + '</span>' + n('k-g' + i, g.cost) + '</div>'; }).join('') +
-      '<h3>OTROS ($ c/u)</h3><div class="kr"><span>Regalo de cumpleaños</span>' + n('k-bd', K.bday) + '</div><div class="kr"><span>Plato de la foto más creativa</span>' + n('k-ft', K.foto) + '</div>' +
-      '<p class="hint">Los canjes que ya pasaron guardan el costo de ese momento.</p>' + errBox('k-err') +
-      '<div class="btn" data-act="costs-save" role="button" tabindex="0">Guardar costos</div>' + CLOSE('Cancelar') + '</div>');
-  }
-  function costsSave() {
-    var v = function (id) { return (($('#' + id) || {}).value || '0').replace(',', '.'); }, K = S.costosCfg || {};
-    callS('costosGuardar', { costos: { margen: v('k-mg'), tope: v('k-tp'), bday: v('k-bd'), foto: v('k-ft'), games: (K.games || []).map(function (g, i) { return v('k-g' + i); }), dishes: (S.dishesAll || []).map(function (d) { return { id: d.id, cost: v('k-d' + d.id) }; }) } }, { err: showErr('k-err') })
-      .then(function (r) { if (!r.ok) return; closeOv(); renderPanel(); toast('Costos guardados.'); });
-  }
-  function renderBackup(s) {
-    var box = $('.bkp', s);
-    if (!socio() || !S.backup) { if (box) box.remove(); return; }
-    if (!box) { ($('.costs', s) || $('.dishes', s)).insertAdjacentHTML('afterend', '<div class="c sec xadm bkp"></div>'); box = $('.bkp', s); }
-    var b = S.backup;
-    box.innerHTML = '<div class="h"><div class="h2" style="font-size:16px">Copias de seguridad</div><span class="chip" data-act="backup-now" role="button" tabindex="0">Hacer copia ahora</span></div>' +
-      '<p style="font:500 12.5px/1.45 DM Sans;color:' + (b.ok ? '#3E8E6E' : '#B4553A') + ';margin:0">' + (b.last ? (b.ok ? 'Última copia: ' : 'La última copia es vieja: ') + fd(b.last) + ' ' + new Date(b.last).toTimeString().slice(0, 5) : 'Todavía no hay copias.') + '</p>' +
-      '<p class="hint" style="font:500 11.5px/1.4 DM Sans;color:#6A7C86;margin:4px 0 0">Todos los días a las 8:00 se guarda una copia de la hoja. Quedan las últimas 30.' + (b.folder && !M77API.demo ? ' <a href="' + esc(b.folder) + '" target="_blank" rel="noopener" style="color:#DC795A;font-weight:700">Abrir carpeta</a>' : '') + '</p>';
-  }
 
   /* ====================== Resto de ideas de La Herencia (dic-2026) ====================== */
   /* ---------- cliente: campana y avisos al celular ---------- */
@@ -5658,87 +4836,8 @@ var M77LOGO = {
     });
   }
   /* ---------- panel: «Lo de hoy» y alertas ---------- */
-  var HOY_N = [['photos', 'fotos por aprobar'], ['gcs', 'tarjetas por cobrar'], ['proofs', 'publicaciones por revisar'], ['claims', 'sellos reclamados'], ['alerts', 'alertas por revisar']];
-  function renderToday(s) {
-    var T = S.today, box = $('.today', s);
-    if (!box) { $('.kp', s).insertAdjacentHTML('beforebegin', '<div class="c today"></div>'); box = $('.today', s); }
-    if (!T) { box.hidden = true; return; }
-    var it = HOY_N.filter(function (x) { return T[x[0]]; }), tot = it.reduce(function (t, x) { return t + T[x[0]]; }, 0), al = socio() ? (S.alerts || []) : [];
-    box.hidden = false;
-    box.innerHTML = '<div class="h"><div class="h2" style="font-size:16px">Lo de hoy</div><span class="chip c2" style="pointer-events:none">' + tot + '</span></div>' +
-      (it.length ? '<div class="tdl">' + it.map(function (x) { return '<span class="tdi" data-act="today-go" data-k="' + x[0] + '" role="button" tabindex="0"><b>' + T[x[0]] + '</b>' + x[1] + '</span>'; }).join('') + '</div>' : '<p class="tdok">' + line(P_CHECK, '#3E8E6E', 15, 3) + 'Todo al día: nada espera una decisión.</p>') +
-      (al.length ? '<div class="alr">' + al.slice(0, 8).map(function (a) {
-        return '<div class="al"><div class="t"><b>' + esc(a.name) + '</b>' + esc(a.t) + '<em>' + esc(a.at) + '</em></div><div class="ac"><span data-act="al-ok" data-id="' + esc(a.id) + '" role="button" tabindex="0">' + (a.k === 'MUESTRA' ? 'Coincide' : 'Visto') + '</span>' + (a.fac ? '<span class="q" data-act="al-quitar" data-ref="' + esc(a.ref) + '" role="button" tabindex="0">Quitar sello</span>' : '') + '</div></div>';
-      }).join('') + (al.length > 8 ? '<p class="tdok">Y ' + (al.length - 8) + ' alertas más.</p>' : '') + '</div>' : '');
-  }
-  function todayGo(k) {
-    var s = sec('panel'), secs = $$('.sec:not(.dishes):not(.proofs):not(.concurso):not(.sala):not(.wins):not(.ctrl):not(.advids):not(.gcards):not(.stadm):not(.xadm)', s);
-    var tgt = { photos: secs[0], gcs: $('.gcards', s), proofs: $('.proofs', s), claims: $('.claims', s), alerts: $('.today .alr', s) }[k];
-    if (tgt) window.scrollTo({ top: tgt.getBoundingClientRect().top + window.scrollY - 16, behavior: 'smooth' });
-  }
+
   /* ---------- caja: herramientas ---------- */
-  function renderCtools(s) {
-    var sl = $('.sell', s), box = $('.ctools', s); if (!sl) return;
-    if (!box) { sl.insertAdjacentHTML('beforeend', '<div class="ctools"></div>'); box = $('.ctools', s); }
-    box.innerHTML = '<span data-act="ra-open" role="button" tabindex="0">+ Registrar cliente</span><span data-act="prueba" role="button" tabindex="0">Practicar (cliente de prueba)</span>' + (socio() ? '<span data-act="qs-open" role="button" tabindex="0">Quitar un sello</span>' : '');
-  }
-  function openAsistido() {
-    sheet('ov-qr', '<div class="cfg"><h2>Registrar cliente</h2><p class="t">Para quien no puede usar el celular ahora. Luego entra a la app con «Ya tengo cuenta» y su número.</p>' +
-      '<label class="mini" for="ra-n">Nombre</label><input class="field" id="ra-n" maxlength="24" autocomplete="off">' +
-      '<label class="mini" for="ra-c" style="margin-top:8px;display:block">Celular</label><input class="field" id="ra-c" inputmode="numeric" maxlength="10" placeholder="0900000000">' +
-      '<label class="mini" for="ra-f" style="margin-top:8px;display:block">Fecha de nacimiento</label><input class="field" id="ra-f" inputmode="numeric" maxlength="10" placeholder="DD/MM/AAAA">' +
-      '<label class="mini" for="ra-m" style="margin-top:8px;display:block">Correo (opcional)</label><input class="field" id="ra-m" type="email" maxlength="120">' +
-      '<details style="margin-top:12px"><summary style="font:700 12.5px DM Sans;color:#072E43;cursor:pointer">Aviso de privacidad (léeselo)</summary>' + privacyText() + '</details>' +
-      '<label class="ck" style="margin-top:10px;display:flex;gap:8px;font:600 12.5px/1.35 DM Sans;color:#072E43"><input type="checkbox" id="ra-p"><span>Le leí el aviso de privacidad y aceptó.</span></label>' + errBox('ra-err') +
-      '<div class="btn" data-act="ra-go" role="button" tabindex="0">Registrar</div><div class="btn ghost" data-act="close" role="button" tabindex="0">Cancelar</div></div>');
-  }
-  function asistidoGo() {
-    var nac = ($('#ra-f').value || '').replace(/[^\d]/g, '');
-    if (nac.length === 8) nac = nac.slice(0, 2) + '/' + nac.slice(2, 4) + '/' + nac.slice(4);
-    callS('registrarAsistido', { nombre: $('#ra-n').value.trim(), celular: $('#ra-c').value.replace(/\D/g, ''), nacimiento: nac, correo: $('#ra-m').value, privacidad: $('#ra-p').checked }, { err: showErr('ra-err') }).then(function (r) {
-      if (!r.ok) return; S.found = r.cliente; closeOv(); renderPanel();
-      toast(esc(primer(r.cliente.name)) + ' ya es parte del club. Ahora suma su sello.');
-    });
-  }
-  function pruebaGo(extra) {
-    return callS('pruebaCaja', extra || {}).then(function (r) { if (!r.ok) return; S.found = r.cliente; renderPanel(); toast(extra ? 'Cliente de prueba reiniciado en 0 sellos.' : 'Cliente de prueba listo. Practica sumando sellos: no cuenta en ventas ni en costos.'); });
-  }
-  function pruebaPremio() {
-    callS('pruebaCanjear', {}).then(function (r) { if (!r.ok) return; S.found = r.cliente; renderPanel(); prizeConfirm(r.code); toast('Este es el código que el cliente te mostraría en su app.'); });
-  }
-  function openQuitar(fac) {
-    sheet('ov-qr', '<div class="cfg"><h2>Quitar un sello</h2><p class="t">Si un sello se sumó por error. Se quitan los sellos de esa factura, el cliente lo ve en su historial y queda en el registro con tu nombre.</p>' +
-      '<label class="mini" for="qs-f">Número de factura</label><input class="field" id="qs-f" inputmode="numeric" value="' + esc(fac || '') + '">' +
-      '<label class="mini" for="qs-m" style="margin-top:8px;display:block">Motivo</label><input class="field" id="qs-m" maxlength="80" placeholder="Ejemplo: la factura no existe en el sistema">' + errBox('qs-err') +
-      '<div class="btn" data-act="qs-go" role="button" tabindex="0">Quitar sello</div><div class="btn ghost" data-act="close" role="button" tabindex="0">Cancelar</div></div>');
-  }
-  function quitarGo() {
-    callS('selloAnular', { factura: $('#qs-f').value, motivo: $('#qs-m').value }, { err: showErr('qs-err') }).then(function (r) {
-      if (!r.ok) return; closeOv(); if (S.found) callS('buscarCliente', { celular: S.found.tel }, { quiet: true }).then(function (x) { if (x.ok) { S.found = x.cliente; renderPanel(); } }); else renderPanel();
-      toast('Listo: ' + r.quitados + ' sello' + (r.quitados > 1 ? 's' : '') + ' menos' + (r.who ? ' para ' + esc(r.who) : '') + '.');
-    });
-  }
-  function openEditar() {
-    var c = S.found; if (!c) return;
-    sheet('ov-qr', '<div class="cfg"><h2>' + esc(c.name) + '</h2><p class="t">Celular actual ' + esc(fmtTel(c.tel)) + '. Si cambias el celular, el cliente vuelve a entrar con «Ya tengo cuenta» y el número nuevo.</p>' +
-      '<label class="mini" for="ce-n">Celular nuevo</label><input class="field" id="ce-n" inputmode="numeric" maxlength="10" placeholder="Déjalo vacío si no cambia">' +
-      '<label class="ck" style="margin-top:12px;display:flex;gap:8px;font:600 12.5px/1.35 DM Sans;color:#072E43"><input type="checkbox" id="ce-d"' + (c.locked ? ' checked' : '') + '><span>Desbloquear sus canjes y su entrada a la app</span></label>' + errBox('ce-err') +
-      '<div class="btn" data-act="ce-go" role="button" tabindex="0">Guardar</div><div class="btn ghost" data-act="close" role="button" tabindex="0">Cancelar</div></div>');
-  }
-  function editarGo() {
-    callS('clienteEditar', { celular: S.found.tel, nuevo: $('#ce-n').value.replace(/\D/g, ''), desbloquear: $('#ce-d').checked }, { err: showErr('ce-err') }).then(function (r) { if (!r.ok) return; S.found = r.cliente; closeOv(); renderPanel(); toast('Datos del cliente guardados.'); });
-  }
-  function openSinCodigo(ref) {
-    var c = S.found, p = c && (c.prizes || []).filter(function (x) { return x.ref === ref; })[0]; if (!p) return;
-    sheet('ov-qr', '<div class="cfg"><h2>Entregar sin código</h2><p class="t"><b>' + esc(p.dish) + '</b> para ' + esc(c.name) + '. Pídele su fecha de nacimiento (no se la digas tú). Tiene 3 intentos al día y los socios reciben un aviso.</p>' +
-      '<label class="mini" for="nc-f">Fecha de nacimiento</label><input class="field" id="nc-f" inputmode="numeric" maxlength="10" placeholder="DD/MM/AAAA">' +
-      '<label class="mini" for="nc-fac" style="margin-top:8px;display:block">Número de factura (opcional)</label><input class="field" id="nc-fac" inputmode="numeric">' + errBox('nc-err') +
-      '<div class="btn" data-act="nc-go" data-ref="' + esc(ref) + '" role="button" tabindex="0">Confirmar y entregar</div><div class="btn ghost" data-act="close" role="button" tabindex="0">Cancelar</div></div>');
-  }
-  function sinCodigoGo(ref) {
-    var nac = ($('#nc-f').value || '').replace(/[^\d]/g, ''); if (nac.length === 8) nac = nac.slice(0, 2) + '/' + nac.slice(2, 4) + '/' + nac.slice(4);
-    callS('canjeSinCodigo', { celular: S.found.tel, ref: ref, nacimiento: nac, factura: $('#nc-fac').value }, { err: showErr('nc-err') }).then(function (r) { if (!r.ok) return; prizeDone(r); });
-  }
 
   /* ---------- clicks ---------- */
   document.addEventListener('click', function (e) {
@@ -5746,34 +4845,15 @@ var M77LOGO = {
     if (!t) return;
     var s = t.closest('.scr'), id = s ? s.id : (t.closest('.ov') || {}).id;
     var act = t.getAttribute('data-act'), to = t.getAttribute('data-go');
-    if (act === 'close' || t.classList.contains('dim')) return closeOv();
-    if (act === 'login') return doLogin();
-    if (act === 'olvide') return olvide();
-    if (act === 'olvide-go') return olvideGo(t.getAttribute('data-id'));
+    if (act === 'close' || t.classList.contains('dim')) { closeOv(); ; return; }
+
     if (act === 'cpush-on') return cpushOn();
     if (act === 'cpush-off') return cpushOff();
     if (act === 'rules') return openRules();
     if (act === 'bell-go') { closeOv(); return go(t.getAttribute('data-r')); }
     if (act === 'me-mail') return callC('clienteCorreo', { correo: ($('#me-mail') || {}).value || '' }, { err: showErr('me-err') }).then(function (r) { if (r.ok) { closeOv(); toast(r.me.user.mail ? 'Correo guardado.' : 'Quitamos tu correo.'); } });
     if (act === 'votos') return pedirVotos(t.getAttribute('data-id'));
-    if (act === 'today-go') return todayGo(t.getAttribute('data-k'));
-    if (act === 'al-ok') return callS('alertaRevisar', { id: t.getAttribute('data-id') }).then(function (r) { if (r.ok) renderPanel(); });
-    if (act === 'al-quitar') return openQuitar(t.getAttribute('data-ref'));
-    if (act === 'ra-open') return openAsistido();
-    if (act === 'ra-go') return asistidoGo();
-    if (act === 'prueba') return pruebaGo();
-    if (act === 'prueba-reset') return pruebaGo({ reiniciar: true });
-    if (act === 'prueba-pz') return pruebaPremio();
-    if (act === 'qs-open') return needSocio('quitar sellos') || openQuitar('');
-    if (act === 'qs-go') return quitarGo();
-    if (act === 'ce-open') return needSocio('cambiar datos de clientes') || openEditar();
-    if (act === 'ce-go') return editarGo();
-    if (act === 'pz-ask') return prizeConfirm('');
-    if (act === 'nc-open') return openSinCodigo(t.getAttribute('data-ref'));
-    if (act === 'nc-go') return sinCodigoGo(t.getAttribute('data-ref'));
-    if (act === 'cfg-force') return saveCfg(true);
-    if (act === 'cfg-undo') return callS('ajustesDeshacer', {}).then(function (r) { if (r.ok) { closeOv(); renderPanel(); toast('Listo: volvimos a los ajustes anteriores. Los clientes lo ven en su campana.'); } });
-    if (act === 'paso-go') return pasoGo();
+
     if (act === 'hist') return openHist();
     if (act === 'claim') return openClaim();
     if (act === 'claim-go') return claimGo();
@@ -5786,73 +4866,45 @@ var M77LOGO = {
     if (act === 'ph-pub') return photoPub(t);
     if (act === 'ph-del') return photoDel(t.getAttribute('data-id'));
     if (act === 'ph-del-go') return photoDelGo(t.getAttribute('data-id'));
-    if (act === 'cl-ok' || act === 'cl-no') { if (needSocio('revisar reclamos')) return; return claimJudge(t.getAttribute('data-id'), act === 'cl-ok'); }
-    if (act === 'cl-no-go') return callS('reclamoRevisar', { id: t.getAttribute('data-id'), ok: false, nota: ($('#cln-txt') || {}).value || '' }).then(function (r) { if (r.ok) { closeOv(); renderPanel(); toast('Reclamo rechazado.'); } });
-    if (act === 'costs-edit') return needSocio('cambiar los costos') || openCosts();
-    if (act === 'costs-save') return costsSave();
-    if (act === 'backup-now') { if (needSocio('hacer copias')) return; toast('Guardando la copia…'); return callS('copiaAhora').then(function (r) { if (r.ok) { renderPanel(); toast('Copia guardada. Hay ' + r.copia + ' copias.'); } }); }
-    if (act === 'staff-unlock') return callS('personalGuardar', { id: t.getAttribute('data-id'), unlock: true }).then(function (r) { if (r.ok) { closeOv(); renderPanel(); toast('Desbloqueado.'); } });
-    if (act === 'staff-2fa') return callS('personalGuardar', { id: t.getAttribute('data-id'), reset2: true }).then(function (r) { if (r.ok) { closeOv(); renderPanel(); toast('Listo. Activará los 2 pasos la próxima vez que entre.'); } });
+
+    if (act === 'backup-now') {  toast('Guardando la copia…');  }
+
     if (act === 'recover') return openRecover();
     if (act === 'recover-go') return doRecover();
-    if (act === 'inv-open') return openInvoice();
-    if (act === 'inv') return stampInvoice();
-    if (act === 'cfg-save') return saveCfg(false);
-    if (act === 'gc-ok') return gcOk(t.getAttribute('data-id'));
-    if (act === 'gc-no') return gcNo(t.getAttribute('data-id'));
-    if (act === 'gc-find') return gcFind();
-    if (act === 'gc-use') return gcUse(t.getAttribute('data-id'));
+
     if (act === 'prizes') return openPrizes(+t.getAttribute('data-l'));
     if (act === 'prize-show') { var pc = t.getAttribute('data-code'); return showPrize((S.prizes || []).filter(function (x) { return x.code === pc; })[0] || { code: pc, dish: '' }); }
     if (act === 'pick') { var pid = +t.getAttribute('data-id'); closeOv(); return redeem(S.cfg.dishes.filter(function (x) { return x.id === pid; })[0]); }
     if (act === 'earn') return openEarn(t.getAttribute('data-id'));
     if (act === 'proof') return sendProof(t.getAttribute('data-id'));
-    if (act === 'push-on') return pushOn();
-    if (act === 'st-new' || act === 'st-adm' || act === 'st-tog' || act === 'st-save') { if (needSocio('cambiar los sellos del álbum')) return; if (act === 'st-new') return openStNew(); if (act === 'st-adm') return openStAdm(); if (act === 'st-save') return stSave(); return stTog(+t.getAttribute('data-id')); }
+
     if (act === 'img-open') return openImg();
     if (act === 'img-pick') return imgPick();
     if (act === 'img-go') return imgGo();
     if (act === 'img-sel') return imgSel(+t.getAttribute('data-i'));
     if (act === 'img-share') return imgShare();
-    if (act === 'creativa') return pickCreativa(t.getAttribute('data-id'));
-    if (act === 'pf-ok' || act === 'pf-no') return judgeProof(t.getAttribute('data-id'), act === 'pf-ok');
+
     if (act === 'pf-see') return sheet('ov-qr', '<h2>Captura del cliente</h2><img src="' + esc(t.getAttribute('data-img')) + '" alt="" style="width:100%;border-radius:16px;margin-top:10px"><div class="btn ghost" data-act="close" role="button" tabindex="0">Cerrar</div>');
     if (act === 'play') return openPlay();
-    if (act === 'turn-now') return giveTurn('now');
-    if (act === 'turn-at') return giveTurn(($('#turn-at') || {}).value || '');
-    if (act === 'turn-end') return endTurn(t.getAttribute('data-tid'));
-    if (act === 'turn-try') return turnTry(t.getAttribute('data-tid'));
-    if (act === 'turn-win') return turnWin(t.getAttribute('data-tid'), +t.getAttribute('data-id'));
+
     if (act === 'vid-see') { var vid = t.getAttribute('data-id'), vv = (S.vids || []).filter(function (x) { return String(x.id) === vid; })[0] || {}; return sheet('ov-qr', '<h2>Video del turno</h2>' + (vv.who ? '<p class="t">' + esc(vv.who) + ' · ' + esc(vv.date || '') + '</p>' : '') + vidBox(vid) + '<div class="btn ghost" data-act="close" role="button" tabindex="0">Cerrar</div>'); }
     if (act === 'my-vid') return openMyVid();
     if (act === 'gift') return openGift();
     if (act === 'gift-go') return doGift();
-    if (act === 'ctrl-ph') return ctrlPhotos(t.getAttribute('data-n'));
+    
     if (act === 'games') return openGames();
-    if (act === 'win-give') return winGive(t.getAttribute('data-id'));
-    if (act === 'win-close') return winClose();
-    if (act === 'prize-go') return prizeGo(t.getAttribute('data-code'));
-    if (act === 'bday-give') return bdayGive();
-    if (act === 'follow-give') return followGive();
-    if (act === 'log-all') return openLogAll();
-    if (act === 'staff-new') return needSocio('agregar personal') || openStaffNew();
-    if (act === 'staff-save') return staffSave();
-    if (act === 'staff-pin') return needSocio('cambiar PINs') || openStaffPin(t.getAttribute('data-id'));
-    if (act === 'staff-pin-go') { var spe = $('#sp-err'); return callS('personalGuardar', { id: t.getAttribute('data-id'), pin: $('#sp-pin').value }, { err: function (r) { spe.textContent = r.error; spe.hidden = false; return true; } }).then(function (r) { if (r.ok) { closeOv(); renderPanel(); toast('Listo. Díselo en persona.'); } }); }
+
+    if (act === 'staff-pin-go') { var spe = $('#sp-err');  }
     if (act === 'vote') return vote(t.getAttribute('data-id'));
     if (act === 'bio-on') return bioOn(t.getAttribute('data-k'));
     if (act === 'bio-ask') return offerBio('c');
     if (act === 'bio-off') { bioOff('c'); closeOv(); return toast('Listo. Tu app se abre sin huella.'); }
     if (act === 'foto-send') return sendFoto();
-    if (act === 'sala-mode') { if (needSocio('abrir o cerrar la Sala de Juegos')) return; var md = t.getAttribute('data-v'); return callS('salaModo', { modo: md }).then(function (r) { if (!r.ok) return; renderPanel(); toast({ on: 'Sala de Juegos abierta: los clientes ya pueden jugar sus fichas.', off: 'Sala de Juegos cerrada.', auto: 'Sala de Juegos con su horario: ' + playTxt().toLowerCase() + '.' }[md]); }); }
-    if ((act === 'dish-new' || act === 'dish-edit') && needSocio('cambiar los platos premio')) return;
-    if (act === 'dish-new') return openDish(0);
-    if (act === 'dish-edit') return openDish(+t.getAttribute('data-id'));
-    if (act === 'dish-save') return saveDish();
-    if (act === 'dish-del') return delDish();
+    if (act === 'sala-mode') {  var md = t.getAttribute('data-v');  }
+
     if (t.matches('.osw.multi div')) { t.classList.toggle('on'); return; }
     if (t.matches('.osw.pick div')) { $$('div', t.parentNode).forEach(function (x) { x.classList.toggle('on', x === t); }); return; }
-    if (act === 'logout') { var ls = LOC.s; LOC.s = null; LOC.staff = null; S.admin = false; S.staff = null; save(); closeOv(); M77API.call('staffSalir', { s: ls }); toast('Saliste del panel.'); return go('inicio'); }
+    if (act === 'logout') { var ls = LOC.s; LOC.s = null; LOC.staff = null; S.admin = false; S.staff = null; save(); closeOv();  toast('Saliste del panel.'); ; return go('inicio'); }
     if (act === 'install') return openInstall();
     if (to) { e.preventDefault(); return go(to); }
 
@@ -5897,26 +4949,7 @@ var M77LOGO = {
       }
     }
     if (id === 's-cumple' && t.classList.contains('gl')) return go('inicio');
-    if (id === 's-panel') {
-      if (t.matches('.sell .btn')) return cajaGo();
-      if (t.classList.contains('ok') || t.classList.contains('no')) {
-        var row = t.closest('.pa'), okp = t.classList.contains('ok'); if (!row) return;
-        return callS('fotoRevisar', { id: row.getAttribute('data-id'), ok: okp }).then(function (r) { if (r.ok) { renderPanel(); toast(okp ? 'Foto aprobada. Ya aparece en Fotos del mes.' : 'Foto rechazada.'); } });
-      }
-      if (t.classList.contains('tg')) {
-        if (needSocio('activar o desactivar al personal')) return;
-        var wr = t.closest('.w'), wid = wr.getAttribute('data-id'), wo = S.waiters.filter(function (x) { return x.id === wid; })[0]; if (!wo) return;
-        return callS('personalGuardar', { id: wid, on: !wo.on }).then(function (r) { if (r.ok) renderPanel(); });
-      }
-      if (t.classList.contains('rb')) return openCfg();
-    }
-    if (t.matches('.adtabs div')) {
-      var ps = sec('panel'), gs = $$('.sec:not(.dishes):not(.proofs):not(.concurso):not(.sala):not(.wins):not(.ctrl):not(.advids):not(.gcards)', ps), ti = $$('.adtabs div').indexOf(t);
-      var tgt = [null, $('.sell', ps), gs[0], gs[1] && !gs[1].hidden ? gs[1] : $('.sala', ps), gs[2]][ti];
-      $$('.adtabs div').forEach(function (x) { x.classList.toggle('on', x === t); });
-      if (!tgt) return window.scrollTo({ top: 0, behavior: 'smooth' });
-      return window.scrollTo({ top: tgt.getBoundingClientRect().top + window.scrollY - 16, behavior: 'smooth' });
-    }
+
   });
 
   // WhatsApp buttons become real links (open in a new tab)
@@ -5933,10 +4966,9 @@ var M77LOGO = {
 
   // keyboard: role=button divs; Enter in the caja field searches
   document.addEventListener('keydown', function (e) {
-    if (e.key === 'Enter' && e.target.id === 'cx-q') { e.preventDefault(); return cajaGo(); }
+    if (e.key === 'Enter' && e.target.id === 'cx-q') { e.preventDefault();  }
     if ((e.key === 'Enter' || e.key === ' ') && e.target.getAttribute('role') === 'button') { e.preventDefault(); e.target.click(); }
   });
-
 
   /* ---------- Abrir con huella o cara (WebAuthn, solo en este teléfono) ----------
      The phone's own fingerprint/face check unlocks the app. Nothing biometric leaves the phone:
@@ -6002,7 +5034,7 @@ var M77LOGO = {
       if (b.getAttribute('data-lk') === 'go') return go2();
       // fallback: the normal sign-in; the phone key is forgotten so a new one is set up next time
       bioOff(k); BIO.open[k] = true; done();
-      if (k === 's') { var ls = LOC.s; LOC.s = null; LOC.staff = null; S.admin = false; S.staff = null; save(); M77API.call('staffSalir', { s: ls }); go(LOC.t ? 'inicio' : 'registro'); setTimeout(openLogin, 60); }
+      if (k === 's') { var ls = LOC.s; LOC.s = null; LOC.staff = null; S.admin = false; S.staff = null; save();  go(LOC.t ? 'inicio' : 'registro');  }
       else { LOC.t = null; LOC.snap = null; Object.assign(S, emptyMe()); save(); go('registro'); setTimeout(openRecover, 60); }
     };
     setTimeout(go2, 350);
@@ -6020,70 +5052,7 @@ var M77LOGO = {
   });
 
   /* ---------- Demo panel (solo cuando no hay servidor publicado) ---------- */
-  var demo = $('#demo');
-  if (!M77API.demo) { demo.remove(); $('#demo-btn').remove(); }
-  else {
-    demo.innerHTML = '<h4>CLIENTE (ANDREA)</h4>' +
-      '<button data-d="stamp">+1 sello (Juan registra una factura)</button>' +
-      '<button data-d="ten">Llevarme al nivel completo</button>' +
-      '<button data-d="aviso">Ver aviso de racha por acabar</button>' +
-      '<button data-d="ebb">Simular que se acabó la racha (31 días)</button>' +
-      '<button data-d="turno">Simular que caja me dio turno</button>' +
-      '<button data-d="regalo">Simular que Luis me regala 3 fichas</button>' +
-      '<button data-d="mes">Simular que pasaron 2 meses</button>' +
-      '<button data-d="cumple">Ver mi cumpleaños</button>' +
-      '<button data-d="registro">Ver registro (cliente nuevo)</button>' +
-      '<h4>LOCAL</h4><button data-d="panel">Abrir panel del local</button>' +
-      '<h4>PRUEBA</h4><button data-d="reset">Reiniciar datos de ejemplo</button>' +
-      '<p class="note">Demo: el servidor real corre dentro de este teléfono. Socio Fabricio 1234 · Meseros Juan 1111, María 2222.</p>';
-    $('#demo-btn').addEventListener('click', function () { demo.hidden = !demo.hidden; });
-    // the demo acts as the waiter through the same server, never touching the panel session
-    var JUAN = null;
-    function juan(accion, d) {
-      var srv = M77API.servidor();
-      if (!JUAN) { var lg = srv.api('staffLogin', { id: 'PJUA', pin: '1111' }); if (!lg.ok) return lg; JUAN = lg.s; }
-      d.s = JUAN; var r = srv.api(accion, d);
-      if (!r.ok && r.sesion) { JUAN = null; return juan(accion, d); }
-      return r;
-    }
-    function fac() { return '001-002-' + String(Math.floor(Math.random() * 1e6)).padStart(6, '0'); }
-    function after(msg) { return refresh('inicio').then(function () { go('inicio'); renderHome(); if (msg) toast(msg); }); }
-    demo.addEventListener('click', function (e) {
-      var b = e.target.closest('[data-d]'); if (!b) return;
-      var d = b.getAttribute('data-d'); demo.hidden = true;
-      var tel = S.user ? S.user.tel : '';
-      if ((d === 'stamp' || d === 'ten' || d === 'turno' || d === 'regalo') && !tel) return go('registro');
-      if (d === 'stamp') {
-        var r = juan('sumarSello', { celular: tel, factura: fac(), monto: 24 });
-        if (!r.ok) return toast(esc(r.error));
-        return after().then(function () { if (ready()) { toast('¡Sumaste un sello y completaste el nivel!'); setTimeout(function () { go('canje'); }, 900); } else if (S.newSt && S.newSt.length) { var ns = S.newSt[S.newSt.length - 1]; setTimeout(function () { openStamp(ns, true); }, 250); } });
-      }
-      if (d === 'ten') { var k = 0, rr; while (S.stamps + k < cur().need && k < 40) { rr = juan('sumarSello', { celular: tel, factura: fac(), monto: 24 }); if (!rr.ok) break; k++; } return after().then(function () { go('canje'); }); }
-      if (d === 'aviso') { go('inicio'); return setTimeout(openAviso, 50); }
-      if (d === 'cumple') return go('cumple');
-      if (d === 'registro') return go('registro');
-      if (d === 'panel') return S.admin ? go('panel') : openLogin();
-      if (d === 'ebb') { M77API.avanzarDias(S.cfg.marea + 1); var antes = S.stamps; return after().then(function () { toast(S.stamps < antes ? 'Pasaron ' + (S.cfg.marea + 1) + ' días sin visitas: bajaste de ' + antes + ' a ' + S.stamps + ' sellos.' : 'Pasaron ' + (S.cfg.marea + 1) + ' días. Tus sellos están protegidos por tu último nivel completo.'); }); }
-      if (d === 'mes') { M77API.avanzarDias(61); return after('Pasaron 2 meses: las fichas vencidas ya no cuentan.'); }
-      if (d === 'regalo') {
-        var srv = M77API.servidor(), me = srv._.buscar_('Clientes', 'celular', tel);
-        srv._.darFichas_(me, 3, new Date(Date.now() + (+localStorage.getItem('marea77-demo-off') || 0)), 'regalo', { regalo: true, de: 'Luis' });
-        return after('Luis te regaló 3 fichas.');
-      }
-      if (d === 'turno') {
-        (S.fcode ? Promise.resolve({ ok: true }) : callC('fichasCodigo')).then(function (r) {
-          if (!r.ok) return;
-          if (!S.fcode) return toast('Aún no tienes fichas. Primero «Simular que Luis me regala 3 fichas».');
-          var t = juan('turnoDar', { codigo: S.fcode.code, at: 'now' });
-          if (!t.ok) return toast(esc(t.error));
-          after('Caja canjeó tu código: tienes ' + t.n + ' oportunidades. Acércate a la zona de juegos.');
-        });
-        return;
-      }
-      if (d === 'reset') { M77API.reiniciar(); location.hash = 'inicio'; location.reload(); }
-    });
-    document.addEventListener('click', function (e) { if (!demo.hidden && !e.target.closest('#demo,#demo-btn')) demo.hidden = true; }, true);
-  }
+  ;
 
   swApi();
   bioReady.then(function () {
