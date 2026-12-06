@@ -9,8 +9,8 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="M77 Personal">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="apple-touch-icon" href="../img/icon-180.png">
-<link rel="icon" href="../img/icon-192.png">
+<link rel="apple-touch-icon" href="../img/icon-personal-180.png">
+<link rel="icon" href="../img/icon-personal-192.png">
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@300;400;600;700&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap');
 :root{--ink:#072E43;--n2:#0F4562;--coral:#DC795A;--arena:#FFF0D8;--mute:#6A7C86;--ok:#3E8E6E}
@@ -547,6 +547,8 @@ body.locked #stage{visibility:hidden}
 .hlinks{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0 0}
 .hlinks div{display:flex;align-items:center;gap:8px;padding:12px;border-radius:16px;background:#fff;box-shadow:0 1px 0 rgba(7,46,67,.06),0 6px 16px -10px rgba(7,46,67,.25);cursor:pointer;font:700 12.5px/1.25 'DM Sans';color:#072E43}
 .hlinks div svg{flex:none}
+.hinst{display:flex;align-items:center;gap:10px;margin:12px 0 0;padding:12px 14px;border-radius:16px;background:linear-gradient(180deg,#164B66,#072E43);color:#FFF0D8;font:500 12.5px/1.35 'DM Sans';cursor:pointer;box-shadow:0 8px 18px -10px rgba(7,46,67,.6)}
+.hinst svg{flex:none}.hinst b{font-weight:700}
 .hlinks i{display:block;font:600 11px 'DM Sans';color:#DC795A;font-style:normal}
 .hist{max-height:56vh;overflow:auto;margin-top:8px}
 .hist .hr{display:flex;align-items:center;gap:10px;padding:9px 0;border-top:1px solid #EFE6D6}
@@ -3478,13 +3480,19 @@ var M77LOGO = {
   function tiersOn() { var t = S.cfg.tiers; return !!(S.cfg.tiersOn && t && !Array.isArray(t) && t.paso > 0); }
   function sellosDe(monto) { var t = S.cfg.tiers; if (!tiersOn()) return 1; return Math.max(1, Math.min(t.max || 3, Math.floor((monto + 0.001) / t.paso))); }
 
+  // botón «Instalar»: en Android/Chrome abre el aviso de instalación del propio teléfono; en iPhone muestra los pasos
+  var INST = null;
+  window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); INST = e; });
+  window.addEventListener('appinstalled', function () { INST = null; toast('¡Listo! Ya tienes la app en tu pantalla de inicio.'); $$('[data-act="install"]').forEach(function (x) { x.hidden = true; }); });
+  function instBtn(cls) { return installed() ? '' : '<div class="' + (cls || 'btn ghost2') + '" data-act="install" role="button" tabindex="0">' + line('<path d="M12 3v12M7 10l5 5 5-5M5 21h14"/>', '#072E43', 18, 2.2) + ' Instalar la app</div>'; }
   function openInstall() {
+    if (INST) { var ev = INST; INST = null; ev.prompt(); if (ev.userChoice) ev.userChoice.then(function (c) { if (c && c.outcome !== 'accepted') INST = ev; }); return; }
     var ios = /iphone|ipad|ipod/i.test(navigator.userAgent);
     function body(isIos) {
       return isIos ? '<li><span class="nn">1</span><span>Abre este enlace en <b>Safari</b>.</span></li><li><span class="nn">2</span><span>Toca <b>Compartir</b> (el cuadro con la flecha hacia arriba).</span></li><li><span class="nn">3</span><span>Elige <b>Agregar a inicio</b> y toca <b>Agregar</b>.</span></li>'
         : '<li><span class="nn">1</span><span>Abre este enlace en <b>Chrome</b>.</span></li><li><span class="nn">2</span><span>Toca el menú <b>⋮</b> arriba a la derecha.</span></li><li><span class="nn">3</span><span>Elige <b>Instalar app</b> o <b>Agregar a la pantalla principal</b>.</span></li>';
     }
-    var o = sheet('ov-qr', '<h2>Tenla como app</h2><p class="t">La app del Muelle 77 se instala desde el navegador, sin tienda de apps.</p><div class="osw"><div data-os="a" class="' + (ios ? '' : 'on') + '">Android</div><div data-os="i" class="' + (ios ? 'on' : '') + '">iPhone</div></div><ol class="steps-i" id="inst-steps">' + body(ios) + '</ol><div class="btn" data-act="close" role="button" tabindex="0">Listo</div>');
+    var o = sheet('ov-qr', '<h2>Tenla como app</h2><p class="t">' + ('La app del personal') + ' se instala desde el navegador, sin tienda de apps. Queda con su propio ícono en tu pantalla de inicio.</p><div class="osw"><div data-os="a" class="' + (ios ? '' : 'on') + '">Android</div><div data-os="i" class="' + (ios ? 'on' : '') + '">iPhone</div></div><ol class="steps-i" id="inst-steps">' + body(ios) + '</ol><div class="btn" data-act="close" role="button" tabindex="0">Listo</div>');
     $$('[data-os]', o).forEach(function (b) {
       b.addEventListener('click', function () {
         $$('[data-os]', o).forEach(function (x) { x.classList.toggle('on', x === b); });
@@ -3499,7 +3507,7 @@ var M77LOGO = {
       '<div id="lg-pwb" hidden><label class="flab" for="lg-pw" style="margin-top:14px;display:block">TU CLAVE DE SOCIO</label><input class="field" id="lg-pw" type="password" autocomplete="current-password" maxlength="64"><p class="hint" style="font:500 11.5px/1.4 DM Sans;color:#6A7C86;margin:6px 4px 0">¿Primera vez con clave? Escribe tu PIN de siempre: la app te pide crear tu clave nueva.</p><p style="margin:8px 4px 0"><u data-act="olvide" role="button" tabindex="0" style="cursor:pointer;font:700 12.5px DM Sans;color:#DC795A">¿Olvidaste tu clave?</u></p></div>' +
       (M77API.demo ? '<p class="t" style="text-align:center;font-size:12px">Demo: Fabricio 1234 la primera vez (luego te pide clave nueva y 2 pasos) · Juan 1111 · María 2222</p>' : '') +
       '<div class="err" id="lg-err" hidden style="margin-top:6px;text-align:center;font:600 12.5px DM Sans;color:#B4553A"></div>' +
-      '<div class="btn" data-act="login" role="button" tabindex="0">Entrar</div>' + (''));
+      '<div class="btn" data-act="login" role="button" tabindex="0">Entrar</div>' + (instBtn('btn ghost')) + (''));
     var pins = $$('.pin input', o);
     pins.forEach(function (p, i) {
       p.addEventListener('input', function () { p.value = p.value.replace(/\D/g, ''); if (p.value && pins[i + 1]) pins[i + 1].focus(); if (i === 3 && p.value) doLogin(); });
@@ -3623,7 +3631,7 @@ var M77LOGO = {
     var wb = $('.whob', s);
     if (!wb) { $('.kp', s).insertAdjacentHTML('beforebegin', '<div class="whob"></div>'); wb = $('.whob', s); }
     var hw = $('.hd .who b', s); if (hw) hw.textContent = who() + ' · ' + (socio() ? 'Socio' : 'Mesero');
-    wb.innerHTML = 'Entraste como <b>' + esc(who()) + '</b> · ' + (socio() ? 'Socio' : 'Mesero') + '<span data-act="logout" role="button" tabindex="0">Cambiar</span>';
+    wb.innerHTML = 'Entraste como <b>' + esc(who()) + '</b> · ' + (socio() ? 'Socio' : 'Mesero') + (installed() ? '' : '<span data-act="install" role="button" tabindex="0">Instalar</span>') + '<span data-act="logout" role="button" tabindex="0">Cambiar</span>';
     var secs = $$('.sec:not(.dishes):not(.proofs):not(.concurso):not(.sala):not(.wins):not(.ctrl):not(.advids):not(.gcards):not(.stadm):not(.xadm)', s);
     // fotos por aprobar
     var ph = secs[0];
