@@ -3873,7 +3873,7 @@ var M77LOGO = {
   function show(r) {
     if (ROUTES.indexOf(r) < 0) r = LOC.t ? 'inicio' : 'registro';
     if (!LOC.t && r !== 'registro' && r !== 'panel') r = 'registro';
-    if (r === 'panel' && !S.admin) { r = LOC.t ? 'inicio' : 'registro'; openLogin(); }
+    var login = false; if (r === 'panel' && !S.admin) { r = LOC.t ? 'inicio' : 'registro'; login = true; }
     if (typeof BIO !== 'undefined' && BIO.ok && guard(r)) return;
     $$('.scr').forEach(function (s) { s.hidden = s.id !== 's-' + r; });
     var s = sec(r), tab = s.getAttribute('data-tab');
@@ -3884,6 +3884,7 @@ var M77LOGO = {
     closeOv();
     render(r);
     window.scrollTo(0, 0);
+    if (login) openLogin();
   }
   window.addEventListener('hashchange', function () { show(location.hash.slice(1)); });
 
