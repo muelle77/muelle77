@@ -625,6 +625,8 @@ body.locked #stage{visibility:hidden}
 .ph2 .pvot{position:absolute;top:8px;right:8px;padding:5px 9px;border-radius:10px;background:#DC795A;color:#fff;font:700 11px 'DM Sans';cursor:pointer;box-shadow:0 2px 8px rgba(4,30,45,.3)}
 .today .h{display:flex;align-items:center;justify-content:space-between;gap:8px}
 
+.instd .hpill,.instd .inst{display:none}
+
 /* registro */
 #s-registro .brandp{display:inline-flex;align-items:center;padding:9px 14px;border-radius:18px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);backdrop-filter:blur(14px)}
 #s-registro .brandp img{height:26px}
@@ -654,6 +656,7 @@ body.locked #stage{visibility:hidden}
 #s-registro .sl{color:#C3B79F;font-size:20px}
 #s-registro .legal{font:500 12px 'DM Sans';color:var(--mute);text-align:center;margin-top:12px}
 #s-registro .legal b{color:var(--ink)}
+#s-registro .hpill{display:inline-flex;align-items:center;gap:8px;margin-top:14px;padding:11px 18px;border-radius:22px;background:rgba(255,255,255,.92);color:#072E43;font:700 14px 'DM Sans';box-shadow:0 6px 18px rgba(7,46,67,.25);cursor:pointer}
 #s-registro .inst{display:flex;align-items:center;gap:10px;margin-top:12px;padding:10px 12px;border-radius:16px;background:#F3ECDF;font:600 12px 'DM Sans';color:var(--ink)}
 /* inicio */
 #s-inicio{background:#F5EBDA}
@@ -1098,7 +1101,7 @@ body.locked #stage{visibility:hidden}
 <section id="s-registro" class="scr" data-tab="" style="--h:965px" hidden><svg class="bgtex" width="390" height="965"><defs><radialGradient id="lt-registro" cx=".15" cy=".05" r=".8"><stop offset="0" stop-color="#FFF8EC"/><stop offset="1" stop-color="#F4E6CF" stop-opacity="0"/></radialGradient></defs><rect width="390" height="965" fill="url(#lt-registro)"/><g fill="none" stroke="#B89464" stroke-opacity=".14" stroke-width="2" stroke-linecap="round"><path d="M-10 120 C60 100 130 140 210 118 S330 96 400 120"/><path d="M-10 400 C60 380 130 420 210 398 S330 376 400 400"/><path d="M-10 680 C60 660 130 700 210 678 S330 656 400 680"/><path d="M-10 960 C60 940 130 980 210 958 S330 936 400 960"/></g></svg><div class="hx"><div class="bgp"></div><div class="tint"></div></div>
 <div class="wrap" style="z-index:5">
  <div class="tbw"></div>
- <div class="wt"><small>CLUB DE CLIENTES</small><h1 class="wmh"><svg class="wm" viewBox="0 0 5894 1470" role="img" aria-label="Muelle 77"><use href="#m77-word"/></svg></h1><p>Cada visita mantiene tu racha. Junta sellos y gana platos de la casa.</p></div>
+ <div class="wt"><small>CLUB DE CLIENTES</small><h1 class="wmh"><svg class="wm" viewBox="0 0 5894 1470" role="img" aria-label="Muelle 77"><use href="#m77-word"/></svg></h1><p>Cada visita mantiene tu racha. Junta sellos y gana platos de la casa.</p><div class="hpill" data-act="install" role="button" tabindex="0"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#072E43" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>Instalar la app</div></div>
 </div>
 <div class="c form">
  <h3>Únete en 10 segundos</h3><p>Solo dos datos. Sin descargar nada.</p>
@@ -4992,6 +4995,7 @@ var M77LOGO = {
   function unb64u(s) { s = s.replace(/-/g, '+').replace(/_/g, '/'); while (s.length % 4) s += '='; var b = atob(s), a = new Uint8Array(b.length); for (var i = 0; i < b.length; i++) a[i] = b.charCodeAt(i); return a; }
   function rnd(n) { var a = new Uint8Array(n); crypto.getRandomValues(a); return a; }
   function installed() { return (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true; }
+  if (installed()) document.documentElement.classList.add('instd');
   var bioReady = (function () {
     try {
       if (!window.PublicKeyCredential || !PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable || !window.isSecureContext) return Promise.resolve(false);
