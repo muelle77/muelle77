@@ -3515,7 +3515,7 @@ var M77LOGO = {
     $('#lg-who', o).addEventListener('click', function () { setTimeout(mode, 0); });
     req('staffNombres', { app: APP }, { again: true }).then(function (r) {
       if (!r.ok) return;
-      $('#lg-who', o).innerHTML = r.nombres.length ? r.nombres.map(function (p, i) { return '<div data-v="' + esc(p.id) + '" data-r="' + esc(p.rol) + '" class="' + (i ? '' : 'on') + '" style="font-size:12.5px;line-height:1.2">' + esc(p.nombre) + '<br><small style="font-weight:500;opacity:.7">' + esc(p.rol) + '</small></div>'; }).join('') : '<div style="font-size:12px">Aún no hay personal. El dueño crea el primer socio desde la hoja.</div>';
+      $('#lg-who', o).innerHTML = r.nombres.length ? r.nombres.map(function (p, i) { return '<div data-v="' + esc(p.id) + '" data-r="' + esc(p.rol) + '" class="' + (i ? '' : 'on') + '" style="font-size:12.5px;line-height:1.2">' + esc(p.nombre) + '<br><small style="font-weight:500;opacity:.7">' + esc(p.rol) + '</small></div>'; }).join('') : '<div style="font-size:12px">' + ('Aún no hay meseros. Un socio los agrega desde la app de socios, en «Acceso del personal».') + '</div>';
       mode();
     });
     setTimeout(function () { pins[0].focus(); }, 300);
