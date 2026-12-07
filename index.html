@@ -3842,6 +3842,8 @@ var M77LOGO = {
   function liveCheck(force) {
     if (document.hidden) return;
     ;
+    // clientes: cada 15 s para no saturar el servidor; cada 5 s mientras muestran su QR o un código en caja
+    if (APP !== 'personal' && APP !== 'admin' && !force && Date.now() - LIVE.at < 14000 && !$('#ov-qr:not([hidden]) .qrbox, #ov-qr:not([hidden]) .code')) return;
     req('cambios', {}, { quiet: true, again: true, bg: true }).then(function (r) {
       if (!r || !r.ok) { if (r && r.red && ++LIVE.fails >= 2) liveBar('off'); return; }
       if (LIVE.fails >= 2) liveBar(''); LIVE.fails = 0; LIVE.at = Date.now();
@@ -4116,7 +4118,7 @@ var M77LOGO = {
       '<div class="btn ghost" data-act="close" role="button" tabindex="0">Cerrar</div>');
   }
   // botón «Instalar»: en Android/Chrome abre el aviso de instalación del propio teléfono; en iPhone muestra los pasos
-  var INST = null;
+  var INST = null, INST_BACK = false;
   window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); INST = e; });
   window.addEventListener('appinstalled', function () { INST = null; toast('¡Listo! Ya tienes la app en tu pantalla de inicio.'); $$('[data-act="install"]').forEach(function (x) { x.hidden = true; }); });
   function instBtn(cls) { return installed() ? '' : '<div class="' + (cls || 'btn ghost2') + '" data-act="install" role="button" tabindex="0">' + line('<path d="M12 3v12M7 10l5 5 5-5M5 21h14"/>', '#072E43', 18, 2.2) + ' Instalar la app</div>'; }
@@ -4125,11 +4127,12 @@ var M77LOGO = {
   function openInstall() {
     if (INST) { var ev = INST; INST = null; ev.prompt(); if (ev.userChoice) ev.userChoice.then(function (c) { if (c && c.outcome !== 'accepted') INST = ev; }); return; }
     var ios = /iphone|ipad|ipod/i.test(navigator.userAgent);
+    var lg = $('#ov-login'); if (lg && !lg.hidden) { lg.hidden = true; INST_BACK = true; } // los pasos quedaban tapados por la ventana de ingreso
     function body(isIos) {
-      return isIos ? '<li><span class="nn">1</span><span>Abre este enlace en <b>Safari</b>.</span></li><li><span class="nn">2</span><span>Toca <b>Compartir</b> (el cuadro con la flecha hacia arriba).</span></li><li><span class="nn">3</span><span>Elige <b>Agregar a inicio</b> y toca <b>Agregar</b>.</span></li>'
-        : '<li><span class="nn">1</span><span>Abre este enlace en <b>Chrome</b>.</span></li><li><span class="nn">2</span><span>Toca el menú <b>⋮</b> arriba a la derecha.</span></li><li><span class="nn">3</span><span>Elige <b>Instalar app</b> o <b>Agregar a la pantalla principal</b>.</span></li>';
+      return isIos ? '<li><span class="nn">1</span><span>Abre este enlace en <b>Safari</b>.</span></li><li><span class="nn">2</span><span>Toca <b>Compartir</b>: el cuadro con la flecha hacia arriba ' + line('<path d="M12 3v12M8 7l4-4 4 4"/><path d="M6 11H5v10h14V11h-1"/>', '#072E43', 16, 2.2) + ', abajo en el centro.</span></li><li><span class="nn">3</span><span>Baja y toca <b>Agregar a inicio</b>. Si no aparece, toca <b>Editar acciones</b> al final y actívalo.</span></li><li><span class="nn">4</span><span>Toca <b>Agregar</b>. El ícono queda en tu pantalla.</span></li>'
+        : '<li><span class="nn">1</span><span>Abre este enlace en <b>Chrome</b> (no dentro de WhatsApp u otra app).</span></li><li><span class="nn">2</span><span>Toca el menú <b>⋮</b> arriba a la derecha.</span></li><li><span class="nn">3</span><span>Elige <b>Instalar app</b> o <b>Agregar a la pantalla principal</b> y confirma.</span></li>';
     }
-    var o = sheet('ov-qr', '<h2>Tenla como app</h2><p class="t">' + ('La app del Muelle 77') + ' se instala desde el navegador, sin tienda de apps. Queda con su propio ícono en tu pantalla de inicio.</p><div class="osw"><div data-os="a" class="' + (ios ? '' : 'on') + '">Android</div><div data-os="i" class="' + (ios ? 'on' : '') + '">iPhone</div></div><ol class="steps-i" id="inst-steps">' + body(ios) + '</ol><div class="btn" data-act="close" role="button" tabindex="0">Listo</div>');
+    var o = sheet('ov-qr', '<h2>Tenla como app</h2><p class="t">' + ('La app del Muelle 77') + ' se instala desde el menú de tu navegador, sin tienda de apps. <b>Este botón no la instala solo:</b> sigue estos pasos en tu celular.</p><div class="osw"><div data-os="a" class="' + (ios ? '' : 'on') + '">Android</div><div data-os="i" class="' + (ios ? 'on' : '') + '">iPhone</div></div><ol class="steps-i" id="inst-steps">' + body(ios) + '</ol><div class="btn" data-act="close" role="button" tabindex="0">Entendido</div>');
     $$('[data-os]', o).forEach(function (b) {
       b.addEventListener('click', function () {
         $$('[data-os]', o).forEach(function (x) { x.classList.toggle('on', x === b); });
@@ -4719,6 +4722,10 @@ var M77LOGO = {
   function iosNoApp() { return /iPhone|iPad|iPod/.test(navigator.userAgent) && !(window.navigator.standalone || matchMedia('(display-mode: standalone)').matches); }
 
   // contest: the socio picks the most creative photo (this month, or last month if nobody picked one)
+  /* ---------- (A1/A2/A5) clientes: buscador, ficha y deshacer errores (solo socios, todo con motivo y registro) ---------- */
+  var CLI = { q: '', n: 40, r: null, t: 0 }, FICHA = null, MOTIVO = null;
+
+  // pide el motivo (y la cantidad si hace falta) antes de deshacer algo
 
   /* Sala de Juegos: only in game hours, only inside the local (QR of the day), and ALL fichas are used at once */
   function openPlay() {
@@ -4748,6 +4755,9 @@ var M77LOGO = {
   }
 
   // the waiter types the bill number: one stamp per bill, the same bill never counts twice
+
+  // juegos en Ajustes: se pueden agregar y eliminar (los cambios se guardan con «Guardar»)
+  var GED = [];
 
   /* ====================== Ideas de La Herencia (6-dic-2026) ====================== */
   var MESC = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
@@ -4945,7 +4955,7 @@ var M77LOGO = {
     if (!t) return;
     var s = t.closest('.scr'), id = s ? s.id : (t.closest('.ov') || {}).id;
     var act = t.getAttribute('data-act'), to = t.getAttribute('data-go');
-    if (act === 'close' || t.classList.contains('dim')) { closeOv(); ; return; }
+    if (act === 'close' || t.classList.contains('dim')) { closeOv(); if (INST_BACK) { INST_BACK = false;  } ; return; }
 
     if (act === 'cpush-on') return cpushOn();
     if (act === 'cpush-off') return cpushOff();
@@ -4996,6 +5006,16 @@ var M77LOGO = {
 
     if (act === 'live-now') { liveBar(''); if (document.activeElement) document.activeElement.blur(); closeOv(); return refresh(); }
 
+    if (act === 'game-add') {  GED.push({ id: 0, name: '', how: '', prize: '', prizeMinor: '', adult: false, on: true });  var gl = $('#c-gn' + (GED.length - 1)); if (gl) gl.focus(); return; }
+    if (act === 'game-del') {  var gi = +t.getAttribute('data-i'), gn = GED[gi].name || 'este juego'; GED.splice(gi, 1);  return toast('Quitaste ' + gn + '. Toca «Guardar» para confirmar.'); }
+
+    if (act === 'cli-more') { CLI.n += 40;  }
+
+    if (act === 'fi-code') { var fm = t.getAttribute('data-m');  }
+
+    if (act === 'mo-go') return MOTIVO && MOTIVO();
+    if (act === 'staff-del') { var sdw = S.waiters.filter(function (x) { return x.id === t.getAttribute('data-id'); })[0]; if (!sdw) return; $('#sd-zone').innerHTML = '<p class="t" style="margin-top:10px"><b>¿Eliminar a ' + esc(sdw.name) + '?</b> Ya no podrá entrar. Lo que hizo queda en el registro con su nombre.</p>' + errBox('sd-err') + '<div class="btn" data-act="staff-del-go" data-id="' + esc(sdw.id) + '" role="button" tabindex="0" style="background:#B4472C">Sí, eliminar</div>'; return; }
+    if (act === 'staff-del-go') { var sdn = (S.waiters.filter(function (x) { return x.id === t.getAttribute('data-id'); })[0] || {}).name || '';  }
     if (act === 'staff-pin-go') { var spe = $('#sp-err');  }
     if (act === 'vote') return vote(t.getAttribute('data-id'));
     if (act === 'bio-on') return bioOn(t.getAttribute('data-k'));
