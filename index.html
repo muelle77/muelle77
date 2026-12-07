@@ -627,6 +627,20 @@ body.locked #stage{visibility:hidden}
 
 .instd .hpill,.instd .inst{display:none}
 
+#livebar{position:fixed;left:50%;transform:translateX(-50%);top:calc(10px + env(safe-area-inset-top,0px));z-index:998;display:flex;align-items:center;gap:8px;max-width:calc(100% - 32px);padding:9px 14px;border-radius:20px;font:600 12.5px 'DM Sans';box-shadow:0 10px 24px -10px rgba(7,46,67,.55)}
+#livebar[hidden]{display:none}
+#livebar i{width:8px;height:8px;border-radius:50%;flex:none}
+#livebar.off{background:#FFF0D8;color:#7A3B26;border:1px solid #F0C9B6}#livebar.off i{background:#B4553A}
+#livebar.new{background:#072E43;color:#FFF0D8}#livebar.new i{background:#7FD1A8}#livebar.new u{cursor:pointer;font-weight:700}
+
+.tabout{display:none!important}
+.tabvacio{text-align:center;font:500 13px 'DM Sans';color:#6A7C86;margin:30px 0}
+.adtabs div{cursor:pointer}
+
+.gwait{font:600 11.5px/1.3 'DM Sans';color:#6A7C86;max-width:120px;text-align:right}
+.row3.prog{grid-template-columns:auto 1fr auto}
+.cxhint{flex-basis:100%;margin:0 0 2px;font:500 11.5px/1.4 'DM Sans';color:#B7CAD4}.cxhint b{color:#FFF0D8}
+
 /* registro */
 #s-registro .brandp{display:inline-flex;align-items:center;padding:9px 14px;border-radius:18px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);backdrop-filter:blur(14px)}
 #s-registro .brandp img{height:26px}
@@ -1104,7 +1118,7 @@ body.locked #stage{visibility:hidden}
  <div class="wt"><small>CLUB DE CLIENTES</small><h1 class="wmh"><svg class="wm" viewBox="0 0 5894 1470" role="img" aria-label="Muelle 77"><use href="#m77-word"/></svg></h1><p>Cada visita mantiene tu racha. Junta sellos y gana platos de la casa.</p><div class="hpill" data-act="install" role="button" tabindex="0"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#072E43" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>Instalar la app</div></div>
 </div>
 <div class="c form">
- <h3>Únete en 10 segundos</h3><p>Solo dos datos. Sin descargar nada.</p>
+ <h3>Únete en 10 segundos</h3><p>Solo tu nombre, celular y cumpleaños. Sin descargar nada.</p>
  <form id="f-reg" novalidate>
  <label class="flab" for="r-name">TU NOMBRE</label><input class="field" id="r-name" autocomplete="given-name" placeholder="Andrea" maxlength="24">
  <label class="flab" for="r-tel" style="margin-top:14px;display:block">TU NÚMERO DE CELULAR</label><input class="field" id="r-tel" type="tel" inputmode="numeric" autocomplete="tel-national" placeholder="0900000000" maxlength="10">
@@ -3643,6 +3657,7 @@ var M77LOGO = {
   'use strict';
   // qué app es: 'cliente', 'personal' (meseros), 'admin' (socios) o 'demo' (todo junto, para probar).
   // Al armar cada app (build_app.py) estas pruebas se resuelven y se borra lo que esa app no usa.
+  var APP = "cliente";
 
   // Ajustes del programa: los edita un socio desde el panel del local
   function defaultCfg() {
@@ -3708,9 +3723,9 @@ var M77LOGO = {
   function req(accion, d, opt) {
     opt = opt || {};
     if (BUSY[accion] && !opt.again) return Promise.resolve({ ok: false, busy: true });
-    BUSY[accion] = 1; document.body.classList.add('busy');
+    BUSY[accion] = opt.bg ? 2 : 1; if (!opt.bg) document.body.classList.add('busy');
     return M77API.call(accion, d || {}).then(function (r) {
-      delete BUSY[accion]; if (!Object.keys(BUSY).length) document.body.classList.remove('busy');
+      delete BUSY[accion]; if (!Object.keys(BUSY).some(function (k) { return BUSY[k] === 1; })) document.body.classList.remove('busy');
       r = r || { ok: false, error: 'Sin respuesta del servidor.' };
       if (r.ok) apply(r);
       else {
@@ -3766,7 +3781,7 @@ var M77LOGO = {
   var $$ = function (sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); };
   
   function sec(name) { return $('#s-' + name); }
-  
+  function clay(name, size, extra) { return '<svg width="' + size + '" height="' + size + '" viewBox="0 0 100 100" ' + (extra || '') + '><use href="#i-' + name + '" width="100" height="100"/></svg>'; }
   function line(path, color, size, sw) { return '<svg width="' + size + '" height="' + size + '" viewBox="0 0 24 24" fill="none" stroke="' + color + '" stroke-width="' + (sw || 2) + '" stroke-linecap="round" stroke-linejoin="round">' + path + '</svg>'; }
   var P_CHECK = '<path d="M5 12l5 5 9-10"/>', P_X = '<path d="M6 6l12 12M18 6L6 18"/>', P_PLUS = '<path d="M12 5v14M5 12h14"/>';
   var P_FP = '<path d="M7.5 4.6A8.5 8.5 0 0 1 20.5 12v1.5M3.5 15.5V12a8.4 8.4 0 0 1 1.6-5"/><path d="M8 20a14 14 0 0 0 1.5-6.5V12a2.5 2.5 0 0 1 5 0v1.5a18 18 0 0 1-1.2 6.5"/><path d="M6 17.5c.6-1.3 1-2.7 1-4.2V12a5 5 0 0 1 10 0v1.5c0 1.7-.2 3.3-.6 4.8"/><path d="M12 12v1.5a22 22 0 0 1-2 8.5"/>';
@@ -3794,7 +3809,8 @@ var M77LOGO = {
   function prevNeed() { return S.lvl ? LEVELS[S.lvl - 1].need : 0; }
   function ready() { return S.stamps >= cur().need; }
   // highest level the stamps fully cover (null if none)
-
+  function lastDone() { var d = null; LEVELS.forEach(function (l) { if (S.stamps >= l.need) d = l; }); return d; }
+  function kept() { var d = lastDone(); return d ? d.need : 0; }
   // marea baja: stamps beyond the last completed level are lost; that level's prize stays claimable
 
   /* ---------- router ---------- */
@@ -3809,12 +3825,56 @@ var M77LOGO = {
   function fitAll() { if (FITQ) return; FITQ = requestAnimationFrame(function () { FITQ = 0; $$('.scr').forEach(function (sc) { if (!sc.hidden) fitH(sc); }); }); }
   if (window.MutationObserver) new MutationObserver(fitAll).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['hidden'] });
   window.addEventListener('load', fitAll);
-  // keep data fresh: on focus and every 20 s while the app is open (the panel sees the live Sala switch)
-  document.addEventListener('visibilitychange', function () { if (!document.hidden) refresh(); });
-  setInterval(function () {
-    if (document.hidden || $('.ov:not([hidden])') || (document.activeElement && /INPUT|TEXTAREA/.test(document.activeElement.tagName))) return;
-    refresh();
-  }, 20000);
+  /* ---------- cambios en vivo ----------
+     cada 5 s (con la app en pantalla) se pregunta al servidor «¿cambió algo?»: respuesta corta. Solo si cambió se pide
+     todo de nuevo. Si hay una ventana abierta o alguien escribe, no se le borra nada: se actualiza por detrás y
+     - con el código o QR del cliente abierto, se cierra solo y dice qué pasó (sello sumado, premio entregado);
+     - si está escribiendo, aparece la franja «Hay cambios nuevos · Actualizar». */
+  var LIVE = { v: null, fails: 0, at: 0, full: 0 };
+  function liveBar(kind) {
+    var b = $('#livebar');
+    if (!kind) { if (b) b.hidden = true; return; }
+    if (!b) { document.body.insertAdjacentHTML('beforeend', '<div id="livebar" role="status"></div>'); b = $('#livebar'); }
+    b.className = kind; b.hidden = false;
+    b.innerHTML = kind === 'off' ? '<i></i>Sin conexión: muestro lo último guardado' : '<i></i>Hay cambios nuevos · <u data-act="live-now" role="button" tabindex="0">Actualizar</u>';
+  }
+  function snapMe() { return { st: S.stamps, lvl: S.lvl, se: S.series, pz: (S.prizes || []).map(function (p) { return p.code + (p.used ? 'u' : ''); }).join(), gc: JSON.stringify(S.gcs || []), tu: JSON.stringify(S.turn || null), fi: S.fichas }; }
+  function liveCheck(force) {
+    if (document.hidden) return;
+    ;
+    req('cambios', {}, { quiet: true, again: true, bg: true }).then(function (r) {
+      if (!r || !r.ok) { if (r && r.red && ++LIVE.fails >= 2) liveBar('off'); return; }
+      if (LIVE.fails >= 2) liveBar(''); LIVE.fails = 0; LIVE.at = Date.now();
+      var changed = LIVE.v !== null && r.v !== LIVE.v, first = LIVE.v === null;
+      LIVE.v = r.v;
+      if (!changed && !force && Date.now() - LIVE.full < 60000) return;
+      if (first && !force) { LIVE.full = Date.now(); return; }
+      liveRefresh();
+    });
+  }
+  function liveRefresh() {
+    LIVE.full = Date.now();
+    var ov = $('.ov:not([hidden])'), typing = document.activeElement && /INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName);
+    if (!ov && !typing) { liveBar(''); return refresh(); }
+    var antes = snapMe(), qr = ov && ov.id === 'ov-qr' && $('.qrbox', ov) && APP !== 'personal' && APP !== 'admin';
+    var p = LOC.t ? callC('estado', {}, { quiet: true, again: true }) : Promise.resolve({});
+    p.then(function () {
+      if (qr) {
+        var d = snapMe(), msg = '';
+        if (d.st !== antes.st || d.lvl !== antes.lvl || d.se !== antes.se) msg = d.st > antes.st || d.se !== antes.se ? '¡Listo! Se sumó tu sello.' : 'Se actualizó tu tarjeta.';
+        else if (d.pz !== antes.pz) msg = '¡Premio entregado! Buen provecho.';
+        else if (d.gc !== antes.gc) msg = 'Tu tarjeta de regalo se actualizó.';
+        else if (d.tu !== antes.tu || d.fi !== antes.fi) msg = 'Tus fichas se actualizaron.';
+        if (msg) { closeOv(); liveBar(''); render(location.hash.slice(1) || 'inicio'); return toast(msg); }
+      }
+      if (typing) liveBar('new');
+    });
+  }
+  document.addEventListener('visibilitychange', function () { if (!document.hidden) { refresh(); liveCheck(); } });
+  window.addEventListener('online', function () { liveCheck(true); });
+  window.addEventListener('offline', function () { liveBar('off'); });
+  setInterval(liveCheck, 5000);
+  setTimeout(liveCheck, 300);
   function go(r) { if (location.hash !== '#' + r) location.hash = r; else show(r); }
   function show(r) {
     ;
@@ -3835,8 +3895,15 @@ var M77LOGO = {
   }
   window.addEventListener('hashchange', function () { show(location.hash.slice(1)); });
 
+  // aviso «tu racha se acaba»: en la app de clientes sale solo, una vez al día, cuando faltan pocos días y hay sellos en riesgo
+  function avisoRacha() {
+    if (APP !== 'cliente' || !S.user || !S.stamps || !S.cfg.warn) return;
+    if (!(S.days > 0 && S.days <= S.cfg.warn) || S.stamps - kept() <= 0) return;
+    var hoy = new Date().toDateString(); if (LOC.avisoDia === hoy || $('.ov:not([hidden])')) return;
+    LOC.avisoDia = hoy; save(); setTimeout(function () { if (!$('.ov:not([hidden])')) openAviso(); }, 700);
+  }
   function render(r) {
-    if (r === 'inicio') renderHome();
+    if (r === 'inicio') { renderHome(); avisoRacha(); }
     if (r === 'canje') renderCanje();
     if (r === 'coleccion') renderCol();
     if (r === 'invitar') renderInv();
@@ -4006,7 +4073,19 @@ var M77LOGO = {
     var tel = S.user ? S.user.tel : '';
     sheet('ov-qr', '<h2>' + title + '</h2><p class="t">' + sub + '</p><div class="qrbox">' + qrSvg(tel) + '</div><span class="code">' + tel.replace(/(\d{4})(\d{3})(\d{3})/, '$1 $2 $3') + '</span><div class="btn ghost" data-act="close" role="button" tabindex="0">Listo</div>');
   }
-  
+  function openAviso() {
+    var o = $('#ov-aviso'), L = cur(), prev = S.lvl ? LEVELS[S.lvl - 1] : null;
+    var W = APP === 'cliente' && S.days > 0 && S.days <= S.cfg.warn ? S.days : S.cfg.warn, d = new Date(Date.now() + W * 864e5);
+    var fecha = d.getDate() + ' de ' + ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'][d.getMonth()];
+    $('.push p', o).textContent = 'Tu racha se acaba en ' + W + (W === 1 ? ' día.' : ' días.') + ' Ven antes del ' + fecha + ' y conserva tus ' + S.stamps + ' sellos.';
+    $('.sheet h2', o).textContent = 'Tu racha se está acabando';
+    var keep = kept(), lost = S.stamps - keep, kl = lastDone();
+    $('.sheet .p', o).innerHTML = 'Tienes hasta el <b>' + fecha + '</b> para tu próxima visita. ' + (lost <= 0 ? 'Tus sellos están protegidos por tu nivel completo.' : kl ? 'Si no vuelves antes, pierdes los <b>' + lost + ' sellos</b> que llevas después del Nivel ' + kl.n + ' y quedas con ' + keep + '. El premio de ' + kl.name + ' sigue siendo tuyo.' : 'Si no vuelves antes, pierdes tus <b>' + lost + ' sellos</b> y tu tarjeta vuelve a 0.');
+    $('.lv .a', o).innerHTML = clay(L.icon, 24) + ' Hoy · ' + S.stamps;
+    $('.lv .b', o).textContent = kl ? kl.name + ' · ' + keep : '0 sellos';
+    $('.sheet', o).classList.remove('sheet-in'); void o.offsetWidth; $('.sheet', o).classList.add('sheet-in');
+    o.hidden = false;
+  }
   function tiersOn() { var t = S.cfg.tiers; return !!(S.cfg.tiersOn && t && !Array.isArray(t) && t.paso > 0); }
   
   function tierTxt() {
@@ -4041,6 +4120,8 @@ var M77LOGO = {
   window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); INST = e; });
   window.addEventListener('appinstalled', function () { INST = null; toast('¡Listo! Ya tienes la app en tu pantalla de inicio.'); $$('[data-act="install"]').forEach(function (x) { x.hidden = true; }); });
   function instBtn(cls) { return installed() ? '' : '<div class="' + (cls || 'btn ghost2') + '" data-act="install" role="button" tabindex="0">' + line('<path d="M12 3v12M7 10l5 5 5-5M5 21h14"/>', '#072E43', 18, 2.2) + ' Instalar la app</div>'; }
+  // franja grande «Instala la app» (arriba del ingreso y del panel del personal y del administrador)
+  
   function openInstall() {
     if (INST) { var ev = INST; INST = null; ev.prompt(); if (ev.userChoice) ev.userChoice.then(function (c) { if (c && c.outcome !== 'accepted') INST = ev; }); return; }
     var ios = /iphone|ipad|ipod/i.test(navigator.userAgent);
@@ -4326,6 +4407,8 @@ var M77LOGO = {
   /* ---------- Panel del local ---------- */
   function now() { var d = new Date(); return ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2); }
   
+  /* ---------- pestañas del panel: cada una muestra solo lo suyo (administrador: 5, meseros: 3) ---------- */
+
   // acceso del personal: solo lo ven y lo cambian los socios
   
   // caja: one field for a phone (find the client), a prize code or a gift-card code
@@ -4910,6 +4993,8 @@ var M77LOGO = {
     if (act === 'gift-go') return doGift();
     
     if (act === 'games') return openGames();
+
+    if (act === 'live-now') { liveBar(''); if (document.activeElement) document.activeElement.blur(); closeOv(); return refresh(); }
 
     if (act === 'staff-pin-go') { var spe = $('#sp-err');  }
     if (act === 'vote') return vote(t.getAttribute('data-id'));
