@@ -625,6 +625,8 @@ body.locked #stage{visibility:hidden}
 .ph2 .pvot{position:absolute;top:8px;right:8px;padding:5px 9px;border-radius:10px;background:#DC795A;color:#fff;font:700 11px 'DM Sans';cursor:pointer;box-shadow:0 2px 8px rgba(4,30,45,.3)}
 .today .h{display:flex;align-items:center;justify-content:space-between;gap:8px}
 
+.instd .hpill,.instd .inst{display:none}
+
 /* panel */
 #s-panel{background:#F5EBDA}
 #s-panel .hd{display:flex;align-items:center;gap:10px;height:56px}
@@ -3505,7 +3507,7 @@ var M77LOGO = {
       '<p class="flab" style="margin-top:16px">¿QUIÉN ENTRA?</p><div class="osw pick" id="lg-who"><div class="on" style="font-size:12.5px">Cargando…</div></div>' +
       '<div id="lg-pin"><div class="pin">' + [1, 2, 3, 4].map(function (i) { return '<input id="pin' + i + '" inputmode="numeric" maxlength="1" type="password" autocomplete="off" aria-label="Dígito ' + i + ' del PIN">'; }).join('') + '</div><p style="margin:8px 4px 0;text-align:center"><u data-act="olvide" role="button" tabindex="0" style="cursor:pointer;font:700 12.5px DM Sans;color:#DC795A">¿Olvidaste tu PIN?</u></p></div>' +
       '<div id="lg-pwb" hidden><label class="flab" for="lg-pw" style="margin-top:14px;display:block">TU CLAVE DE SOCIO</label><input class="field" id="lg-pw" type="password" autocomplete="current-password" maxlength="64"><p class="hint" style="font:500 11.5px/1.4 DM Sans;color:#6A7C86;margin:6px 4px 0">¿Primera vez con clave? Escribe tu PIN de siempre: la app te pide crear tu clave nueva.</p><p style="margin:8px 4px 0"><u data-act="olvide" role="button" tabindex="0" style="cursor:pointer;font:700 12.5px DM Sans;color:#DC795A">¿Olvidaste tu clave?</u></p></div>' +
-      (M77API.demo ? '<p class="t" style="text-align:center;font-size:12px">Demo: Fabricio 1234 la primera vez (luego te pide clave nueva y 2 pasos) · Juan 1111 · María 2222</p>' : '') +
+      (M77API.demo ? '<p class="t" style="text-align:center;font-size:12px">Demo: Fabricio 1234 la primera vez (luego te pide clave nueva) · Juan 1111 · María 2222</p>' : '') +
       '<div class="err" id="lg-err" hidden style="margin-top:6px;text-align:center;font:600 12.5px DM Sans;color:#B4553A"></div>' +
       '<div class="btn" data-act="login" role="button" tabindex="0">Entrar</div>' + (instBtn('btn ghost')) + (''));
     var pins = $$('.pin input', o);
@@ -3538,8 +3540,7 @@ var M77LOGO = {
         '<label class="mini" for="ol-c">Código de 6 números</label><input class="field" id="ol-c" inputmode="numeric" maxlength="6" autocomplete="one-time-code">' +
         '<label class="mini" for="ol-p1" style="margin-top:8px;display:block">' + (so ? 'Clave nueva (8 o más, con letras y números)' : 'PIN nuevo (4 números)') + '</label><input class="field" id="ol-p1" type="password" autocomplete="new-password"' + (so ? ' maxlength="64"' : pin) + '>' +
         '<label class="mini" for="ol-p2" style="margin-top:8px;display:block">Repite ' + (so ? 'la clave nueva' : 'el PIN nuevo') + '</label><input class="field" id="ol-p2" type="password" autocomplete="new-password"' + (so ? ' maxlength="64"' : pin) + '>' +
-        (so ? '<label class="hint" style="display:flex;gap:8px;align-items:flex-start;margin-top:12px;cursor:pointer"><input type="checkbox" id="ol-lost" style="margin-top:2px;flex:none"><span><b>Perdí mi celular:</b> reiniciar también Google Authenticator. Al entrar escaneas un código nuevo con tu celular nuevo.</span></label>' +
-          '<p class="hint">Si no marcas la casilla, entras con tu clave nueva y el código de Google Authenticator de siempre.</p>' : '') + errBox('ol-err') +
+        errBox('ol-err') +
         '<div class="btn" data-act="olvide-go" data-id="' + esc(id) + '" role="button" tabindex="0">Cambiar ' + q + '</div><div class="btn ghost" data-act="close" role="button" tabindex="0">Cancelar</div></div>');
       setTimeout(function () { $('#ol-c', o).focus(); }, 300);
     });
@@ -3547,8 +3548,8 @@ var M77LOGO = {
   function olvideGo(id) {
     var e = $('#ol-err'), p1 = $('#ol-p1').value;
     if (p1 !== $('#ol-p2').value) { e.textContent = 'Lo que escribiste en los dos recuadros no es igual.'; e.hidden = false; return; }
-    req('staffOlvideCambiar', { id: id, codigo: $('#ol-c').value, clave: p1, perdido: !!($('#ol-lost') || {}).checked }, { err: showErr('ol-err') }).then(function (r) {
-      if (!r.ok) return; openLogin(); toast(r.perdido ? 'Listo. Entra con tu clave nueva y escanea el código nuevo con Google Authenticator.' : 'Listo. Ahora entra con lo nuevo.');
+    req('staffOlvideCambiar', { id: id, codigo: $('#ol-c').value, clave: p1}, { err: showErr('ol-err') }).then(function (r) {
+      if (!r.ok) return; openLogin(); toast('Listo. Ahora entra con lo nuevo.');
     });
   }
   function doLogin() {
@@ -4223,6 +4224,7 @@ var M77LOGO = {
   function unb64u(s) { s = s.replace(/-/g, '+').replace(/_/g, '/'); while (s.length % 4) s += '='; var b = atob(s), a = new Uint8Array(b.length); for (var i = 0; i < b.length; i++) a[i] = b.charCodeAt(i); return a; }
   function rnd(n) { var a = new Uint8Array(n); crypto.getRandomValues(a); return a; }
   function installed() { return (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true; }
+  if (installed()) document.documentElement.classList.add('instd');
   var bioReady = (function () {
     try {
       if (!window.PublicKeyCredential || !PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable || !window.isSecureContext) return Promise.resolve(false);
