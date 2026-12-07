@@ -3550,7 +3550,7 @@ var M77LOGO = {
   function sellosDe(monto) { var t = S.cfg.tiers; if (!tiersOn()) return 1; return Math.max(1, Math.min(t.max || 3, Math.floor((monto + 0.001) / t.paso))); }
 
   // botón «Instalar»: en Android/Chrome abre el aviso de instalación del propio teléfono; en iPhone muestra los pasos
-  var INST = null;
+  var INST = null, INST_BACK = false;
   window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); INST = e; });
   window.addEventListener('appinstalled', function () { INST = null; toast('¡Listo! Ya tienes la app en tu pantalla de inicio.'); $$('[data-act="install"]').forEach(function (x) { x.hidden = true; }); });
   
@@ -3559,6 +3559,7 @@ var M77LOGO = {
   function openInstall() {
     if (INST) { var ev = INST; INST = null; ev.prompt(); if (ev.userChoice) ev.userChoice.then(function (c) { if (c && c.outcome !== 'accepted') INST = ev; }); return; }
     var ios = /iphone|ipad|ipod/i.test(navigator.userAgent);
+    var lg = $('#ov-login'); if (lg && !lg.hidden) { lg.hidden = true; INST_BACK = true; } // los pasos quedaban tapados por la ventana de ingreso
     function body(isIos) {
       return isIos ? '<li><span class="nn">1</span><span>Abre este enlace en <b>Safari</b>.</span></li><li><span class="nn">2</span><span>Toca <b>Compartir</b> (el cuadro con la flecha hacia arriba).</span></li><li><span class="nn">3</span><span>Elige <b>Agregar a inicio</b> y toca <b>Agregar</b>.</span></li>'
         : '<li><span class="nn">1</span><span>Abre este enlace en <b>Chrome</b>.</span></li><li><span class="nn">2</span><span>Toca el menú <b>⋮</b> arriba a la derecha.</span></li><li><span class="nn">3</span><span>Elige <b>Instalar app</b> o <b>Agregar a la pantalla principal</b>.</span></li>';
@@ -4232,7 +4233,7 @@ var M77LOGO = {
     if (!t) return;
     var s = t.closest('.scr'), id = s ? s.id : (t.closest('.ov') || {}).id;
     var act = t.getAttribute('data-act'), to = t.getAttribute('data-go');
-    if (act === 'close' || t.classList.contains('dim')) { closeOv(); if ((APP === 'personal' || APP === 'admin') && !S.admin) openLogin(); return; }
+    if (act === 'close' || t.classList.contains('dim')) { closeOv(); if (INST_BACK) { INST_BACK = false; return openLogin(); } if ((APP === 'personal' || APP === 'admin') && !S.admin) openLogin(); return; }
     if (act === 'login') return doLogin();
     if (act === 'olvide') return olvide();
     if (act === 'olvide-go') return olvideGo(t.getAttribute('data-id'));
