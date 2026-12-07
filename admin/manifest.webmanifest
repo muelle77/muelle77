@@ -1,7 +1,7 @@
 {
-  "name": "Muelle 77 · Socios",
-  "short_name": "M77 Socios",
-  "description": "Panel de los socios del Muelle 77: ajustes, equipo, reportes y caja.",
+  "name": "Muelle 77 · Administrador",
+  "short_name": "M77 Admin",
+  "description": "Panel de administración del Muelle 77: ajustes, equipo, reportes y caja.",
   "lang": "es",
   "start_url": "./",
   "scope": "./",
@@ -11,17 +11,17 @@
   "theme_color": "#072E43",
   "icons": [
     {
-      "src": "../img/icon-socios-192.png",
+      "src": "../img/icon-admin-192.png",
       "sizes": "192x192",
       "type": "image/png"
     },
     {
-      "src": "../img/icon-socios-512.png",
+      "src": "../img/icon-admin-512.png",
       "sizes": "512x512",
       "type": "image/png"
     },
     {
-      "src": "../img/icon-socios-512.png",
+      "src": "../img/icon-admin-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"

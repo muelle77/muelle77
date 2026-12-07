@@ -2,7 +2,7 @@
 const CACHE = "m77admin-v1";
 const FILES = ['./', './index.html', './manifest.webmanifest',
   '../img/hero_orilla.jpg', '../img/orilla.jpg', '../img/m77_mono_trim.png', '../img/muelle77_icono_color-fondo-oscuro.png',
-  '../img/icon-socios-192.png', '../img/icon-socios-512.png'];
+  '../img/icon-admin-192.png', '../img/icon-admin-512.png'];
 self.addEventListener('install', e => e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting())));
 // borra solo las copias viejas de esta misma app: las tres apps (clientes, personal, socios) comparten el sitio
 const PREFIJO = CACHE.replace(/-v\d+$/, '-v');
@@ -24,7 +24,7 @@ function textoAviso() {
 }
 self.addEventListener('push', e => {
   e.waitUntil(textoAviso().then(m => self.registration.showNotification(m.t, {
-    body: m.b, icon: '../img/icon-socios-192.png', badge: '../img/icon-socios-192.png', tag: 'm77-' + (String(m.u || '').includes('panel') ? 'panel' : 'cliente'), renotify: true, data: { url: m.u || './' }
+    body: m.b, icon: '../img/icon-admin-192.png', badge: '../img/icon-admin-192.png', tag: 'm77-' + (String(m.u || '').includes('panel') ? 'panel' : 'cliente'), renotify: true, data: { url: m.u || './' }
   })));
 });
 self.addEventListener('notificationclick', e => {

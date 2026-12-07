@@ -1,16 +1,16 @@
 <!doctype html>
 <html lang="es"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Muelle 77 · Socios</title>
+<title>Muelle 77 · Administrador</title>
 <meta name="theme-color" content="#072E43">
-<meta name="description" content="Panel de los socios del Muelle 77: ajustes, equipo, reportes y caja.">
+<meta name="description" content="Panel de administración del Muelle 77: ajustes, equipo, reportes y caja.">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="M77 Socios">
+<meta name="apple-mobile-web-app-title" content="M77 Admin">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="apple-touch-icon" href="../img/icon-socios-180.png">
-<link rel="icon" href="../img/icon-socios-192.png">
+<link rel="apple-touch-icon" href="../img/icon-admin-180.png">
+<link rel="icon" href="../img/icon-admin-192.png">
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@300;400;600;700&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap');
 :root{--ink:#072E43;--n2:#0F4562;--coral:#DC795A;--arena:#FFF0D8;--mute:#6A7C86;--ok:#3E8E6E}
@@ -624,6 +624,8 @@ body.locked #stage{visibility:hidden}
 .sell .ctools span{padding:7px 11px;border-radius:12px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);font:600 12px 'DM Sans';color:#FFF8EC;cursor:pointer}
 .ph2 .pvot{position:absolute;top:8px;right:8px;padding:5px 9px;border-radius:10px;background:#DC795A;color:#fff;font:700 11px 'DM Sans';cursor:pointer;box-shadow:0 2px 8px rgba(4,30,45,.3)}
 .today .h{display:flex;align-items:center;justify-content:space-between;gap:8px}
+
+.instd .hpill,.instd .inst{display:none}
 
 /* panel */
 #s-panel{background:#F5EBDA}
@@ -3501,7 +3503,7 @@ var M77LOGO = {
       return isIos ? '<li><span class="nn">1</span><span>Abre este enlace en <b>Safari</b>.</span></li><li><span class="nn">2</span><span>Toca <b>Compartir</b> (el cuadro con la flecha hacia arriba).</span></li><li><span class="nn">3</span><span>Elige <b>Agregar a inicio</b> y toca <b>Agregar</b>.</span></li>'
         : '<li><span class="nn">1</span><span>Abre este enlace en <b>Chrome</b>.</span></li><li><span class="nn">2</span><span>Toca el menú <b>⋮</b> arriba a la derecha.</span></li><li><span class="nn">3</span><span>Elige <b>Instalar app</b> o <b>Agregar a la pantalla principal</b>.</span></li>';
     }
-    var o = sheet('ov-qr', '<h2>Tenla como app</h2><p class="t">' + ('La app de socios') + ' se instala desde el navegador, sin tienda de apps. Queda con su propio ícono en tu pantalla de inicio.</p><div class="osw"><div data-os="a" class="' + (ios ? '' : 'on') + '">Android</div><div data-os="i" class="' + (ios ? 'on' : '') + '">iPhone</div></div><ol class="steps-i" id="inst-steps">' + body(ios) + '</ol><div class="btn" data-act="close" role="button" tabindex="0">Listo</div>');
+    var o = sheet('ov-qr', '<h2>Tenla como app</h2><p class="t">' + ('La app del administrador') + ' se instala desde el navegador, sin tienda de apps. Queda con su propio ícono en tu pantalla de inicio.</p><div class="osw"><div data-os="a" class="' + (ios ? '' : 'on') + '">Android</div><div data-os="i" class="' + (ios ? 'on' : '') + '">iPhone</div></div><ol class="steps-i" id="inst-steps">' + body(ios) + '</ol><div class="btn" data-act="close" role="button" tabindex="0">Listo</div>');
     $$('[data-os]', o).forEach(function (b) {
       b.addEventListener('click', function () {
         $$('[data-os]', o).forEach(function (x) { x.classList.toggle('on', x === b); });
@@ -4648,6 +4650,7 @@ var M77LOGO = {
   function unb64u(s) { s = s.replace(/-/g, '+').replace(/_/g, '/'); while (s.length % 4) s += '='; var b = atob(s), a = new Uint8Array(b.length); for (var i = 0; i < b.length; i++) a[i] = b.charCodeAt(i); return a; }
   function rnd(n) { var a = new Uint8Array(n); crypto.getRandomValues(a); return a; }
   function installed() { return (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true; }
+  if (installed()) document.documentElement.classList.add('instd');
   var bioReady = (function () {
     try {
       if (!window.PublicKeyCredential || !PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable || !window.isSecureContext) return Promise.resolve(false);
