@@ -1,4 +1,9 @@
 <!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Muelle 77</title>
-<script>if('serviceWorker' in navigator){navigator.serviceWorker.getRegistrations().then(function(rs){rs.forEach(function(r){if(r.scope.indexOf('/muelle77/admin/')>-1)r.unregister()})})}location.replace('https://muelle77.github.io/admin/'+location.hash)</script>
-<style>body{font:16px system-ui;background:#F5EBDA;color:#072E43;display:flex;align-items:center;justify-content:center;min-height:100vh;margin:0;text-align:center;padding:16px}</style></head>
-<body><p>La app se mudó a <a href="https://muelle77.github.io/admin/">muelle77.github.io/admin</a></p></body></html>
+<style>body{font:16px/1.45 system-ui,sans-serif;background:#F5EBDA;color:#072E43;display:flex;align-items:center;justify-content:center;min-height:100vh;margin:0;text-align:center;padding:16px;box-sizing:border-box}div{max-width:360px}h1{font-size:22px;margin:0 0 10px}a.b{display:block;margin-top:18px;background:#DC795A;color:#fff;text-decoration:none;font-weight:700;padding:14px;border-radius:14px}ol{text-align:left;padding-left:22px}</style></head>
+<body><div id="m"><p>La app del administrador se mudó a <a href="https://muelle77.github.io/admin/">muelle77.github.io/admin</a></p></div>
+<script>
+if('serviceWorker' in navigator){navigator.serviceWorker.getRegistrations().then(function(rs){rs.forEach(function(r){if(r.scope.indexOf('/muelle77/admin/')>-1)r.unregister()})})}
+var inst=(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone===true;
+if(inst){document.getElementById('m').innerHTML='<h1>Esta app se mudó</h1><p>Este ícono es de la versión anterior. Haz esto una sola vez:</p><ol><li>Toca el botón de abajo para abrir la app nueva.</li><li>Ahí toca <b>Instala la app</b>.</li><li>Borra este ícono viejo de tu pantalla.</li></ol><a class="b" href="https://muelle77.github.io/admin/" target="_blank" rel="noopener">Abrir la app nueva</a>';}
+else location.replace('https://muelle77.github.io/admin/'+location.hash);
+</script></body></html>
