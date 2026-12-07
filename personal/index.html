@@ -3735,10 +3735,10 @@ var M77LOGO = {
   var TABS = [['caja', 'Caja'], ['juegos', 'Juegos'], ['hoy', 'Hoy']];
   function tabDe(x, secs) {
     var c = x.classList, P = APP === 'personal';
-    if (c.contains('hd')) return '';
+    if (c.contains('hd') || c.contains('pinst')) return '';
     if (c.contains('sell') || c.contains('gcards')) return 'caja';
     if (c.contains('sala') || c.contains('wins')) return P ? 'juegos' : 'caja';
-    if (c.contains('today') || c.contains('whob') || c.contains('pinst') || c.contains('kp')) return 'hoy';
+    if (c.contains('today') || c.contains('whob') || c.contains('kp')) return 'hoy';
     if (c.contains('claims') || c.contains('proofs') || c.contains('concurso') || c.contains('advids')) return 'clientes';
     if (c.contains('dishes') || c.contains('stadm') || c.contains('ctrl') || c.contains('costs')) return 'premios';
     if (c.contains('bkp')) return 'ajustes';
