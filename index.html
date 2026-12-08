@@ -1021,6 +1021,138 @@ body.locked #stage{visibility:hidden}
 .ctrl .alrt{box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 8px 14px -10px rgba(180,85,58,.5)}
 .bigcode{background:radial-gradient(130% 110% at 0% 0%,#2A6A88 0%,#0F4562 42%,#072E43 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 16px 26px -14px rgba(7,46,67,.8)}
 
+/* ---- Mejoras 8-dic-2026: ruta de premios en la playa, retos, ranking, sellos dobles ---- */
+/* Inicio: la tarjeta azul crece con su texto (antes se cortaba la última línea) */
+#s-inicio .mc{height:auto;min-height:226px}
+#s-inicio .mc .r4{align-items:flex-start;line-height:1.4;padding-right:4px}
+#s-inicio .mc .r4 svg{flex:none;margin-top:1px}
+.bigx{align-self:center;margin-left:4px;font:700 12px 'DM Sans';font-style:normal;color:#072E43;background:linear-gradient(180deg,#FFD9C4,#F2A27E);padding:4px 9px;border-radius:10px;box-shadow:0 4px 10px -4px rgba(0,0,0,.4)}
+.hdx{font:700 11px 'DM Sans';font-style:normal;color:#fff;background:#DC795A;padding:2px 7px;border-radius:8px;margin-left:4px}
+.lad .stp.r4 .pzn{font:600 11px/1.25 'DM Sans';color:#B4553A;margin-top:4px;min-height:28px}
+.lad .stp.r4.cur .pzn{color:#FFD9C4}
+#s-inicio .tide.warn .ring b{color:#C4603F}
+/* sellos dobles y avisos */
+.dobl{margin-top:12px;padding:12px 16px;border-radius:20px;color:#fff;background:linear-gradient(120deg,#F0997A,#D16A4A);box-shadow:0 14px 24px -14px rgba(209,106,74,.9),inset 0 1px 0 rgba(255,255,255,.4)}
+.dobl b{display:block;font:700 12px 'DM Sans';letter-spacing:1.4px}
+.dobl span{display:block;font:500 13px/1.35 'DM Sans';margin-top:2px;color:#FFF3EA}
+.pushn{margin-top:14px;padding:14px 16px}
+.pushn .t b{display:block;font:700 15px 'DM Sans';color:#072E43}
+.pushn .t span{display:block;font:500 12.5px/1.4 'DM Sans';color:#5B7280;margin-top:2px}
+.pushn .bt{display:flex;gap:8px;margin-top:10px}
+.pushn .chip.on{background:linear-gradient(180deg,#1A5470,#072E43);color:#FFF0D8}
+/* retos de la semana */
+.retos .sh2{display:flex;margin:26px 2px 12px}
+.retos .sh2 h3{font:600 21px 'Josefin Sans';color:#072E43}
+.rtc{padding:6px 14px 12px}
+.rt{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid #F0E3CC}
+.rt .ic{width:38px;height:38px;border-radius:13px;flex:none;display:flex;align-items:center;justify-content:center;background:#FDEDE4}
+.rt.hecho .ic{background:#3E8E6E}
+.rt .t{flex:1;min-width:0}
+.rt .t b{display:block;font:700 14.5px/1.25 'DM Sans';color:#072E43}
+.rt .t span{display:block;font:500 12px/1.35 'DM Sans';color:#6A7C86;margin-top:2px}
+.rt em{flex:none;font:700 12.5px 'DM Sans';font-style:normal;color:#fff;background:linear-gradient(180deg,#F0997A,#D16A4A);padding:6px 10px;border-radius:12px}
+.rt.hecho em{background:none;color:#3E8E6E;padding:6px 0}
+.rt.hecho .t b{color:#5B7280}
+.rtft{font:500 12px/1.4 'DM Sans';color:#6A7C86;margin-top:10px}
+/* Sellos: la ruta en la playa */
+.rmbox{margin-top:20px}
+.rmh{display:flex;align-items:baseline;justify-content:space-between;margin:0 2px 10px}
+.rmh b{font:600 21px 'Josefin Sans';color:#072E43}
+.rmh u{font:700 12.5px 'DM Sans';color:#DC795A;cursor:pointer;text-decoration:none}
+.rmap{position:relative;width:100%;aspect-ratio:358/500;border-radius:28px;overflow:hidden;box-shadow:0 20px 34px -22px rgba(7,46,67,.6),inset 0 0 0 1px rgba(255,255,255,.7)}
+.rmbg{position:absolute;inset:0;width:100%;height:100%}
+.rmstart{position:absolute;transform:translate(-50%,-50%);font:700 9.5px 'DM Sans';letter-spacing:1.4px;color:#9A8462;background:#FFF8EC;padding:4px 8px;border-radius:9px;box-shadow:0 4px 10px -6px rgba(110,70,25,.6)}
+.rmst{position:absolute;width:62px;height:62px;margin:-31px 0 0 -31px;border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:2;
+  background:radial-gradient(circle at 35% 28%,#FFFFFF,#FBEEDB 70%);border:3px solid #fff;box-shadow:0 10px 18px -8px rgba(7,46,67,.55)}
+.rmst.nx svg{opacity:.55;filter:grayscale(.35)}
+.rmst.cur{border-color:#F2A27E;box-shadow:0 0 0 6px rgba(242,162,126,.25),0 10px 18px -8px rgba(7,46,67,.55)}
+.rmst.listo{border-color:#DC795A;animation:rmpulse 1.6s ease-in-out infinite}
+.rmst.done{border-color:#3E8E6E}
+.rmst i{position:absolute;right:-4px;top:-4px;width:22px;height:22px;border-radius:50%;background:#3E8E6E;display:flex;align-items:center;justify-content:center;border:2px solid #fff}
+.rmst.mx{width:78px;height:78px;margin:-39px 0 0 -39px;background:radial-gradient(circle at 35% 28%,#FFFBEA,#FFE49A 75%);border-color:#FFE7A0;box-shadow:0 0 0 5px rgba(255,214,110,.45),0 0 26px 8px rgba(255,200,90,.55),0 12px 20px -8px rgba(120,80,10,.6)}
+.rmst.mx.nx svg{opacity:1;filter:none}
+.rmhalo{position:absolute;width:150px;height:150px;margin:-75px 0 0 -75px;border-radius:50%;pointer-events:none;z-index:1;
+  background:radial-gradient(circle,rgba(255,226,140,.85) 0%,rgba(255,206,110,.35) 40%,rgba(255,206,110,0) 70%);animation:rmglow 2.4s ease-in-out infinite}
+.rmhalo:before,.rmhalo:after{content:"✦";position:absolute;color:#FFF3C4;font-size:16px;text-shadow:0 0 8px #FFD36E;animation:rmtw 1.8s ease-in-out infinite}
+.rmhalo:before{left:22px;top:30px}.rmhalo:after{right:24px;top:44px;font-size:12px;animation-delay:.9s}
+@keyframes rmglow{0%,100%{transform:scale(.9);opacity:.75}50%{transform:scale(1.08);opacity:1}}
+@keyframes rmtw{0%,100%{opacity:.2;transform:scale(.7)}50%{opacity:1;transform:scale(1.15)}}
+@keyframes rmpulse{0%,100%{box-shadow:0 0 0 4px rgba(220,121,90,.35),0 10px 18px -8px rgba(7,46,67,.55)}50%{box-shadow:0 0 0 11px rgba(220,121,90,.12),0 10px 18px -8px rgba(7,46,67,.55)}}
+.rmlb{position:absolute;transform:translateY(-50%);padding:9px 11px;border-radius:16px;cursor:pointer;z-index:3;
+  background:rgba(255,252,244,.94);border:1px solid #fff;box-shadow:0 10px 20px -12px rgba(7,46,67,.6);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.rmlb small{display:block;font:700 9px 'DM Sans';letter-spacing:1.1px;color:#9A8462}
+.rmlb b{display:block;font:700 14px/1.2 'DM Sans';color:#072E43;margin-top:2px}
+.rmlb span{display:block;font:600 11.5px 'Josefin Sans';color:#6A7C86;margin-top:1px}
+.rmlb em{display:flex;align-items:center;gap:4px;font:700 11px 'DM Sans';font-style:normal;color:#9A8462;margin-top:5px}
+.rmlb.cur em{color:#DC795A}
+.rmlb.listo{border-color:#F2A27E}.rmlb.listo em{color:#fff;background:#DC795A;padding:3px 8px;border-radius:8px;display:inline-flex}
+.rmlb.done em{color:#3E8E6E}
+.rmlb.mx{background:linear-gradient(160deg,#FFFBEA,#FFF0C2);border-color:#FFE7A0}
+.rmlb .rmbig{display:inline-block;font:700 9px 'DM Sans';letter-spacing:1.3px;color:#8A5A00;background:linear-gradient(90deg,#FFE08A,#F7C75A);padding:3px 7px;border-radius:7px;margin:0 0 4px}
+.rmme{position:absolute;transform:translate(-50%,-100%);z-index:4;display:flex;flex-direction:column;align-items:center;pointer-events:none;margin-top:-4px}
+.rmme .pin{width:38px;height:38px;border-radius:50% 50% 50% 4px;transform:rotate(-45deg);display:flex;align-items:center;justify-content:center;font:700 15px 'DM Sans';color:#fff;
+  background:linear-gradient(160deg,#F0997A,#C95A3A);border:3px solid #fff;box-shadow:0 8px 14px -6px rgba(120,40,20,.8)}
+.rmme .pin b{transform:rotate(45deg)}
+.rmme span{position:absolute;left:42px;top:9px;font:700 11px 'DM Sans';color:#fff;background:#072E43;padding:3px 8px;border-radius:9px;white-space:nowrap;box-shadow:0 4px 10px -4px rgba(0,0,0,.5)}
+/* qué hacer ahora */
+.rmact{margin-top:14px}
+.rmnext{display:flex;align-items:center;gap:12px;padding:14px 16px;border-radius:22px;background:#FFFCF4;box-shadow:0 14px 28px -16px rgba(110,70,25,.35)}
+.rmnext .ic{width:52px;height:52px;border-radius:16px;flex:none;display:flex;align-items:center;justify-content:center;background:#FBF0DF}
+.rmnext .t{flex:1;min-width:0}
+.rmnext b{display:block;font:700 15px/1.3 'DM Sans';color:#072E43}
+.rmnext .mb{height:8px;border-radius:5px;background:#EFE2CC;margin-top:8px;overflow:hidden}
+.rmnext .mb i{display:block;height:100%;border-radius:5px;background:linear-gradient(90deg,#F2A27E,#DC795A)}
+.rmnext span{display:block;font:500 12px 'DM Sans';color:#6A7C86;margin-top:6px}
+.rmdec{padding:16px;border-radius:24px;background:linear-gradient(150deg,#1D5D7B,#072E43);box-shadow:0 20px 32px -18px rgba(7,46,67,.85)}
+.rmdec small{display:block;font:700 10.5px 'DM Sans';letter-spacing:1.5px;color:#F2A27E}
+.rmdec>b{display:block;font:600 22px 'Josefin Sans';color:#FFF0D8;margin:4px 0 12px}
+.rmdec .opt1,.rmdec .opt2{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:18px;cursor:pointer}
+.rmdec .opt1{background:linear-gradient(180deg,#F0997A,#D16A4A);color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 10px 18px -10px rgba(209,106,74,.9)}
+.rmdec .opt2{margin-top:10px;background:linear-gradient(180deg,#FFF8EC,#F3E0C2);color:#072E43}
+.rmdec .ic{width:40px;height:40px;border-radius:13px;flex:none;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.2)}
+.rmdec .opt2 .ic{background:#fff}
+.rmdec .t{flex:1;min-width:0}
+.rmdec .t b{display:block;font:700 15.5px 'DM Sans'}
+.rmdec .t span{display:block;font:500 12.5px/1.35 'DM Sans';opacity:.88;margin-top:1px}
+.rmq{display:flex;gap:10px;margin-top:14px}
+.rmq div{flex:1;padding:12px;border-radius:16px;background:#FBF4E8;text-align:center}
+.rmq b{display:block;font:700 26px 'DM Sans';color:#072E43}
+.rmq span{display:block;font:500 12px/1.3 'DM Sans';color:#6A7C86}
+.sheet p.t.rmwarn{background:#FDEDE4;color:#9A4A2E;padding:10px 12px;border-radius:14px;font-size:13px}
+/* ranking del mes */
+.rkbox{margin-top:16px;padding:16px;border-radius:24px;background:#FFFCF4;box-shadow:0 14px 28px -16px rgba(110,70,25,.35)}
+.rkh b{display:block;font:600 20px 'Josefin Sans';color:#072E43}
+.rkh span{display:flex;align-items:center;gap:6px;font:700 12.5px 'DM Sans';color:#B4553A;margin-top:3px}
+.rk{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid #F0E3CC}
+.rk i{width:28px;height:28px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;font:700 13px 'DM Sans';font-style:normal;color:#072E43;background:#F3E6CF}
+.rk i.m1{background:linear-gradient(160deg,#FFE9A6,#E9B84A);color:#5E3D00}
+.rk i.m2{background:linear-gradient(160deg,#F2F4F6,#C3CBD2)}
+.rk i.m3{background:linear-gradient(160deg,#F6D2B5,#C98A5A);color:#4A2810}
+.rk b{flex:1;font:700 14px 'DM Sans';color:#072E43}
+.rk span{font:600 12.5px 'DM Sans';color:#6A7C86}
+.rk.me{background:#FDEDE4;border-radius:12px;padding:9px 8px;border-bottom:0;margin-top:2px}
+.rkdots{text-align:center;color:#B89464;font:700 14px 'DM Sans';padding:2px 0}
+.rkno{font:500 13px 'DM Sans';color:#6A7C86;padding:10px 0}
+.rkft{font:500 12px/1.45 'DM Sans';color:#6A7C86;margin-top:10px}
+.rkft u{color:#DC795A;font-weight:700;cursor:pointer;text-decoration:none}
+/* panel: retos, sellos dobles y ranking */
+.rtrow{border:1px solid #F0E3CC;border-radius:16px;padding:10px;margin-top:10px;background:#FFFCF4}
+.rtrow .ln{display:flex;gap:8px;align-items:center;margin-top:8px}
+.rtrow .ln:first-child{margin-top:0}
+.rtrow .field{margin:0}
+.rtrow select.field{width:auto;flex:none}
+.rtrow .n{width:64px;flex:none}
+.rtrow label{display:flex;align-items:center;gap:6px;font:600 12.5px 'DM Sans';color:#3D5866}
+.rtrow .del{margin-left:auto;font:700 12px 'DM Sans';color:#B4472C;cursor:pointer}
+.rkrow{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid #F0E3CC;font:600 13px 'DM Sans';color:#072E43}
+.rkrow i{width:24px;font-style:normal;font-weight:700;color:#B4553A}
+.rkrow b{flex:1}.rkrow em{font-style:normal;color:#6A7C86}
+.cxret{display:block;margin-top:6px;font-style:normal;font-weight:700;color:#072E43}
+.cxrs{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.cxrs i{display:inline-flex;align-items:center;gap:4px;font:600 12px/1.25 'DM Sans';font-style:normal;color:#072E43;background:#FDEDE4;border:1px solid #F2B79C;padding:5px 9px;border-radius:12px;cursor:pointer}
+.cxrs i b{color:#C4603F}
+.cxrs i.hecho{background:#E8F3EE;border-color:#BFDCCD;color:#3E8E6E;cursor:default}
+
 </style>
 </head><body>
 <div id="stage"><div id="app">
@@ -3840,12 +3972,15 @@ var M77LOGO = {
   function fitH(sc) {
     var base = parseInt(sc.style.getPropertyValue('--h'), 10) || 0, m = 0;
     Array.prototype.forEach.call(sc.children, function (c) { if (c.classList.contains('bgtex')) return; m = Math.max(m, c.offsetTop + c.offsetHeight); });
-    sc.style.minHeight = Math.max(base, m + 110) + 'px';
+    sc.style.minHeight = Math.max(base, m + 150) + 'px';
   }
   var FITQ = 0;
   function fitAll() { if (FITQ) return; FITQ = requestAnimationFrame(function () { FITQ = 0; $$('.scr').forEach(function (sc) { if (!sc.hidden) fitH(sc); }); }); }
   if (window.MutationObserver) new MutationObserver(fitAll).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['hidden'] });
   window.addEventListener('load', fitAll);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitAll);
+  document.addEventListener('load', function (e) { if (e.target && e.target.tagName === 'IMG') fitAll(); }, true);
+  if (window.ResizeObserver) { var FRO = new ResizeObserver(fitAll); setTimeout(function () { $$('.scr .wrap').forEach(function (w) { FRO.observe(w); }); }, 0); }
   /* ---------- cambios en vivo ----------
      cada 5 s (con la app en pantalla) se pregunta al servidor «¿cambió algo?»: respuesta corta. Solo si cambió se pide
      todo de nuevo. Si hay una ventana abierta o alguien escribe, no se le borra nada: se actualiza por detrás y
@@ -3948,8 +4083,11 @@ var M77LOGO = {
     $('.av0', s).textContent = name.charAt(0).toUpperCase();
     bellDot();
     $('.mc .lvl', s).innerHTML = '<i></i>NIVEL ' + L.n + ' · ' + L.name.toUpperCase();
-    $('.mc .big b', s).textContent = S.stamps;
+    var extra = Math.max(0, S.stamps - L.need), bg = $('.mc .big', s);
+    $('.mc .big b', s).textContent = Math.min(S.stamps, L.need);
     $('.mc .big span', s).textContent = '/ ' + L.need;
+    var bx = $('.bigx', bg); if (!bx) { bg.insertAdjacentHTML('beforeend', '<i class="bigx"></i>'); bx = $('.bigx', bg); }
+    bx.hidden = !extra; bx.textContent = '+' + extra + ' extra';
     var c = '';
     for (var i = 0; i < 10; i++) {
       if (i < have) c += '<div class="co f st">' + stImg(stampAt(S.series || 0, base + i)) + '</div>';
@@ -3966,19 +4104,18 @@ var M77LOGO = {
     var left = L.need - S.stamps, r4 = $('.mc .r4 span', s);
     var mc = $('.mc', s);
     if (left <= 0) {
-      r4.innerHTML = '<b>¡Completaste el Nivel ' + L.n + '!</b> Toca aquí para elegir tu premio';
+      r4.innerHTML = '<b>¡Completaste el Nivel ' + L.n + '!</b> ' + (LEVELS[S.lvl + 1] ? 'Toca aquí para reclamar tu premio o seguir al Nivel ' + (L.n + 1) : 'Toca aquí para reclamar tu premio');
       mc.setAttribute('data-go', 'canje');
     } else {
-      r4.innerHTML = 'Faltan <b>' + left + ' sello' + (left > 1 ? 's' : '') + '</b> para tu premio del <b>Nivel ' + L.n + '</b>';
+      r4.innerHTML = 'Te faltan <b>' + left + ' sello' + (left > 1 ? 's' : '') + '</b> para tu <b>' + esc(premioDe(L)) + '</b>';
       mc.removeAttribute('data-go');
     }
-    $('.tide .ring b', s).innerHTML = S.days + '<small>DÍAS</small>';
-    $('.tide .t b', s).textContent = S.days > 7 ? 'Tu racha está activa' : 'Tu racha se está acabando';
+    renderRacha(s);
     renderFin();
     var pz = $('.przc', s), P = S.prizes || [];
     if (!pz) { mc.insertAdjacentHTML('afterend', '<div class="c przc"></div>'); pz = $('.przc', s); }
     pz.hidden = !P.length;
-    homeLinks(s); askPrivacy();
+    homeLinks(s); askPrivacy(); renderPromo(s); renderRetos(s);
     pz.innerHTML = P.map(function (p) { return '<div class="pzr" data-act="prize-show" data-code="' + esc(p.code) + '" role="button" tabindex="0"><div class="pzi">' + line(P_GIFT, '#fff', 20, 2.2) + '</div><div class="t"><b>' + esc(p.dish) + '</b><span>Premio listo · muestra el código al mesero' + (p.exp ? ' · vale hasta el ' + fdate(p.exp) : '') + '</span></div><em>Ver código</em></div>'; }).join('');
     // ladder
     var steps = $$('.lad .stp');
@@ -3992,8 +4129,8 @@ var M77LOGO = {
       var pct = now ? Math.min(100, Math.round((S.stamps - (k ? LEVELS[k - 1].need : 0)) / (lv.need - (k ? LEVELS[k - 1].need : 0)) * 100)) : 0;
       var d0 = cover(lv.n), have = now ? S.stamps : done ? lv.need : S.stamps, left = Math.max(0, lv.need - S.stamps);
       var left = Math.max(0, lv.need - S.stamps), have = now ? S.stamps : done ? lv.need : S.stamps;
-      st.innerHTML = '<div class="gt">' + ico3d(lv.n, 46) + '</div><small>NIVEL ' + lv.n + '</small><b>' + lv.name + '</b><div class="num">' + lv.need + '<i>sellos</i></div>' +
-        (now ? '<div class="mb"><i style="width:' + pct + '%"></i></div><em>' + have + ' de ' + lv.need + '</em>' : done ? '<em class="ok">' + line(P_CHECK, '#3E8E6E', 11, 3.2) + 'Superado</em>' : '<em>' + line('<rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>', '#9A8462', 11, 2.4) + 'Faltan ' + left + '</em>');
+      st.innerHTML = '<div class="gt">' + ico3d(lv.n, 46) + '</div><small>NIVEL ' + lv.n + '</small><b>' + lv.name + '</b><div class="num">' + lv.need + '<i>sellos</i></div><p class="pzn">' + esc(premioDe(lv)) + '</p>' +
+        (now ? '<div class="mb"><i style="width:' + pct + '%"></i></div><em>' + (S.stamps >= lv.need ? '¡Listo para reclamar!' : have + ' de ' + lv.need) + '</em>' : done ? '<em class="ok">' + line(P_CHECK, '#3E8E6E', 11, 3.2) + 'Superado</em>' : '<em>' + line('<rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>', '#9A8462', 11, 2.4) + 'Faltan ' + left + '</em>');
     });
   }
 
@@ -4004,13 +4141,168 @@ var M77LOGO = {
       duo.hidden = !alb && !fm; if (sh && sh.classList.contains('sh2')) sh.hidden = duo.hidden;
       var tl = $$('.ft', duo); if (tl[0]) tl[0].hidden = !alb; if (tl[1]) tl[1].hidden = !fm;
     }
-    var lad = $('#s-inicio .lad'), col = sec('coleccion'), card = col && $('.cardx', col);
-    if (lad && card && !alb) {
-      var hd = lad.previousElementSibling; if (hd && hd.classList.contains('sh2')) hd.hidden = true;
-      var box = $('.ladbox', col);
-      if (!box) { card.insertAdjacentHTML('afterend', '<div class="ladbox"><div class="lbh"><b>Tu ruta de premios</b><u data-act="rules" role="button" tabindex="0">Reglas</u></div></div>'); box = $('.ladbox', col); }
-      box.appendChild(lad);
+    var lad = $('.lad', s);
+    if (lad) {
+      var hd = lad.previousElementSibling; if (hd && hd.classList.contains('sh2')) { hd.hidden = false; var a = $('a', hd); if (a) a.textContent = 'Ver mi ruta'; }
+      var rb = $('.rb3', lad); if (rb) rb.hidden = !alb;
+      var tide = $('.tide', s), h2 = lad.previousElementSibling;
+      if (!alb && tide && !lad.classList.contains('up')) { lad.classList.add('up'); if (h2 && h2.classList.contains('sh2')) tide.parentNode.insertBefore(h2, tide); tide.parentNode.insertBefore(lad, tide); }
     }
+  }
+  function premioDe(L) {
+    var ds = ((S.cfg && S.cfg.dishes) || []).filter(function (d) { return d.lvl === L.n; });
+    if (ds.length === 2) return ds[0].name + ' o ' + ds[1].name;
+    return !L.prize || /por anunciar/i.test(L.prize) ? 'premio del Nivel ' + L.n : L.prize;
+  }
+  // racha: los días que quedan y la fecha exacta (antes decía siempre «21 de diciembre»)
+  function renderRacha(s) {
+    var t = $('.tide', s); if (!t) return;
+    var mx = Math.max(1, (S.cfg && S.cfg.marea) || 30), d = Math.max(0, S.days || 0), ring = $$('.ring circle', t)[1];
+    $('.ring b', t).innerHTML = d + '<small>' + (d === 1 ? 'DÍA' : 'DÍAS') + '</small>';
+    if (ring) ring.setAttribute('stroke-dashoffset', String(Math.round(157 * (1 - Math.min(1, d / mx)))));
+    var fin = new Date(Date.now() + d * 864e5), warn = (S.cfg && S.cfg.warn) || 5;
+    $('.t b', t).textContent = !S.stamps ? 'Empieza tu racha' : d > warn ? 'Tu racha está activa' : 'Tu racha se está acabando';
+    $('.t span', t).textContent = !S.stamps ? 'Suma tu primer sello y tendrás ' + mx + ' días para volver.' :
+      'Te quedan ' + d + (d === 1 ? ' día' : ' días') + '. Ven antes del ' + fdate(fin.getTime()) + ' para no perder tus sellos.';
+    t.classList.toggle('warn', !!S.stamps && d <= warn);
+  }
+
+  /* ---------- Sellos: tu ruta de premios, un camino en la playa ----------
+     De abajo (salida) hacia arriba (premio mayor). Cada tramo es un nivel; tu figura avanza con tus sellos. */
+  var RM = { w: 358, h: 500, p0: [56, 476], seg: [[[112, 470], [44, 420], [100, 378]], [[146, 344], [26, 300], [70, 254]], [[110, 214], [56, 160], [96, 116]]] };
+  function rmPts() {
+    if (RM.pts) return RM.pts;
+    var a = RM.p0, out = [];
+    RM.seg.forEach(function (g) {
+      var q = [], len = 0, pv = a;
+      for (var i = 0; i <= 48; i++) {
+        var t = i / 48, u = 1 - t, x = u * u * u * a[0] + 3 * u * u * t * g[0][0] + 3 * u * t * t * g[1][0] + t * t * t * g[2][0], y = u * u * u * a[1] + 3 * u * u * t * g[0][1] + 3 * u * t * t * g[1][1] + t * t * t * g[2][1];
+        if (i) len += Math.sqrt((x - pv[0]) * (x - pv[0]) + (y - pv[1]) * (y - pv[1]));
+        q.push([x, y, len]); pv = [x, y];
+      }
+      out.push(q); a = g[2];
+    });
+    return (RM.pts = out);
+  }
+  function rmAt(k, f) {
+    var q = rmPts()[k], want = q[q.length - 1][2] * Math.max(0, Math.min(1, f));
+    for (var i = 1; i < q.length; i++) if (q[i][2] >= want) { var a = q[i - 1], b = q[i], r = (want - a[2]) / ((b[2] - a[2]) || 1); return [a[0] + (b[0] - a[0]) * r, a[1] + (b[1] - a[1]) * r]; }
+    return q[q.length - 1];
+  }
+  // dónde va la figura y cuánto camino está pintado, según los sellos
+  function rmProg(n) {
+    var P = rmPts(), lens = P.map(function (q) { return q[q.length - 1][2]; }), before = 0, k = 0, prev = 0;
+    for (k = 0; k < LEVELS.length; k++) { if (n <= LEVELS[k].need || k === LEVELS.length - 1) break; before += lens[k]; prev = LEVELS[k].need; }
+    var f = Math.min(1, (n - prev) / Math.max(1, LEVELS[k].need - prev));
+    return { pt: n <= 0 ? RM.p0 : rmAt(k, f), len: before + lens[k] * f, total: lens.reduce(function (t, x) { return t + x; }, 0) };
+  }
+  function rmPct(x, y) { return 'left:' + (x / RM.w * 100).toFixed(2) + '%;top:' + (y / RM.h * 100).toFixed(2) + '%'; }
+  function renderRuta(s) {
+    var box = $('.rmbox', s), card = $('.cardx', s);
+    if (!box && card) { card.insertAdjacentHTML('afterend', '<div class="rmbox"><div class="rmh"><b>Tu ruta de premios</b><u data-act="rules" role="button" tabindex="0">¿Cómo funciona?</u></div><div class="rmap"></div><div class="rmact"></div><div class="rkbox"></div></div>'); box = $('.rmbox', s); }
+    if (!box || !LEVELS.length) return;
+    var d = 'M' + RM.p0.join(' ') + RM.seg.map(function (g) { return ' C' + g.map(function (p) { return p.join(' '); }).join(' '); }).join('');
+    var pr = rmProg(Math.min(S.stamps, LEVELS[LEVELS.length - 1].need)), ends = RM.seg.map(function (g) { return g[2]; });
+    var art = '<svg class="rmbg" viewBox="0 0 ' + RM.w + ' ' + RM.h + '" preserveAspectRatio="none" aria-hidden="true"><defs>' +
+      '<linearGradient id="rmSand" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F8EBD2"/><stop offset="1" stop-color="#EED6AC"/></linearGradient>' +
+      '<linearGradient id="rmSea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1F7C8C"/><stop offset="1" stop-color="#6CC6CC"/></linearGradient>' +
+      '<radialGradient id="rmSun"><stop offset="0" stop-color="#FFE8A3"/><stop offset=".55" stop-color="#FFC66B" stop-opacity=".85"/><stop offset="1" stop-color="#FFB25C" stop-opacity="0"/></radialGradient></defs>' +
+      '<rect width="' + RM.w + '" height="' + RM.h + '" fill="url(#rmSand)"/>' +
+      '<path d="M0 0H358V92C306 108 252 82 192 96C130 110 70 84 0 100Z" fill="url(#rmSea)"/>' +
+      '<circle cx="250" cy="34" r="46" fill="url(#rmSun)"/><circle cx="250" cy="34" r="17" fill="#FFD98A"/>' +
+      '<path d="M0 100C70 84 130 110 192 96C252 82 306 108 358 92" fill="none" stroke="#fff" stroke-opacity=".85" stroke-width="5" stroke-linecap="round"/>' +
+      '<path d="M22 52q14-8 28 0t28 0M300 64q14-8 28 0M150 40q12-7 24 0" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width="2.4" stroke-linecap="round"/>' +
+      rmPalm(296, 440, 1) + rmPalm(338, 452, -1) +
+      '<g fill="#E6C894"><circle cx="200" cy="470" r="2.4"/><circle cx="250" cy="430" r="2"/><circle cx="20" cy="200" r="2.4"/><circle cx="140" cy="440" r="2"/><circle cx="24" cy="330" r="2.6"/></g>' +
+      '<path d="M232 470l3 6 6.5.8-4.8 4.4 1.3 6.4-6-3.2-6 3.2 1.3-6.4-4.8-4.4 6.5-.8z" fill="#F2A27E" opacity=".7"/>' +
+      '<path d="' + d + '" fill="none" stroke="#E4CA9C" stroke-width="18" stroke-linecap="round"/>' +
+      '<path d="' + d + '" fill="none" stroke="#FFF8EC" stroke-width="3.2" stroke-dasharray="1 11" stroke-linecap="round"/>' +
+      (pr.len > 0 ? '<path d="' + d + '" fill="none" stroke="#DC795A" stroke-width="7" stroke-linecap="round" stroke-dasharray="' + pr.len.toFixed(1) + ' 9999"/>' : '') + '</svg>';
+    var html = art + '<div class="rmstart" style="' + rmPct(RM.p0[0], RM.p0[1]) + '">SALIDA</div>';
+    LEVELS.forEach(function (lv, k) {
+      var p = ends[k], done = k < S.lvl, now = k === S.lvl, ok = now && S.stamps >= lv.need, left = Math.max(0, lv.need - S.stamps), last = k === LEVELS.length - 1;
+      var st = done ? 'done' : ok ? 'listo' : now ? 'cur' : 'nx';
+      var est = done ? line(P_CHECK, '#3E8E6E', 11, 3.4) + 'Superado' : ok ? '¡Listo! Decide abajo' : 'Te faltan ' + left;
+      var side = 'left:' + (150 / RM.w * 100).toFixed(2) + '%;right:3.5%';
+      html += (last ? '<div class="rmhalo" style="' + rmPct(p[0], p[1]) + '"></div>' : '') +
+        '<div class="rmst ' + st + (last ? ' mx' : '') + '" style="' + rmPct(p[0], p[1]) + '" data-act="prizes" data-l="' + lv.n + '" role="button" tabindex="0" aria-label="Premio del Nivel ' + lv.n + '">' + ico3d(lv.n, last ? 50 : 42) + (done ? '<i>' + line(P_CHECK, '#fff', 11, 3.4) + '</i>' : '') + '</div>' +
+        '<div class="rmlb ' + st + (last ? ' mx' : '') + '" style="' + side + ';top:' + (p[1] / RM.h * 100).toFixed(2) + '%" data-act="prizes" data-l="' + lv.n + '" role="button" tabindex="0">' +
+        (last ? '<em class="rmbig">PREMIO MAYOR</em>' : '') + '<small>NIVEL ' + lv.n + ' · ' + lv.need + ' SELLOS</small><b>' + esc(premioDe(lv)) + '</b><span>' + esc(lv.name) + '</span><em>' + est + '</em></div>';
+    });
+    var nm = S.user ? S.user.name : '';
+    html += '<div class="rmme" style="' + rmPct(pr.pt[0], pr.pt[1]) + '"><div class="pin"><b>' + esc((nm.charAt(0) || 'T').toUpperCase()) + '</b></div><span>Tú · ' + S.stamps + '</span></div>';
+    $('.rmap', box).innerHTML = html;
+    renderRutaAct($('.rmact', box));
+    renderRank($('.rkbox', box));
+  }
+  function rmPalm(x, y, f) {
+    return '<g transform="translate(' + x + ' ' + y + ') scale(' + f + ' 1)" opacity=".9"><path d="M0 40C2 24 6 10 14 0" fill="none" stroke="#B98A52" stroke-width="4" stroke-linecap="round"/>' +
+      '<path d="M14 0C6-8-6-6-12 2C-2-2 6-2 14 0ZM14 0C20-10 32-10 38-2C28-6 20-4 14 0ZM14 0C10 8 4 14-4 18C2 10 8 4 14 0ZM14 0C24 4 30 12 32 20C26 12 20 6 14 0Z" fill="#3E8E6E"/></g>';
+  }
+  // qué hacer ahora: decidir (reclamar o seguir) o cuánto falta
+  function renderRutaAct(b) {
+    if (!b) return;
+    var L = cur(), nx = LEVELS[S.lvl + 1], xs = Math.max(0, S.stamps - L.need), left = Math.max(0, L.need - S.stamps);
+    if (!ready()) {
+      var base = prevNeed(), pct = Math.round(Math.max(0, S.stamps - base) / Math.max(1, L.need - base) * 100);
+      b.innerHTML = '<div class="rmnext"><div class="ic">' + ico3d(L.n, 40) + '</div><div class="t"><b>Te faltan ' + left + (left === 1 ? ' sello' : ' sellos') + ' para tu ' + esc(premioDe(L)) + '</b>' +
+        '<div class="mb"><i style="width:' + Math.min(100, pct) + '%"></i></div><span>Nivel ' + L.n + ' · ' + esc(L.name) + ' · ' + S.stamps + ' de ' + L.need + ' sellos</span></div></div>';
+      return;
+    }
+    b.innerHTML = '<div class="rmdec"><small>NIVEL ' + L.n + ' COMPLETO</small><b>' + (nx ? '¿Qué prefieres?' : '¡Llegaste al premio mayor!') + '</b>' +
+      '<div class="opt1" data-act="claim-ask" role="button" tabindex="0"><div class="ic">' + line(P_GIFT, '#fff', 20, 2.2) + '</div><div class="t"><b>Reclamar mi premio</b><span>' + esc(premioDe(L)) + ' · ' +
+      (xs ? 'te ' + (xs === 1 ? 'queda 1 sello' : 'quedan ' + xs + ' sellos') : 'tu tarjeta empieza de nuevo') + '</span></div>' + line('<path d="M9 6l6 6-6 6"/>', '#fff', 18, 2.6) + '</div>' +
+      (nx ? '<div class="opt2" data-act="keep-ask" role="button" tabindex="0"><div class="ic">' + ico3d(nx.n, 30) + '</div><div class="t"><b>Seguir al Nivel ' + nx.n + '</b><span>Vas por ' + esc(premioDe(nx)) + ' · te faltan ' + Math.max(0, nx.need - S.stamps) + '</span></div>' + line('<path d="M9 6l6 6-6 6"/>', '#072E43', 18, 2.6) + '</div>' : '') +
+      '</div>';
+  }
+  function claimAsk() {
+    if (!ready()) return toast('Aún te faltan ' + (cur().need - S.stamps) + ' sellos para este premio.');
+    var L = cur(), xs = Math.max(0, S.stamps - L.need);
+    sheet('ov-qr', '<div class="cfg"><h2>Reclamar mi premio</h2><p class="t">Recibes <b>' + esc(premioDe(L)) + '</b> del Nivel ' + L.n + '. Te damos un código para mostrarle al mesero.</p>' +
+      '<div class="rmq"><div><b>' + L.need + '</b><span>sellos se usan</span></div><div><b>' + xs + '</b><span>' + (xs === 1 ? 'sello te queda' : 'sellos te quedan') + ' en la tarjeta nueva</span></div></div>' +
+      '<div class="btn" data-act="claim-go" role="button" tabindex="0">Sí, reclamar</div><div class="btn ghost" data-act="close" role="button" tabindex="0">Todavía no</div></div>');
+  }
+  function keepAsk() {
+    var L = cur(), nx = LEVELS[S.lvl + 1]; if (!nx || !ready()) return;
+    sheet('ov-qr', '<div class="cfg"><h2>Seguir al Nivel ' + nx.n + '</h2><p class="t">Guardas tus ' + S.stamps + ' sellos y vas por <b>' + esc(premioDe(nx)) + '</b>. Te faltan ' + Math.max(0, nx.need - S.stamps) + ' sellos.</p>' +
+      '<p class="t rmwarn">Ya no reclamas el premio del Nivel ' + L.n + ' (' + esc(premioDe(L)) + '): al llegar a ' + nx.need + ' sellos recibes solo el del Nivel ' + nx.n + '.</p>' +
+      '<div class="btn" data-act="keep-go" role="button" tabindex="0">Sí, seguir al Nivel ' + nx.n + '</div><div class="btn ghost" data-act="close" role="button" tabindex="0">Mejor lo pienso</div></div>');
+  }
+  // ranking del mes: solo nombre e inicial del apellido
+  function renderRank(b) {
+    if (!b) return;
+    var R = S.rank; b.hidden = !R; if (!R) return;
+    var mes = MES[new Date().getMonth()], top = R.top || [], meIn = top.some(function (x) { return x.me; });
+    function fila(x) { return '<div class="rk' + (x.me ? ' me' : '') + '"><i class="m' + Math.min(x.p, 4) + '">' + x.p + '</i><b>' + esc(x.n) + (x.me ? ' (tú)' : '') + '</b><span>' + x.s + (x.s === 1 ? ' sello' : ' sellos') + '</span></div>'; }
+    b.innerHTML = '<div class="rkh"><b>Ranking de ' + mes + '</b><span>' + line(P_GIFT, '#DC795A', 13, 2.4) + esc(R.premio) + ' para el primero</span></div>' +
+      (top.length ? top.map(fila).join('') + (!meIn && R.me ? '<div class="rkdots">···</div>' + fila({ p: R.me.p, n: (S.user ? S.user.name.split(' ')[0] : 'Tú'), s: R.me.s, me: true }) : '') : '<p class="rkno">Nadie suma sellos todavía este mes. ¡Sé el primero!</p>') +
+      '<p class="rkft">Cuentan los sellos que ganas en ' + mes + '. Cierra el ' + esc(R.fin || '') + '. ' +
+      (R.oculto ? 'No apareces en el ranking · <u data-act="rank-show" role="button" tabindex="0">Volver a aparecer</u>' : '<u data-act="rank-hide" role="button" tabindex="0">No quiero aparecer</u>') + '</p>';
+  }
+  function rankSet(ocultar) { callC('rankingOcultar', { ocultar: ocultar }).then(function (r) { if (!r.ok) return; render('coleccion'); toast(ocultar ? 'Listo. Ya no apareces en el ranking.' : 'Listo. Vuelves a aparecer en el ranking.'); }); }
+  // Inicio: retos de la semana, sellos dobles y avisos
+  function renderRetos(s) {
+    var R = S.retos || [], box = $('.retos', s), fh = $('.sh2.fh', s) || $('.fin', s);
+    if (!box) { var anchor = fh || $('.tide', s); if (!anchor) return; anchor.insertAdjacentHTML(fh ? 'beforebegin' : 'afterend', '<div class="retos"></div>'); box = $('.retos', s); }
+    box.hidden = !R.length;
+    if (!R.length) return;
+    var IC = '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2"/>';
+    box.innerHTML = '<div class="sh2"><h3>Retos de la semana</h3></div><div class="c rtc">' + R.map(function (r) {
+      return '<div class="rt' + (r.done ? ' hecho' : '') + '"><div class="ic">' + line(r.done ? P_CHECK : IC, r.done ? '#fff' : '#DC795A', 18, 2.4) + '</div><div class="t"><b>' + esc(r.t) + '</b>' + (r.how ? '<span>' + esc(r.how) + '</span>' : '') + '</div>' +
+        '<em>' + (r.done ? '¡Cumplido!' : '+' + r.n + ' ' + (r.p === 's' ? (r.n === 1 ? 'sello' : 'sellos') : (r.n === 1 ? 'ficha' : 'fichas'))) + '</em></div>';
+    }).join('') + '<p class="rtft">Cuando lo cumplas, díselo al mesero al pagar. Cada reto vale una vez por semana y se renueva el lunes.</p></div>';
+  }
+  function renderPromo(s) {
+    var mc = $('.mc', s); if (!mc) return;
+    var d = $('.dobl', s);
+    if (!d) { mc.insertAdjacentHTML('afterend', '<div class="dobl"></div>'); d = $('.dobl', s); }
+    d.hidden = !(S.cfg && S.cfg.dobles);
+    d.innerHTML = '<b>HOY · SELLOS DOBLES</b><span>Cada factura te suma el doble de sellos. ¡Solo por hoy!</span>';
+    var pn = $('.pushn', s), show = !S.push && pushOkC() && !(LOC.pushNo && Date.now() - LOC.pushNo < 14 * 864e5) && !!S.stamps;
+    if (!pn) { var t = $('.tide', s); if (!t) return; t.insertAdjacentHTML('afterend', '<div class="c pushn"></div>'); pn = $('.pushn', s); }
+    pn.hidden = !show;
+    if (show) pn.innerHTML = '<div class="t"><b>Activa los avisos</b><span>Te avisamos si tu racha se acaba, cuando tu premio está listo y los días de sellos dobles.</span></div>' +
+      '<div class="bt"><span class="chip on" data-act="cpush-on" role="button" tabindex="0">Activar</span><span class="chip" data-act="push-no" role="button" tabindex="0">Ahora no</span></div>';
   }
   function renderNextPrize(s) {
     var L = cur(), steps = $$('.lad .stp'), rb = $('.lad .rb3');
@@ -4043,6 +4335,8 @@ var M77LOGO = {
       li[0].innerHTML = line(P_CHECK, '#7FD1B0', 14, 3) + 'Guardas tus ' + L.need + ' sellos';
       li[1].innerHTML = line(P_PLUS, '#F2A27E', 14, 3) + 'Te faltan ' + (nx.need - L.need) + ' para ' + nx.name;
       if (li[2]) li[2].innerHTML = line(P_X, '#F2A27E', 14, 3) + 'Recibes solo el premio del Nivel ' + nx.n + ', no se suman';
+      var la = $$('li', a), xs = Math.max(0, S.stamps - L.need);
+      if (la[1]) la[1].innerHTML = line(P_CHECK, '#3E8E6E', 14, 3) + (xs ? 'Te ' + (xs === 1 ? 'queda 1 sello' : 'quedan ' + xs + ' sellos') + ' para tu tarjeta nueva' : 'Tu tarjeta empieza de nuevo');
     } else {
       b.hidden = true; $('.vs', s).hidden = true;
       $('.wt p', s).textContent = ok ? '¡Eres Leyenda del Muelle! Es el premio máximo.' : 'Es el premio máximo del Muelle 77.';
@@ -4088,12 +4382,12 @@ var M77LOGO = {
     sheet('ov-qr', '<h2>' + (fresh ? '¡Tu premio está listo!' : 'Tu premio') + '</h2><p class="t"><b>' + esc(p.dish) + '</b>. Muestra este código al mesero para que te lo entregue.' + (p.exp ? ' Vale hasta el ' + fdate(p.exp) + '.' : '') + '</p>' +
       '<div class="qrbox">' + qrSvg(p.code) + '</div><span class="code">' + esc(p.code) + '</span>' +
       '<p class="t" style="font-size:12px;text-align:center">Muéstralo solo en el Muelle: nadie del Muelle te lo pedirá por mensaje. Si lo pierdes, en caja te lo entregan con tu fecha de nacimiento.</p>' +
-      (fresh ? '<p class="t" style="font-size:12px;text-align:center">Tu tarjeta empezó de nuevo con sellos nuevos. Siempre encuentras este código en Inicio.</p>' : '') +
+      (fresh ? '<p class="t" style="font-size:12px;text-align:center">' + (S.stamps ? 'Te ' + (S.stamps === 1 ? 'queda 1 sello' : 'quedan ' + S.stamps + ' sellos') + ' en tu tarjeta nueva.' : 'Tu tarjeta empezó de nuevo.') + ' Siempre encuentras este código en Inicio.</p>' : '') +
       '<div class="btn ghost" data-act="close" role="button" tabindex="0">Listo</div>');
   }
   function keepGoing() {
     if (!ready()) return toast('Aún te faltan ' + (cur().need - S.stamps) + ' sellos para decidir.');
-    callC('seguir').then(function (r) { if (!r.ok) return; toast('¡Vas por el Nivel ' + cur().n + '! Tus sellos se mantienen.'); go('inicio'); });
+    callC('seguir').then(function (r) { if (!r.ok) return; toast('¡Vas por el Nivel ' + cur().n + '! Tus sellos se mantienen.'); if (location.hash === '#coleccion') render('coleccion'); else go('inicio'); });
   }
 
   /* ---------- Overlays ---------- */
@@ -4222,7 +4516,8 @@ var M77LOGO = {
     var s = sec('coleccion'), L = cur(), base = prevNeed(), have = S.stamps - base, f = S.af || 'all';
     $('.top .chip', s).textContent = S.album.length + (S.album.length === 1 ? ' sello' : ' sellos');
     $('.cardx .hd b', s).textContent = 'Tarjeta ' + ((S.series || 0) + 1) + ' · Nivel ' + L.n;
-    $('.cardx .hd span', s).textContent = Math.max(0, have) + ' / ' + (L.need - base);
+    var span = L.need - base, xt = Math.max(0, have - span);
+    $('.cardx .hd span', s).innerHTML = Math.min(Math.max(0, have), span) + ' / ' + span + (xt ? ' <i class="hdx">+' + xt + ' extra</i>' : '');
     var h = '';
     for (var i = 0; i < 10; i++) {
       var id = stampAt(S.series || 0, base + i);
@@ -4232,7 +4527,8 @@ var M77LOGO = {
     }
     $('.slots', s).innerHTML = h;
     var abx = $('.alb', s), nt = $('.cardx .note2', s); if (abx) abx.hidden = !X('album'); if (nt) nt.hidden = !X('album');
-    if (!X('album')) { $('.top .chip', s).textContent = S.stamps + (S.stamps === 1 ? ' sello' : ' sellos'); if (!$('.ladbox', s)) simpleHome(sec('inicio')); return; }
+    renderRuta(s);
+    if (!X('album')) { $('.top .chip', s).textContent = S.stamps + (S.stamps === 1 ? ' sello' : ' sellos'); return; }
     $('.alb .bar i', s).style.width = Math.min(100, Math.round(S.album.filter(function (k) { return POOL.indexOf(k) >= 0; }).length / Math.max(1, NST) * 100)) + '%';
     $$('.af div', s).forEach(function (x, j) { x.classList.toggle('on', ['all', 'have', 'miss'][j] === f); });
     var g = '', ids = [];
@@ -4502,6 +4798,8 @@ var M77LOGO = {
     if (c.contains('hd') || c.contains('pinst')) return '';
     if (c.contains('whob')) return P ? 'caja' : 'hoy';
     if (c.contains('sell') || c.contains('gcards') || c.contains('facsim')) return 'caja';
+    if (c.contains('dobx')) return 'hoy';
+    if (c.contains('rankx')) return 'clientes';
     if (c.contains('sala') || c.contains('wins')) return P ? 'juegos' : 'caja';
     if (P) return 'nada';
     if (c.contains('today') || c.contains('kp') || c.contains('claims') || c.contains('proofs') || x === secs[0]) return 'hoy';
@@ -4539,6 +4837,10 @@ var M77LOGO = {
   // acceso del personal: solo lo ven y lo cambian los socios
   
   // caja: one field for a phone (find the client), a prize code or a gift-card code
+  
+  /* ---------- retos en caja: el mesero confirma que el cliente cumplió ---------- */
+
+  /* ---------- administrador: sellos dobles (Hoy), retos y ranking (Ajustes), ranking del mes (Clientes) ---------- */
 
   /* socios: add or remove album stamps */
 
@@ -4953,7 +5255,7 @@ var M77LOGO = {
     return '<div class="priv">' +
       '<p><b>Quién cuida tus datos.</b> Muelle 77 (restaurante), responsable del club de clientes. Contacto: WhatsApp ' + esc(fmtTel(wa)) + '.</p>' +
       '<p><b>Qué datos pedimos.</b> Tu nombre, celular y fecha de nacimiento. Si usas esas opciones, también tu usuario de Instagram o TikTok, las fotos que subes, el video de tu turno de juegos y el número y valor de tus facturas.</p>' +
-      '<p><b>Para qué.</b> Para llevar tus sellos, premios y fichas, reconocerte en caja, darte tu regalo de cumpleaños, organizar el concurso de fotos y evitar trampas. No vendemos ni compartimos tus datos con nadie.</p>' +
+      '<p><b>Para qué.</b> Para llevar tus sellos, premios y fichas, reconocerte en caja, darte tu regalo de cumpleaños, organizar el concurso de fotos, mostrar el ranking del mes (solo tu nombre y la inicial de tu apellido; puedes salir de él en Sellos) y evitar trampas. No vendemos ni compartimos tus datos con nadie.</p>' +
       '<p><b>Fotos y videos.</b> Tu foto solo sale en el concurso de la app si lo aceptas. Solo la usamos en redes o publicidad si das ese permiso aparte, y puedes quitarlo cuando quieras.</p>' +
       '<p><b>Dónde se guardan.</b> En la cuenta de Google del Muelle 77 (Hojas y Drive). Solo los socios ven todo; los meseros ven lo necesario para atenderte en caja. Los guardamos mientras tengas tu cuenta.</p>' +
       '<p><b>Tus derechos.</b> Puedes ver, corregir o eliminar tus datos, quitar permisos o darte de baja desde <b>Tu cuenta</b> en la app, o escribiendo al WhatsApp del Muelle. Respondemos en máximo 15 días. Así lo dice la Ley Orgánica de Protección de Datos Personales del Ecuador.</p>' +
@@ -5095,6 +5397,13 @@ var M77LOGO = {
 
     if (act === 'hist') return openHist();
     if (act === 'claim') return openClaim();
+    if (act === 'claim-ask') return claimAsk();
+    if (act === 'keep-ask') return keepAsk();
+    if (act === 'claim-go') { closeOv(); return claim(); }
+    if (act === 'keep-go') { closeOv(); return keepGoing(); }
+    if (act === 'rank-hide') return rankSet(true);
+    if (act === 'rank-show') return rankSet(false);
+    if (act === 'push-no') { LOC.pushNo = Date.now(); save(); var pn = $('.pushn'); if (pn) pn.hidden = true; return; }
     if (act === 'claim-go') return claimGo();
     if (act === 'priv') return openPrivacy(false);
     if (act === 'priv-reg') { e.preventDefault(); return openPrivacy(false); }
@@ -5133,6 +5442,9 @@ var M77LOGO = {
     
     if (act === 'games') return openGames();
 
+    if (act === 'ret-add') { var ra; if (ra.length >= 6) return toast('Máximo 6 retos.'); ra.push({ t: '', how: '', n: 1, p: 'f', on: true }); S.retForce = 1;  }
+    if (act === 'ret-del') { var rd; rd.splice(+t.getAttribute('data-i'), 1); S.retForce = 1;  }
+    
     if (act === 'live-now') { liveBar(''); if (document.activeElement) document.activeElement.blur(); closeOv(); return refresh(); }
 
     if (act === 'mas-op') { LOC.masOp = !LOC.masOp; save(); return goTab('ajustes'); }
