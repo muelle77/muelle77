@@ -1153,6 +1153,40 @@ body.locked #stage{visibility:hidden}
 .cxrs i b{color:#C4603F}
 .cxrs i.hecho{background:#E8F3EE;border-color:#BFDCCD;color:#3E8E6E;cursor:default}
 
+/* ===== apps más sencillas (dic 8) ===== */
+.hd .rb.salir{width:auto;height:36px;padding:0 16px;border-radius:18px;font:700 13px/36px 'DM Sans';color:#FFF0D8;display:flex;align-items:center}
+.dobx .dbr{display:flex;align-items:center;gap:12px}
+.dobx .dbr .t{flex:1;min-width:0}
+.dobx .dbr b{display:block;font:700 15px 'DM Sans';color:#072E43}
+.dobx .dbr em{display:block;font:500 12px/1.35 'DM Sans';color:#6A7C86;font-style:normal;margin-top:2px}
+.dobx.on{background:linear-gradient(180deg,#FFF6E6,#FCE3D2)}
+.dsw{flex:none;width:52px;height:30px;border-radius:15px;background:#D9D2C4;position:relative;cursor:pointer;transition:background .2s}
+.dsw i{position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 2px 5px rgba(7,46,67,.25);transition:left .2s}
+.dsw.on{background:#DC795A}
+.dsw.on i{left:25px}
+.rtli{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-top:1px solid rgba(7,46,67,.07);font:500 13px/1.35 'DM Sans'}
+.rtli:first-of-type{border-top:0}
+.rtli b{font-weight:700;color:#072E43;flex:1;min-width:0}
+.rtli em{font-style:normal;color:#6A7C86;text-align:right;max-width:60%}
+.rtli.off b{opacity:.55}
+.reglx .pushb{margin-top:10px}
+.ctools .pushb{margin:4px 0 10px}
+body.sintabs .adtabs{display:none}
+.hlinks.hruta{grid-template-columns:1fr}
+.hlinks.hruta div{justify-content:flex-start;padding:14px 16px;font-size:14px}
+.hlinks.hruta div span{flex:1}
+.mc .rline{display:flex;align-items:center;gap:6px;margin:8px 0 0;font:500 11.5px/1.35 'DM Sans';color:#B7CAD4}
+.mc .rline b{color:#FFD9C4;font-weight:700}
+.mc .rline svg{flex:none}
+#s-fotos .fin{margin-top:16px}
+.fsh{display:flex;margin:26px 2px 12px}
+.fsh h3{font:600 21px 'Josefin Sans';color:#072E43}
+.finv{display:flex;align-items:center;gap:12px;padding:16px;cursor:pointer}
+.finv .t{flex:1;min-width:0}
+.finv b{display:block;font:700 15px 'DM Sans';color:#072E43}
+.finv span{display:block;font:500 12px/1.35 'DM Sans';color:#6A7C86;margin-top:3px}
+.finv em{font-style:normal;flex:none;padding:10px 16px;border-radius:14px;background:#2E9E6A;color:#fff;font:700 13px 'DM Sans'}
+
 </style>
 </head><body>
 <div id="stage"><div id="app">
@@ -1412,7 +1446,7 @@ body.locked #stage{visibility:hidden}
 <div id="ov-qr" class="ov" hidden></div>
 
 <div id="toast" hidden></div>
-<nav id="dock"><div class="tabs" id="tabs"><a class="tab" href="#inicio" data-go="inicio"><svg viewBox="0 0 24 24"><path d="M2 15c3-2 5-2 8 0s5 2 8 0 3-1 4-1M2 19c3-2 5-2 8 0s5 2 8 0 3-1 4-1"/><circle cx="12" cy="8" r="4"/></svg>Inicio</a><a class="tab" href="#coleccion" data-go="coleccion"><svg viewBox="0 0 24 24"><path d="M6 3h12v3a2 2 0 002 2v4a2 2 0 00-2 2v4a2 2 0 002 2v1H4v-1a2 2 0 002-2v-4a2 2 0 00-2-2V8a2 2 0 002-2z"/><path d="M9 12.5l2 2 4-4.5"/></svg>Sellos</a><a class="tab" href="#fotos" data-go="fotos"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="14" rx="3"/><circle cx="12" cy="13" r="3.5"/><path d="M8 6l1.5-2h5L16 6"/></svg>Fotos</a><a class="tab" href="#regalar" data-go="regalar"><svg viewBox="0 0 24 24"><rect x="3" y="9" width="18" height="12" rx="2"/><path d="M3 13h18M12 9v12M12 9C10 5 6 5 7 8c.5 1 3 1 5 1zM12 9c2-4 6-4 5-1-.5 1-3 1-5 1z"/></svg>Regalar</a><a class="tab" href="#invitar" data-go="invitar"><svg viewBox="0 0 24 24"><path d="M3 15V9c0-2 1-3 3-3h11c2 0 3 1 4 3v6z"/><path d="M3 12h18M7 6v6M12 6v6M17 6v6"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></svg>Invitar</a></div></nav>
+<nav id="dock"><div class="tabs" id="tabs"><a class="tab" href="#inicio" data-go="inicio"><svg viewBox="0 0 24 24"><path d="M2 15c3-2 5-2 8 0s5 2 8 0 3-1 4-1M2 19c3-2 5-2 8 0s5 2 8 0 3-1 4-1"/><circle cx="12" cy="8" r="4"/></svg>Inicio</a><a class="tab" href="#coleccion" data-go="coleccion"><svg viewBox="0 0 24 24"><path d="M6 3h12v3a2 2 0 002 2v4a2 2 0 00-2 2v4a2 2 0 002 2v1H4v-1a2 2 0 002-2v-4a2 2 0 00-2-2V8a2 2 0 002-2z"/><path d="M9 12.5l2 2 4-4.5"/></svg>Sellos</a><a class="tab" href="#fotos" data-go="fotos"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/></svg>Fichas</a><a class="tab" href="#regalar" data-go="regalar"><svg viewBox="0 0 24 24"><rect x="3" y="9" width="18" height="12" rx="2"/><path d="M3 13h18M12 9v12M12 9C10 5 6 5 7 8c.5 1 3 1 5 1zM12 9c2-4 6-4 5-1-.5 1-3 1-5 1z"/></svg>Regalar</a></div></nav>
 </div></div>
 
 <script>
@@ -4049,7 +4083,7 @@ var M77LOGO = {
     var s = sec(r), tab = s.getAttribute('data-tab');
     var dock = $('#dock');
     dock.className = r === 'panel' ? 'admin' : (tab ? 'user' : 'none');
-    var active = tab === 'marea' ? 'inicio' : tab;
+    var active = tab === 'marea' ? 'inicio' : tab === 'invitar' ? 'fotos' : tab;
     $$('#tabs .tab').forEach(function (a) { a.classList.toggle('on', a.getAttribute('data-go') === active); });
     closeOv();
     render(r);
@@ -4114,6 +4148,10 @@ var M77LOGO = {
       mc.removeAttribute('data-go');
     }
     renderRacha(s);
+    var rl = $('.rline', mc); if (!rl) { $('.r4', mc).insertAdjacentHTML('afterend', '<p class="rline"></p>'); rl = $('.rline', mc); }
+    var dd = Math.max(0, S.days || 0), fin = new Date(Date.now() + dd * 864e5);
+    rl.hidden = !S.stamps;
+    rl.innerHTML = line('<path d="M12 7v5l3 2"/><circle cx="12" cy="12" r="9"/>', '#FFD9C4', 13, 2.4) + (dd <= ((S.cfg && S.cfg.warn) || 5) ? '<b>Tu racha se acaba:</b> ven antes del ' : 'Racha activa: ven antes del ') + fin.getDate() + ' de ' + MES[fin.getMonth()] + ' para no perder tus sellos';
     renderFin();
     var pz = $('.przc', s), P = S.prizes || [];
     if (!pz) { mc.insertAdjacentHTML('afterend', '<div class="c przc"></div>'); pz = $('.przc', s); }
@@ -4144,6 +4182,9 @@ var M77LOGO = {
       duo.hidden = !alb && !fm; if (sh && sh.classList.contains('sh2')) sh.hidden = duo.hidden;
       var tl = $$('.ft', duo); if (tl[0]) tl[0].hidden = !alb; if (tl[1]) tl[1].hidden = !fm;
     }
+    // app simple: Inicio = tarjeta + una novedad + «Ver mi ruta». La racha va dentro de la tarjeta, los niveles en Sellos y las fichas en su pestaña
+    ['.tide', '.lad'].forEach(function (k) { var x = $(k, s); if (x) { x.hidden = true; var h = x.previousElementSibling; if (h && h.classList.contains('sh2')) h.hidden = true; } });
+    return;
     var lad = $('.lad', s);
     if (lad) {
       var hd = lad.previousElementSibling; if (hd && hd.classList.contains('sh2')) { hd.hidden = false; var a = $('a', hd); if (a) a.textContent = 'Ver mi ruta'; }
@@ -4246,6 +4287,7 @@ var M77LOGO = {
   function renderRutaAct(b) {
     if (!b) return;
     var L = cur(), nx = LEVELS[S.lvl + 1], xs = Math.max(0, S.stamps - L.need), left = Math.max(0, L.need - S.stamps);
+    b.hidden = !ready(); // app simple: el mapa ya dice cuánto falta; esta caja sale solo para decidir
     if (!ready()) {
       var base = prevNeed(), pct = Math.round(Math.max(0, S.stamps - base) / Math.max(1, L.need - base) * 100);
       b.innerHTML = '<div class="rmnext"><div class="ic">' + ico3d(L.n, 40) + '</div><div class="t"><b>Te faltan ' + left + (left === 1 ? ' sello' : ' sellos') + ' para tu ' + esc(premioDe(L)) + '</b>' +
@@ -4285,8 +4327,9 @@ var M77LOGO = {
   function rankSet(ocultar) { callC('rankingOcultar', { ocultar: ocultar }).then(function (r) { if (!r.ok) return; render('coleccion'); toast(ocultar ? 'Listo. Ya no apareces en el ranking.' : 'Listo. Vuelves a aparecer en el ranking.'); }); }
   // Inicio: retos de la semana, sellos dobles y avisos
   function renderRetos(s) {
-    var R = S.retos || [], box = $('.retos', s), fh = $('.sh2.fh', s) || $('.fin', s);
-    if (!box) { var anchor = fh || $('.tide', s); if (!anchor) return; anchor.insertAdjacentHTML(fh ? 'beforebegin' : 'afterend', '<div class="retos"></div>'); box = $('.retos', s); }
+    s = sec('fotos'); // app simple: los retos viven en la pestaña Fichas
+    var R = S.retos || [], box = $('.retos', s), fh = $('.fin', s);
+    if (!box) { if (!fh) return; fh.insertAdjacentHTML('afterend', '<div class="retos"></div>'); box = $('.retos', s); }
     box.hidden = !R.length;
     if (!R.length) return;
     var IC = '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2"/>';
@@ -4301,7 +4344,7 @@ var M77LOGO = {
     if (!d) { mc.insertAdjacentHTML('afterend', '<div class="dobl"></div>'); d = $('.dobl', s); }
     d.hidden = !(S.cfg && S.cfg.dobles);
     d.innerHTML = '<b>HOY · SELLOS DOBLES</b><span>Cada factura te suma el doble de sellos. ¡Solo por hoy!</span>';
-    var pn = $('.pushn', s), show = !S.push && pushOkC() && !(LOC.pushNo && Date.now() - LOC.pushNo < 14 * 864e5) && !!S.stamps;
+    var pn = $('.pushn', s), show = installed() && !S.push && pushOkC() && !(LOC.pushNo && Date.now() - LOC.pushNo < 7 * 864e5) && !!S.stamps;
     if (!pn) { var t = $('.tide', s); if (!t) return; t.insertAdjacentHTML('afterend', '<div class="c pushn"></div>'); pn = $('.pushn', s); }
     pn.hidden = !show;
     if (show) pn.innerHTML = '<div class="t"><b>Activa los avisos</b><span>Te avisamos si tu racha se acaba, cuando tu premio está listo y los días de sellos dobles.</span></div>' +
@@ -4450,7 +4493,7 @@ var M77LOGO = {
       '<label class="mini" for="me-mail" style="margin-top:12px;display:block">Correo (opcional, para avisos importantes)</label><div style="display:flex;gap:8px"><input class="field" id="me-mail" type="email" inputmode="email" maxlength="120" placeholder="tu@correo.com" value="' + esc(u.mail || '') + '" style="flex:1"><div class="btn" data-act="me-mail" role="button" tabindex="0" style="margin:0;width:auto;padding:0 16px">Guardar</div></div>' + errBox('me-err') +
       (pushOkC() ? (S.push ? '<div class="pushb on" style="margin-top:10px">' + line(P_CHECK, '#3E8E6E', 15, 3) + 'Avisos activos en este celular · <u data-act="cpush-off" role="button" tabindex="0" style="cursor:pointer">Quitar</u></div>' : '<div class="pushb act" data-act="cpush-on" role="button" tabindex="0" style="margin-top:10px">Activar avisos de sellos y premios</div>') : '') +
       instBtn() +
-      '<div class="mlinks"><span data-act="rules" role="button" tabindex="0">Cómo funciona el club</span><span data-act="priv" role="button" tabindex="0">Aviso de privacidad</span><span data-act="my-photos" role="button" tabindex="0">Mis fotos y permisos</span><span data-act="baja" role="button" tabindex="0">Eliminar mi cuenta</span></div>' +
+      '<div class="mlinks"><span data-act="hist" role="button" tabindex="0">Mi historial</span><span data-act="claim" role="button" tabindex="0">¿Te falta un sello?</span><span data-act="rules" role="button" tabindex="0">Cómo funciona el club</span><span data-act="priv" role="button" tabindex="0">Aviso de privacidad</span><span data-act="my-photos" role="button" tabindex="0">Mis fotos y permisos</span><span data-act="baja" role="button" tabindex="0">Eliminar mi cuenta</span></div>' +
       '<div class="btn ghost" data-act="close" role="button" tabindex="0">Cerrar</div>');
   }
   // botón «Instalar»: en Android/Chrome abre el aviso de instalación del propio teléfono; en iPhone muestra los pasos
@@ -4557,8 +4600,10 @@ var M77LOGO = {
   function renderFotoSimple(s) {
     $$('.seg,.lead,.grid,.fbox,.fab,.ask,.note', s).forEach(function (x) { x.hidden = true; });
     var ch = $('.top .chip', s); if (ch) ch.hidden = true;
-    var box = $('.fsim', s);
-    if (!box) { var tp = $('.top', s) || $('.wrap', s); tp.insertAdjacentHTML('afterend', '<div class="fsim"></div>'); box = $('.fsim', s); }
+    var box = $('.fsim', s), t1 = $('.top .h1', s); if (t1) t1.textContent = 'Fichas';
+    if (!box) { var tp = $('.retos', s) || $('.fin', s) || $('.top', s) || $('.wrap', s); tp.insertAdjacentHTML('afterend', '<div class="fsim" style="margin-top:22px"></div><div class="sh2 fsh"><h3>Invita a tus amigos</h3></div><div class="c finv" data-go="invitar" role="button" tabindex="0"></div>'); box = $('.fsim', s); }
+    var fi = $('.finv', s), ie = S.cfg.earn.filter(function (x) { return x.id === 'invite'; })[0];
+    if (fi) fi.innerHTML = '<div class="t"><b>Ganan los dos' + (ie ? ': +' + ie.f + ' fichas' : '') + '</b><span>Cuando tu amigo se registra con tu código y viene por primera vez.</span></div><em>Invitar</em>';
     var e = S.cfg.earn.filter(function (x) { return x.id === 'foto'; })[0];
     if (!e) { box.innerHTML = '<div class="c fs0"><p class="t">Muy pronto podrás ganar fichas publicando tu foto en el Muelle.</p></div>'; return; }
     var st = earnState(e), ia = !!(S.img && S.img.on), used = S.img && S.img.used, ig = esc(S.cfg.ig);
@@ -4800,13 +4845,13 @@ var M77LOGO = {
     var c = x.classList, P = APP === 'personal';
     if (c.contains('hd') || c.contains('pinst')) return '';
     if (c.contains('whob')) return P ? 'caja' : 'hoy';
-    if (c.contains('sell') || c.contains('gcards') || c.contains('facsim')) return 'caja';
+    if (c.contains('sell') || c.contains('gcards')) return 'caja';
     if (c.contains('dobx')) return 'hoy';
     if (c.contains('rankx')) return 'clientes';
-    if (c.contains('sala') || c.contains('wins')) return P ? 'juegos' : 'caja';
+    if (c.contains('sala') || c.contains('wins')) return 'caja';
     if (P) return 'nada';
     if (c.contains('today') || c.contains('kp') || c.contains('claims') || c.contains('proofs') || x === secs[0]) return 'hoy';
-    if (c.contains('clis') || c.contains('concurso') || c.contains('advids')) return 'clientes';
+    if (c.contains('clis') || c.contains('concurso')) return 'clientes';
     return 'ajustes';
   }
   function panelTabs(s, secs) {
@@ -4816,11 +4861,11 @@ var M77LOGO = {
       bar.setAttribute('data-app', APP);
       bar.innerHTML = TABS.map(function (t) { return '<div data-tab="' + t[0] + '" role="button" tabindex="0">' + line(TAB_IC[t[0]], 'currentColor', 22, 1.9) + t[1] + '</div>'; }).join('');
     }
-    if (bar) $$('div', bar).forEach(function (d) { d.classList.toggle('on', d.getAttribute('data-tab') === cur); });
+    if (bar) { $$('div', bar).forEach(function (d) { d.classList.toggle('on', d.getAttribute('data-tab') === cur); }); bar.hidden = TABS.length < 2; document.body.classList.toggle('sintabs', TABS.length < 2); }
     var wrap = $('.wrap', s), n = {};
     var mas = $('.masop', s);
     ;
-    if (mas) mas.innerHTML = '<span>' + (LOC.masOp ? 'Ocultar más opciones' : 'Más opciones') + '</span><em>Copias, costos, control de premios, registro de cambios' + (X('album') ? ', sellos del álbum' : '') + '</em>';
+    if (mas) mas.innerHTML = '<span>' + (LOC.masOp ? 'Ocultar más opciones' : 'Más opciones') + '</span><em>Simulador y programa de facturación, copias, costos, control de premios, videos, registro de cambios' + (X('album') ? ', sellos del álbum' : '') + '</em>';
     $$('.wrap > *', s).forEach(function (x) {
       var k = tabDe(x, secs), fuera = !!k && k !== cur;
       
@@ -4891,8 +4936,8 @@ var M77LOGO = {
   function earnState(e) { return (S.earnSt || {})[e.id] || ''; }
   function renderFin() {
     expire();
-    var s = sec('inicio'), box = $('.fin', s);
-    if (!box) { $('.tide', s).insertAdjacentHTML('afterend', '<div class="sh2 fh"><h3>Fichas 77</h3></div><div class="fin"></div>'); box = $('.fin', s); }
+    var s = sec('fotos'), box = $('.fin', s);
+    if (!box) { ($('.top', s) || $('.wrap', s).firstElementChild).insertAdjacentHTML('afterend', '<div class="fin"></div>'); box = $('.fin', s); }
     var n = S.fichas || 0, ts = turnState();
     var h = '<div class="ftop"><div class="t"><small>1 FICHA = 1 OPORTUNIDAD DE JUEGO</small><b>Juegos en el Muelle</b><span>' + (n ? nextExp() : 'Gánalas gratis compartiendo en tus redes.') + (giftedIn() ? ' ' + giftedIn() + ' te las regalaron.' : '') + '</span></div><div class="fc"><b>' + n + '</b><i>FICHAS</i></div></div>';
     var SH = { story: 'Historia', reel: 'Reel/TikTok', follow: 'Síguenos', invite: 'Amigo', foto: 'Tu foto' };
@@ -5133,6 +5178,8 @@ var M77LOGO = {
       toast('Se guardó tu imagen. Ábrela en Instagram, súbela a tu historia y etiqueta a ' + esc(S.cfg.ig) + '.');
     });
   }
+  
+  /* código de fichas escrito en la caja: se elige si juega ya o a una hora */
 
   // while the client plays, staff count each chance and record any prize won
 
@@ -5193,6 +5240,17 @@ var M77LOGO = {
   // juegos en Ajustes: se pueden agregar y eliminar (los cambios se guardan con «Guardar»)
   var GED = [];
 
+  function openCfg() {
+    
+    var c = S.cfg;
+    function num(id, v, pre) { return (pre ? '<div class="pre"><span>' + pre + '</span>' : '') + '<input class="field" id="' + id + '" inputmode="decimal" value="' + v + '">' + (pre ? '</div>' : ''); }
+    var lv = c.levels.map(function (l, i) {
+      return '<div class="lvrow"><b>' + l.name + '<small>NIVEL ' + l.n + '</small></b><div class="row2" style="grid-template-columns:90px 1fr;align-items:end"><div><label class="mini" for="c-need' + i + '">Sellos</label>' + num('c-need' + i, l.need) + '</div><p class="hint" style="margin:0 0 6px">' + esc(l.prize) + '</p></div></div>';
+    }).join('');
+    var F = S.cfgFull || c, T = tiersOn() ? c.tiers : (c.tiers && !Array.isArray(c.tiers) ? c.tiers : { paso: 15, max: 3 });
+    
+  }
+
   /* ====================== Ideas de La Herencia (6-dic-2026) ====================== */
   var MESC = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
   function fd(ms) { var d = new Date(ms); return d.getDate() + ' ' + MESC[d.getMonth()] + ' ' + d.getFullYear(); }
@@ -5205,14 +5263,15 @@ var M77LOGO = {
   function homeLinks(s) {
     var hl = $('.hlinks', s), anchor = $('.przc', s) || $('.mc', s);
     var hi = $('.hinst', s);
+    // app simple: historial y reclamos pasan a «Tu cuenta»; abajo de la tarjeta solo queda «Ver mi ruta de premios»
+    if (!hl) { anchor.insertAdjacentHTML('afterend', '<div class="hlinks"></div>'); hl = $('.hlinks', s); }
+    hl.className = 'hlinks hruta';
+    hl.innerHTML = '<div data-go="coleccion" role="button" tabindex="0">' + line('<path d="M4 19c4-1 3-6 8-7s4-6 8-7"/><circle cx="4" cy="19" r="1.6"/><circle cx="20" cy="5" r="1.6"/>', '#072E43', 17, 2.2) + '<span>Ver mi ruta de premios</span>' + line('<path d="M9 6l6 6-6 6"/>', '#DC795A', 16, 2.6) + '</div>';
+    // un solo aviso a la vez: primero instalar, después activar avisos
     if (!installed()) {
       if (!hi) { anchor.insertAdjacentHTML('afterend', '<div class="hinst" data-act="install" role="button" tabindex="0"></div>'); hi = $('.hinst', s); }
       hi.innerHTML = line('<path d="M12 3v12M7 10l5 5 5-5M5 21h14"/>', '#FFF0D8', 18, 2.2) + '<span><b>Instala la app</b> y ábrela con un toque desde tu pantalla de inicio</span>';
     } else if (hi) hi.hidden = true;
-    if (!hl) { anchor.insertAdjacentHTML('afterend', '<div class="hlinks"></div>'); hl = $('.hlinks', s); }
-    var cl = S.claims || {}, pend = (cl.list || []).filter(function (x) { return x.st === 'pend'; }).length;
-    hl.innerHTML = '<div data-act="hist" role="button" tabindex="0">' + line('<path d="M12 7v5l3 2"/><circle cx="12" cy="12" r="9"/>', '#072E43', 17, 2.2) + '<span>Ver todo mi historial</span></div>' +
-      '<div data-act="claim" role="button" tabindex="0">' + line('<path d="M9 9a3 3 0 1 1 4 2.8c-.7.3-1 .9-1 1.7V14"/><circle cx="12" cy="17.5" r=".6" fill="#072E43"/><circle cx="12" cy="12" r="9"/>', '#072E43', 17, 2.2) + '<span>¿Te falta un sello?' + (pend ? ' <i>' + pend + ' en revisión</i>' : '') + '</span></div>';
   }
   function openHist() {
     sheet('ov-qr', '<h2>Tu historial</h2><p class="t">Cada sello, premio y sello perdido por la racha.</p><div class="hist"><p class="t">Cargando…</p></div>' + CLOSE());
@@ -5445,6 +5504,9 @@ var M77LOGO = {
     
     if (act === 'games') return openGames();
 
+    if (act === 'ret-edit') { S.retOpen = 1; S.retEd = null; S.rkEd = null; S.retForce = 1;  }
+    if (act === 'ret-cancel') { S.retOpen = 0; S.retEd = null; S.rkEd = null;  }
+    if (act === 'cfg-open') return openCfg();
     if (act === 'ret-add') { var ra; if (ra.length >= 6) return toast('Máximo 6 retos.'); ra.push({ t: '', how: '', n: 1, p: 'f', on: true }); S.retForce = 1;  }
     if (act === 'ret-del') { var rd; rd.splice(+t.getAttribute('data-i'), 1); S.retForce = 1;  }
     
