@@ -640,6 +640,27 @@ body.locked #stage{visibility:hidden}
 .gwait{font:600 11.5px/1.3 'DM Sans';color:#6A7C86;max-width:120px;text-align:right}
 .row3.prog{grid-template-columns:auto 1fr auto}
 .cxhint{flex-basis:100%;margin:0 0 2px;font:500 11.5px/1.4 'DM Sans';color:#B7CAD4}.cxhint b{color:#FFF0D8}
+/* app simple: ruta de premios en Sellos y Fotos en 3 pasos */
+.ladbox{margin-top:18px}.ladbox .lbh{display:flex;align-items:baseline;justify-content:space-between;margin:0 2px 2px}.ladbox .lbh b{font:600 19px 'Josefin Sans';color:#072E43}.ladbox .lbh u{font:700 12px 'DM Sans';color:#DC795A;cursor:pointer}
+.fsim{margin-top:14px}.fhero{padding:18px;background:linear-gradient(160deg,#0F4562,#072E43)!important;color:#FFF0D8;border:0!important}
+.fhero small{font:700 10.5px 'DM Sans';letter-spacing:1.6px;color:#F2A27E}.fhero b{display:block;font:600 24px/1.1 'Josefin Sans';margin-top:6px}
+.fhero .fgift{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}.fhero .fgift span{display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:14px;background:rgba(255,255,255,.12);font:700 13px 'DM Sans'}
+.fhero em{display:block;font:500 12px 'DM Sans';font-style:normal;color:#B7CAD4;margin-top:10px}
+.fsteps{margin-top:12px;padding:6px 14px}.fp{display:flex;gap:12px;padding:12px 0;border-top:1px solid rgba(200,170,120,.25)}.fp:first-child{border:0}
+.fp .nn{flex:none;width:28px;height:28px;border-radius:50%;background:#E9DCC4;color:#6A5A40;font:700 13px/28px 'DM Sans';text-align:center;display:flex;align-items:center;justify-content:center}
+.fp.on .nn{background:#072E43;color:#FFF0D8}.fp.ok .nn{background:#3E8E6E}
+.fp .tx b{display:block;font:700 14px/1.3 'DM Sans';color:#072E43}.fp .tx span{display:block;font:500 12.5px/1.4 'DM Sans';color:#6A7C86;margin-top:2px}
+.fp .flink{display:inline-block;margin-top:6px;font:700 12.5px 'DM Sans';color:#DC795A;text-decoration:underline}
+.fsim>.btn{margin-top:14px}.fdone{margin-top:14px;padding:16px;text-align:center}.fdone b{display:block;font:600 19px 'Josefin Sans';color:#3E8E6E}.fdone span{display:block;font:500 13px/1.45 'DM Sans';color:#6A7C86;margin-top:6px}.fdone .btn{margin-top:12px}
+/* simulador de facturas y conexión con facturación */
+.facsim .fsq{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}.facsim .fsq .chip{cursor:pointer}
+.fcr{display:flex;align-items:center;gap:10px;padding:9px 0;border-top:1px solid rgba(200,170,120,.25)}.fcr:first-child{border:0}.fcr .t{flex:1;min-width:0}
+.fcr .t b{display:block;font:700 13px 'DM Sans';color:#072E43}.fcr .t em{display:block;font:500 11.5px/1.35 'DM Sans';font-style:normal;color:#6A7C86}
+.fsres{margin-top:10px;padding:10px 12px;border-radius:14px;font:500 12.5px/1.4 'DM Sans';color:#2F5A49;background:#E3F2EA}.fsres.fsno{background:#FBE7DF;color:#8A3B22}.fsres b{display:block;font-weight:700;font-size:13.5px}
+.facx .fkv{margin-top:8px}.facx .fkv small{display:block;font:700 10px 'DM Sans';letter-spacing:1.2px;color:#9A8462;margin-top:8px}.facx code{display:block;font:500 11.5px/1.4 ui-monospace,monospace;color:#072E43;background:#F4EBDB;border-radius:10px;padding:7px 9px;word-break:break-all;margin-top:3px}
+.facx .fbt{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}.facx .fbt .chip{cursor:pointer}
+.masop{margin-top:14px;padding:14px 16px;border-radius:20px;border:1px dashed #D9C29B;cursor:pointer;text-align:center}.masop span{display:block;font:700 14px 'DM Sans';color:#072E43}.masop em{display:block;font:500 11.5px 'DM Sans';font-style:normal;color:#6A7C86;margin-top:3px}
+.xrow{display:flex;gap:10px;align-items:flex-start;padding:8px 0;font:600 13px/1.35 'DM Sans';color:#072E43}.xrow input{width:18px;height:18px;margin-top:1px;accent-color:#DC795A}
 
 /* registro */
 #s-registro .brandp{display:inline-flex;align-items:center;padding:9px 14px;border-radius:18px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);backdrop-filter:blur(14px)}
@@ -3877,6 +3898,8 @@ var M77LOGO = {
   window.addEventListener('offline', function () { liveBar('off'); });
   setInterval(liveCheck, 5000);
   setTimeout(liveCheck, 300);
+  /* app simple: lo que un socio prende en Ajustes › Más opciones (sin dato del servidor = todo prendido) */
+  function X(k) { return !S.cfg || !S.cfg.extras || !!S.cfg.extras[k]; }
   function go(r) { if (location.hash !== '#' + r) location.hash = r; else show(r); }
   function show(r) {
     ;
@@ -3958,8 +3981,9 @@ var M77LOGO = {
     homeLinks(s); askPrivacy();
     pz.innerHTML = P.map(function (p) { return '<div class="pzr" data-act="prize-show" data-code="' + esc(p.code) + '" role="button" tabindex="0"><div class="pzi">' + line(P_GIFT, '#fff', 20, 2.2) + '</div><div class="t"><b>' + esc(p.dish) + '</b><span>Premio listo · muestra el código al mesero' + (p.exp ? ' · vale hasta el ' + fdate(p.exp) : '') + '</span></div><em>Ver código</em></div>'; }).join('');
     // ladder
-    var steps = $$('.lad .stp', s);
+    var steps = $$('.lad .stp');
     setTimeout(function () { renderNextPrize(s); }, 0);
+    simpleHome(s);
     LEVELS.forEach(function (lv, k) {
       var st = steps[k]; if (!st) return;
       var done = k < S.lvl, now = k === S.lvl;
@@ -3973,10 +3997,25 @@ var M77LOGO = {
     });
   }
 
+  // Inicio simple: sin «Para ti» (álbum y foto del mes apagados); la ruta de premios vive en la pestaña Sellos
+  function simpleHome(s) {
+    var duo = $('.duo', s), sh = duo && duo.previousElementSibling, alb = X('album'), fm = X('fotoMes');
+    if (duo) {
+      duo.hidden = !alb && !fm; if (sh && sh.classList.contains('sh2')) sh.hidden = duo.hidden;
+      var tl = $$('.ft', duo); if (tl[0]) tl[0].hidden = !alb; if (tl[1]) tl[1].hidden = !fm;
+    }
+    var lad = $('#s-inicio .lad'), col = sec('coleccion'), card = col && $('.cardx', col);
+    if (lad && card && !alb) {
+      var hd = lad.previousElementSibling; if (hd && hd.classList.contains('sh2')) hd.hidden = true;
+      var box = $('.ladbox', col);
+      if (!box) { card.insertAdjacentHTML('afterend', '<div class="ladbox"><div class="lbh"><b>Tu ruta de premios</b><u data-act="rules" role="button" tabindex="0">Reglas</u></div></div>'); box = $('.ladbox', col); }
+      box.appendChild(lad);
+    }
+  }
   function renderNextPrize(s) {
-    var L = cur(), steps = $$('.lad .stp', s), rb = $('.lad .rb3', s);
+    var L = cur(), steps = $$('.lad .stp'), rb = $('.lad .rb3');
     if (!steps.length) return;
-    if (!rb) { steps[steps.length - 1].insertAdjacentHTML('afterend', '<div class="rb3" role="button" tabindex="0"></div>'); rb = $('.lad .rb3', s); }
+    if (!rb) { steps[steps.length - 1].insertAdjacentHTML('afterend', '<div class="rb3" role="button" tabindex="0"></div>'); rb = $('.lad .rb3'); }
     var d0 = cover(L.n), left = Math.max(0, L.need - S.stamps), ok = ready();
     rb.setAttribute('data-act', 'prizes'); rb.setAttribute('data-l', L.n);
     rb.innerHTML = '<div class="t"><small>TU PRÓXIMO PREMIO · NIVEL ' + L.n + '</small><b>' + esc(L.prize) + '</b><span>' + (ok ? '¡Ya puedes canjearlo!' : 'Te faltan ' + left + ' sello' + (left > 1 ? 's' : '') + ' para ' + L.name) + '</span>' +
@@ -4192,6 +4231,8 @@ var M77LOGO = {
       else h += '<div class="slot e"><i>?</i></div>';
     }
     $('.slots', s).innerHTML = h;
+    var abx = $('.alb', s), nt = $('.cardx .note2', s); if (abx) abx.hidden = !X('album'); if (nt) nt.hidden = !X('album');
+    if (!X('album')) { $('.top .chip', s).textContent = S.stamps + (S.stamps === 1 ? ' sello' : ' sellos'); if (!$('.ladbox', s)) simpleHome(sec('inicio')); return; }
     $('.alb .bar i', s).style.width = Math.min(100, Math.round(S.album.filter(function (k) { return POOL.indexOf(k) >= 0; }).length / Math.max(1, NST) * 100)) + '%';
     $$('.af div', s).forEach(function (x, j) { x.classList.toggle('on', ['all', 'have', 'miss'][j] === f); });
     var g = '', ids = [];
@@ -4213,10 +4254,35 @@ var M77LOGO = {
     if (!gr.onscroll) gr.onscroll = function () { albPage(s); };
     albPage(s);
   }
+  /* ---------- Fotos (app simple): publica tu foto etiquetando al Muelle → fichas + foto de regalo con IA ---------- */
+  function renderFotoSimple(s) {
+    $$('.seg,.lead,.grid,.fbox,.fab,.ask,.note', s).forEach(function (x) { x.hidden = true; });
+    var ch = $('.top .chip', s); if (ch) ch.hidden = true;
+    var box = $('.fsim', s);
+    if (!box) { var tp = $('.top', s) || $('.wrap', s); tp.insertAdjacentHTML('afterend', '<div class="fsim"></div>'); box = $('.fsim', s); }
+    var e = S.cfg.earn.filter(function (x) { return x.id === 'foto'; })[0];
+    if (!e) { box.innerHTML = '<div class="c fs0"><p class="t">Muy pronto podrás ganar fichas publicando tu foto en el Muelle.</p></div>'; return; }
+    var st = earnState(e), ia = !!(S.img && S.img.on), used = S.img && S.img.used, ig = esc(S.cfg.ig);
+    function paso(n, on, ok, t, sub, extra) { return '<div class="fp' + (on ? ' on' : '') + (ok ? ' ok' : '') + '"><div class="nn">' + (ok ? line(P_CHECK, '#fff', 14, 3) : n) + '</div><div class="tx"><b>' + t + '</b><span>' + sub + '</span>' + (extra || '') + '</div></div>'; }
+    var h = '<div class="c fhero"><small>TU FOTO EN EL MUELLE</small><b>Publícala y te regalamos</b><div class="fgift"><span>' + line(P_PLUS, '#FFD9C4', 14, 3) + e.f + ' fichas</span><span>' + line(P_SPARK, '#FFD9C4', 14, 2.2) + 'Tu foto con IA</span></div><em>1 vez por semana</em></div>';
+    h += '<div class="c fsteps">' +
+      paso(1, !st, st === 'wait' || st === 'done', 'Tómate una foto en el Muelle', 'Tú solo, con tus amigos o con tu plato.') +
+      paso(2, !st, st === 'wait' || st === 'done', 'Publícala etiquetando a ' + ig, 'En Instagram o Facebook, en tu historia o en tu perfil.', st ? '' : '<a class="flink" href="' + esc(igUrl()) + '" target="_blank" rel="noopener">Abrir ' + ig + ' en Instagram</a>') +
+      paso(3, !st || st === 'wait', st === 'done', st === 'wait' ? 'Estamos revisando tu publicación' : st === 'done' ? 'El Muelle confirmó tu publicación' : 'Toca «Ya la publiqué»', st === 'wait' ? 'Te avisamos apenas la veamos. No tienes que hacer nada más.' : st === 'done' ? 'La próxima semana puedes volver a ganar.' : 'Escribes tu usuario una sola vez y el Muelle revisa tu etiqueta.') +
+      '</div>';
+    if (!st) h += '<div class="btn" data-act="earn" data-id="foto" data-aqui="1" role="button" tabindex="0">Ya la publiqué</div>';
+    if (st === 'done') {
+      h += '<div class="c fdone"><b>¡Ganaste ' + e.f + ' fichas esta semana!</b>' +
+        (!ia ? '<span>Tu foto de regalo con IA se activa muy pronto.</span>' : used ? '<span>Ya creaste tu foto de regalo de esta semana.</span><div class="btn ghost" data-act="img-open" role="button" tabindex="0">Ver mi foto de regalo</div>' :
+          '<span>Ahora elige una foto tuya y te la convertimos en una imagen de playa con IA.</span><div class="btn" data-act="img-open" role="button" tabindex="0">' + line(P_SPARK, '#fff', 16, 2.2) + ' Crear mi foto de regalo</div>') + '</div>';
+    }
+    box.innerHTML = h;
+  }
   /* ---------- Fotos del mes ---------- */
   var HEART = '', FOTO = '';
   function renderFotos(fresh) {
     var s = sec('fotos');
+    if (!X('fotoMes')) return renderFotoSimple(s);
     if (!HEART) { var hv = $('.votes svg', s); HEART = hv ? hv.outerHTML : '♥'; }
     var box = $('.fbox', s);
     if (!box) { $$('.lead,.grid', s).forEach(function (x) { x.remove(); }); $('.seg', s).insertAdjacentHTML('afterend', '<div class="fbox"></div>'); box = $('.fbox', s); }
@@ -4397,7 +4463,15 @@ var M77LOGO = {
       LOC.t = r.t; BIO.open.c = true; save(); closeOv(); go('inicio'); toast('¡Hola de nuevo, ' + esc(primer(r.me.user.name)) + '!');
     });
   }
-  function renderInv() { $('#s-invitar .code b').textContent = code(); }
+  function renderInv() {
+    var s = sec('invitar'); $('.code b', s).textContent = code();
+    var lst = $('.lst', s); if (!lst) return;
+    var I = S.invited || [];
+    lst.innerHTML = '<div class="h2" style="font-size:18px">Tus invitados</div>' + (I.length ? I.map(function (x) {
+      return '<div class="row"><div class="av" style="background:' + (x.done ? '#DC795A' : '#0F4562') + '">' + esc(String(x.name || '?').charAt(0).toUpperCase()) + '</div><div>' + esc(x.name) + '<em>' + (x.done ? 'Vino al Muelle' : 'Se registró el ' + esc(x.date) + ' · falta su primera visita') + '</em></div>' +
+        (x.done ? '<span class="chip" style="color:#3E8E6E">' + line(P_CHECK, '#3E8E6E', 12, 3) + ' +' + (S.cfg.inviteF || 2) + ' fichas</span>' : '<span class="chip" style="color:#B4553A">Pendiente</span>') + '</div>';
+    }).join('') : '<p class="note2" style="margin-top:8px;font:500 13px/1.45 DM Sans;color:#6A7C86">Todavía no tienes invitados. Comparte tu código: cuando tu amigo se registra y viene por primera vez, los dos ganan fichas.</p>');
+  }
   function waLink(text) { return 'https://wa.me/?text=' + encodeURIComponent(text); }
   function inviteText() { return 'Te invito al club de clientes del Muelle 77. Regístrate con mi código ' + code() + ' y los dos ganamos fichas para jugar en el Muelle.'; }
 
@@ -4411,6 +4485,56 @@ var M77LOGO = {
   function now() { var d = new Date(); return ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2); }
   
   /* ---------- pestañas del panel: cada una muestra solo lo suyo (administrador: 5, meseros: 3) ---------- */
+  var TAB_IC = {
+    hoy: '<path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/>',
+    caja: '<rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h4"/>',
+    clientes: '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14a6 6 0 0 1 4 6"/>',
+    premios: '<rect x="3" y="8" width="18" height="13" rx="2"/><path d="M12 8v13M3 12h18"/><path d="M12 8c-1-3-4-5-5.5-3.5S8.5 8 12 8c3.5 0 5-2 3.5-3.5S13 5 12 8z"/>',
+    ajustes: '<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/>',
+    juegos: '<rect x="4" y="4" width="16" height="16" rx="3"/><circle cx="9" cy="9" r="1.3"/><circle cx="15" cy="15" r="1.3"/><circle cx="15" cy="9" r="1.3"/><circle cx="9" cy="15" r="1.3"/>'
+  };
+  // app simple: meseros 2 pestañas (Caja, Juegos); administrador 4 (Hoy, Caja, Clientes, Ajustes)
+  var TABS = [['hoy', 'Hoy'], ['caja', 'Caja'], ['clientes', 'Clientes'], ['ajustes', 'Ajustes']];
+  // en Ajustes, lo que casi no se toca queda dentro de «Más opciones»
+  
+  function tabDe(x, secs) {
+    var c = x.classList, P = APP === 'personal';
+    if (c.contains('hd') || c.contains('pinst')) return '';
+    if (c.contains('whob')) return P ? 'caja' : 'hoy';
+    if (c.contains('sell') || c.contains('gcards') || c.contains('facsim')) return 'caja';
+    if (c.contains('sala') || c.contains('wins')) return P ? 'juegos' : 'caja';
+    if (P) return 'nada';
+    if (c.contains('today') || c.contains('kp') || c.contains('claims') || c.contains('proofs') || x === secs[0]) return 'hoy';
+    if (c.contains('clis') || c.contains('concurso') || c.contains('advids')) return 'clientes';
+    return 'ajustes';
+  }
+  function panelTabs(s, secs) {
+    var cur = LOC.ptab && TABS.some(function (t) { return t[0] === LOC.ptab; }) ? LOC.ptab : TABS[0][0];
+    var bar = $('.adtabs');
+    if (bar && bar.getAttribute('data-app') !== APP) {
+      bar.setAttribute('data-app', APP);
+      bar.innerHTML = TABS.map(function (t) { return '<div data-tab="' + t[0] + '" role="button" tabindex="0">' + line(TAB_IC[t[0]], 'currentColor', 22, 1.9) + t[1] + '</div>'; }).join('');
+    }
+    if (bar) $$('div', bar).forEach(function (d) { d.classList.toggle('on', d.getAttribute('data-tab') === cur); });
+    var wrap = $('.wrap', s), n = {};
+    var mas = $('.masop', s);
+    ;
+    if (mas) mas.innerHTML = '<span>' + (LOC.masOp ? 'Ocultar más opciones' : 'Más opciones') + '</span><em>Copias, costos, control de premios, registro de cambios' + (X('album') ? ', sellos del álbum' : '') + '</em>';
+    $$('.wrap > *', s).forEach(function (x) {
+      var k = tabDe(x, secs), fuera = !!k && k !== cur;
+      
+      x.classList.toggle('tabout', fuera); if (k && !x.hidden) n[k] = 1;
+    });
+    var hint = $('.tabvacio', s);
+    if (!n[cur]) { if (!hint) wrap.insertAdjacentHTML('beforeend', '<p class="tabvacio">Aquí no hay nada para ti todavía.</p>'); }
+    else if (hint) hint.remove();
+  }
+  function goTab(k, then) {
+    LOC.ptab = k; save(); panelTabs(sec('panel'), $$('.sec:not(.dishes):not(.proofs):not(.concurso):not(.sala):not(.wins):not(.ctrl):not(.advids):not(.gcards):not(.stadm):not(.xadm):not(.clis)', sec('panel')));
+    window.scrollTo({ top: 0 }); if (then) setTimeout(then, 60);
+  }
+  /* ---------- facturación: simulador (Caja) y conexión con el programa de facturación (Ajustes) ---------- */
+  var FAC = { list: null, llave: '', url: '', ver: false, res: '' };
 
   // acceso del personal: solo lo ven y lo cambian los socios
   
@@ -4422,7 +4546,7 @@ var M77LOGO = {
   var P_CAM = '<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".8" fill="#fff"/>';
 
   var P_PLAY = '<path d="M7 4.5v15l12-7.5z"/>';
-  var EICON = { story: P_CAM, reel: '<rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9.5v5l4.5-2.5z"/>', wa: '<path d="M4 20l1.4-4A8 8 0 1 1 8 18.6z"/>', follow: '<circle cx="9" cy="8" r="3.5"/><path d="M3 20c.5-3.5 3-5.5 6-5.5s5.5 2 6 5.5M18 8v6M15 11h6"/>', invite: '<path d="M4 12h12M12 6l6 6-6 6"/>' };
+  var EICON = { story: P_CAM, foto: P_CAM, reel: '<rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9.5v5l4.5-2.5z"/>', wa: '<path d="M4 20l1.4-4A8 8 0 1 1 8 18.6z"/>', follow: '<circle cx="9" cy="8" r="3.5"/><path d="M3 20c.5-3.5 3-5.5 6-5.5s5.5 2 6 5.5M18 8v6M15 11h6"/>', invite: '<path d="M4 12h12M12 6l6 6-6 6"/>' };
   var DAYN = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'];
   var MES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
 
@@ -4466,9 +4590,10 @@ var M77LOGO = {
     if (!box) { $('.tide', s).insertAdjacentHTML('afterend', '<div class="sh2 fh"><h3>Fichas 77</h3></div><div class="fin"></div>'); box = $('.fin', s); }
     var n = S.fichas || 0, ts = turnState();
     var h = '<div class="ftop"><div class="t"><small>1 FICHA = 1 OPORTUNIDAD DE JUEGO</small><b>Juegos en el Muelle</b><span>' + (n ? nextExp() : 'Gánalas gratis compartiendo en tus redes.') + (giftedIn() ? ' ' + giftedIn() + ' te las regalaron.' : '') + '</span></div><div class="fc"><b>' + n + '</b><i>FICHAS</i></div></div>';
-    var SH = { story: 'Historia', reel: 'Reel/TikTok', follow: 'Síguenos', invite: 'Amigo' };
-    h += imgCard();
-    h += '<div class="earn2">' + S.cfg.earn.filter(function (e) { return e.kind !== 'img' && !(e.per === 'once' && earnState(e) === 'done'); }).map(function (e) {
+    var SH = { story: 'Historia', reel: 'Reel/TikTok', follow: 'Síguenos', invite: 'Amigo', foto: 'Tu foto' };
+    if (X('historias')) h += imgCard();
+    var ORD = { foto: 0, invite: 1, follow: 2 };
+    h += '<div class="earn2">' + S.cfg.earn.slice().sort(function (a, b) { return (a.id in ORD ? ORD[a.id] : 9) - (b.id in ORD ? ORD[b.id] : 9); }).filter(function (e) { return e.kind !== 'img' && !(e.per === 'once' && earnState(e) === 'done'); }).map(function (e) {
       var st = earnState(e);
       return '<div class="e2' + (st ? ' ' + st : '') + '" data-act="earn" data-id="' + e.id + '" role="button" tabindex="0" title="' + esc(e.name) + '"><div class="ei">' + line(st === 'done' ? P_CHECK : EICON[e.id] || P_PLUS, '#fff', 16, 2.1) + '</div><b>' + (st === 'done' ? 'Listo' : st === 'wait' ? 'Revisando' : '+' + e.f) + '</b><em>' + esc(SH[e.id] || e.name.split(' ')[0]) + '</em><i>' + perTxt(e) + '</i></div>';
     }).join('') + '</div>';
@@ -4481,7 +4606,7 @@ var M77LOGO = {
     h += '<div class="salast' + (op ? ' on' : '') + '"><i></i>' + (op ? 'Sala de Juegos abierta ahora' : S.cfg.playMode === 'off' ? 'Sala de Juegos cerrada por ahora' : 'Sala de Juegos cerrada · abre ' + playTxt().toLowerCase()) + '</div>';
     var mv = S.myVid;
     if (mv && !ts) h += '<div class="myv" data-act="my-vid" role="button" tabindex="0">' + line(P_SNAP, '#DC795A', 20, 2.2) + '<span>Tu video del turno está listo<em>' + (earnState({ id: 'reel', per: 'week' }) === 'done' ? 'Ya ganaste tus fichas de reel esta semana' : 'Publícalo etiquetando ' + esc(S.cfg.ig) + ' y gana +' + earnName('reel').f + ' fichas') + '</em></span></div>';
-    var gl = n && !ts && S.cfg.giftOn ? ' · <u data-act="gift" role="button" tabindex="0" style="cursor:pointer;color:#F2A27E">Regalar fichas</u>' : '';
+    var gl = n && !ts && S.cfg.giftOn && X('fichasRegalo') ? ' · <u data-act="gift" role="button" tabindex="0" style="cursor:pointer;color:#F2A27E">Regalar fichas</u>' : '';
     h += '<p class="hr">' + (ts ? 'Lo que ganes te lo dan en el momento. ' : fc ? 'El código vale solo hoy. ' : '') + '<u data-act="games" role="button" tabindex="0" style="cursor:pointer;color:#F2A27E">Juegos y premios</u>' + gl + '</p>';
     box.innerHTML = h;
   }
@@ -4527,8 +4652,9 @@ var M77LOGO = {
   // earn without screenshots: the client gives their @usuario once (the app remembers it) and taps one button;
   // a socio checks the tag to @muelle77 on Instagram/TikTok. «Síguenos» is marked by the waiter at the local.
   function igUrl() { return 'https://www.instagram.com/' + String(S.cfg.ig || '@muelle77').replace(/^@/, '') + '/'; }
-  function openEarn(id) {
+  function openEarn(id, aqui) {
     var e = S.cfg.earn.filter(function (x) { return x.id === id; })[0]; if (!e) return;
+    if (id === 'foto' && !X('fotoMes') && !aqui) return go('fotos');
     var st = earnState(e), kind = e.kind || (e.proof ? 'ig' : 'auto');
     if (st === 'wait') return toast('Ya la estamos revisando. Te sumamos las fichas apenas la aprueben.');
     if (st === 'done') return toast(e.per === 'day' ? 'Ya ganaste esta hoy. Vuelve mañana.' : e.per === 'week' ? 'Ya ganaste esta semana. Vuelve la próxima.' : 'Ya ganaste estas fichas.');
@@ -4537,27 +4663,28 @@ var M77LOGO = {
     if (kind === 'auto') return sheet('ov-qr', '<h2>' + esc(e.name) + '</h2><p class="t">' + esc(e.how) + ' <b>' + perLong(e) + '</b></p><div class="btn" data-go="invitar" role="button" tabindex="0">Invitar amigos</div><div class="btn ghost" data-act="close" role="button" tabindex="0">Cerrar</div>');
     if (kind === 'staff') return sheet('ov-qr', '<h2>' + esc(e.name) + '</h2><p class="t">' + esc(e.how) + tag + '</p>' +
       '<a class="btn" href="' + esc(igUrl()) + '" target="_blank" rel="noopener" style="display:flex;text-decoration:none">Abrir ' + esc(S.cfg.ig) + ' en Instagram</a><div class="btn ghost" data-act="close" role="button" tabindex="0">Listo</div>');
-    var me = (S.user && S.user.ig) || '', reel = e.id === 'reel';
+    var me = (S.user && S.user.ig) || '', reel = e.id === 'reel', fo = e.id === 'foto';
     sheet('ov-qr', '<div class="cfg"><h2>' + esc(e.name) + '</h2><p class="t">' + esc(e.how) + tag + '</p>' +
-      '<h3>TU USUARIO DE ' + (reel ? 'INSTAGRAM O TIKTOK' : 'INSTAGRAM') + '</h3><input class="field" id="pf-user" autocapitalize="none" autocomplete="off" spellcheck="false" maxlength="40" placeholder="@tu.usuario" value="' + (me ? '@' + esc(me) : '') + '">' +
+      '<h3>TU USUARIO DE ' + (reel ? 'INSTAGRAM O TIKTOK' : fo ? 'INSTAGRAM O FACEBOOK' : 'INSTAGRAM') + '</h3><input class="field" id="pf-user" autocapitalize="none" autocomplete="off" spellcheck="false" maxlength="40" placeholder="@tu.usuario" value="' + (me ? '@' + esc(me) : '') + '">' +
       (reel ? '<h3>LINK DE TU PUBLICACIÓN (OPCIONAL)</h3><input class="field" id="pf-link" inputmode="url" autocapitalize="none" autocomplete="off" spellcheck="false" placeholder="Compartir → Copiar enlace">' : '') +
       '<p class="hint">' + (me ? 'Tu usuario ya quedó guardado: solo toca el botón. ' : 'Lo escribes una sola vez; la app lo recuerda. ') + 'Si la ' + (reel ? 'publicación' : 'historia') + ' no etiqueta a ' + esc(S.cfg.ig) + ' o la borras antes de que la revisemos, no cuenta.</p>' +
       '<div class="err" id="pf-err" hidden style="margin-top:10px;font:600 12.5px DM Sans;color:#B4553A"></div>' +
-      '<div class="btn" data-act="proof" data-id="' + e.id + '" role="button" tabindex="0">' + (reel ? 'Ya lo publiqué' : 'Ya la subí') + '</div><div class="btn ghost" data-act="close" role="button" tabindex="0">Después</div></div>');
+      '<div class="btn" data-act="proof" data-id="' + e.id + '" role="button" tabindex="0">' + (reel || fo ? 'Ya la publiqué' : 'Ya la subí') + '</div><div class="btn ghost" data-act="close" role="button" tabindex="0">Después</div></div>');
   }
   function sendProof(id) {
     var er = $('#pf-err'), u = (($('#pf-user') || {}).value || '').trim(), lk = (($('#pf-link') || {}).value || '').trim();
     if (!/^@?[A-Za-z0-9._]{1,30}$/.test(u.replace(/^https?:\/\/(www\.)?instagram\.com\//i, '').replace(/\/.*$/, ''))) { er.textContent = 'Escribe tu usuario, por ejemplo @ana.paz'; er.hidden = false; return; }
     callC('capturaEnviar', { accion: id, usuario: u, link: lk }, { err: function (r) { er.textContent = r.error; er.hidden = false; return true; } }).then(function (r) {
       if (!r.ok) return;
-      closeOv(); renderFin(); toast('¡Gracias! Apenas veamos tu etiqueta te sumamos las fichas.');
+      closeOv(); renderFin(); if (id === 'foto' && !X('fotoMes')) renderFotos(false); toast('¡Gracias! Apenas veamos tu etiqueta te sumamos las fichas.');
       if (id === 'imagen') IMGS = [];
     });
   }
   function earnName(id) { var e = S.cfg.earn.filter(function (x) { return x.id === id; })[0]; return e || { name: id, f: 0 }; }
   /* ---------- Crea tu imagen: Gemini convierte la foto en personajes 3D en una playa; la app le pone el logo ---------- */
   var IMG_SRC = '', IMGS = [], IMG_SEL = 0, P_SPARK = '<path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/>';
-  function imgE() { return S.cfg.earn.filter(function (x) { return x.kind === 'img'; })[0]; }
+  function imgE() { return S.cfg.earn.filter(function (x) { return x.kind === 'img'; })[0] || S.cfg.earn.filter(function (x) { return x.id === 'foto'; })[0]; }
+  function imgRegalo() { var e = imgE(); return !!(e && e.id === 'foto'); }
   function imgOn() { return !!(S.img && S.img.on && imgE()); }
   function weekKey() { var d = new Date(); d.setHours(0, 0, 0, 0); d.setDate(d.getDate() - (d.getDay() + 6) % 7); return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(); }
   function imgSaved() {
@@ -4577,9 +4704,10 @@ var M77LOGO = {
       var sv = imgSaved(); if (sv && sv.imgs && sv.imgs.length) { IMGS = sv.imgs; return showImgs(); }
       return sheet('ov-qr', '<h2>Tu imagen de la semana</h2><p class="t">Ya creaste tu imagen esta semana. El lunes puedes crear otra.</p>' + imgProof() + '<div class="btn ghost" data-act="close" role="button" tabindex="0">Cerrar</div>');
     }
-    sheet('ov-qr', '<div class="cfg"><h2>Crea tu imagen</h2><p class="t">Sube una foto tuya o con tus amigos y te convertimos en personajes 3D en una playa. Te damos <b>2 imágenes</b> para que elijas la que más te guste. <b>1 vez por semana.</b></p>' +
+    if (imgRegalo() && earnState(e) !== 'done') return go('fotos');
+    sheet('ov-qr', '<div class="cfg"><h2>' + (imgRegalo() ? 'Tu foto de regalo' : 'Crea tu imagen') + '</h2><p class="t">Sube una foto tuya o con tus amigos y te convertimos en personajes 3D en una playa. Te damos <b>2 imágenes</b> para que elijas la que más te guste. <b>1 vez por semana.</b></p>' +
       '<div class="itips"><div>' + line(P_CHECK, '#3E8E6E', 16, 3) + 'Foto de buena calidad</div><div>' + line(P_CHECK, '#3E8E6E', 16, 3) + 'De 1 a 6 personas</div></div>' +
-      '<p class="hint">Súbela a tu historia etiquetando a ' + esc(S.cfg.ig) + ' y ganas <b>+' + e.f + ' fichas</b>. Tu foto no se guarda: solo se usa para crear tu imagen.</p>' +
+      '<p class="hint">' + (imgRegalo() ? 'Es tu regalo por publicar tu foto en el Muelle.' : 'Súbela a tu historia etiquetando a ' + esc(S.cfg.ig) + ' y ganas <b>+' + e.f + ' fichas</b>.') + ' Tu foto no se guarda: solo se usa para crear tu imagen.</p>' +
       '<div class="btn" data-act="img-pick" role="button" tabindex="0">Elegir foto</div><div class="btn ghost" data-act="close" role="button" tabindex="0">Cancelar</div></div>');
   }
   function imgPick() {
@@ -4671,6 +4799,7 @@ var M77LOGO = {
     });
   }
   function imgProof() {
+    if (imgRegalo()) return '';
     var e = imgE(), st = earnState(e); if (!e || st === 'done' || st === 'wait') return st === 'wait' ? '<p class="hint" style="text-align:center">Estamos revisando tu historia. Te sumamos las fichas apenas la veamos.</p>' : '';
     var me = (S.user && S.user.ig) || '';
     return '<div class="iproof"><p class="t">Cuando la subas etiquetando a <b>' + esc(S.cfg.ig) + '</b>, escribe tu usuario y toca «Ya la subí». Ganas <b>+' + e.f + ' fichas</b>.</p>' +
@@ -4985,7 +5114,7 @@ var M77LOGO = {
     if (act === 'prizes') return openPrizes(+t.getAttribute('data-l'));
     if (act === 'prize-show') { var pc = t.getAttribute('data-code'); return showPrize((S.prizes || []).filter(function (x) { return x.code === pc; })[0] || { code: pc, dish: '' }); }
     if (act === 'pick') { var pid = +t.getAttribute('data-id'); closeOv(); return redeem(S.cfg.dishes.filter(function (x) { return x.id === pid; })[0]); }
-    if (act === 'earn') return openEarn(t.getAttribute('data-id'));
+    if (act === 'earn') return openEarn(t.getAttribute('data-id'), t.hasAttribute('data-aqui'));
     if (act === 'proof') return sendProof(t.getAttribute('data-id'));
 
     if (act === 'img-open') return openImg();
@@ -5005,6 +5134,17 @@ var M77LOGO = {
     if (act === 'games') return openGames();
 
     if (act === 'live-now') { liveBar(''); if (document.activeElement) document.activeElement.blur(); closeOv(); return refresh(); }
+
+    if (act === 'mas-op') { LOC.masOp = !LOC.masOp; save(); return goTab('ajustes'); }
+    if (act === 'fac-amt') { var fa = $('#fs-amt'); if (fa) fa.value = t.getAttribute('data-v'); return; }
+
+    if (act === 'fac-off') { (t.getAttribute('data-sure')); t.setAttribute('data-sure', '1'); t.textContent = '¿Seguro? Toca otra vez'; return; }
+    if (act === 'fac-ver') { FAC.ver = !FAC.ver;  }
+    if (act === 'fac-copy') {
+      var ftx = 'Conexión Muelle 77 (sellos automáticos)\nDirección: ' + (FAC.url || (window.M77_CONFIG && M77_CONFIG.url) || '') + '\nLlave: ' + FAC.llave + '\nCada factura: POST con texto JSON {"accion":"factura","d":{"llave":"<llave>","numero":"001-001-000000123","monto":25.50,"celular":"0991234567","cedula":"1712345678"}}\nCelular o cédula: al menos uno. La respuesta trae ok, estado (SELLADA, SIN_CLIENTE, NO_SUMA) y sellos.';
+      try { navigator.clipboard.writeText(ftx).then(function () { toast('Datos copiados. Pégalos en un mensaje para quien instala el programa.'); }, function () { toast('No se pudo copiar.'); }); } catch (e) { toast('No se pudo copiar.'); }
+      return;
+    }
 
     if (act === 'game-add') {  GED.push({ id: 0, name: '', how: '', prize: '', prizeMinor: '', adult: false, on: true });  var gl = $('#c-gn' + (GED.length - 1)); if (gl) gl.focus(); return; }
     if (act === 'game-del') {  var gi = +t.getAttribute('data-i'), gn = GED[gi].name || 'este juego'; GED.splice(gi, 1);  return toast('Quitaste ' + gn + '. Toca «Guardar» para confirmar.'); }
