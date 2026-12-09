@@ -5407,7 +5407,7 @@ var M77LOGO = {
       return '<div class="e2' + (st ? ' ' + st : '') + '" data-act="earn" data-id="' + e.id + '" role="button" tabindex="0" title="' + esc(e.name) + '"><div class="ei">' + line(st === 'done' ? P_CHECK : EICON[e.id] || P_PLUS, '#fff', 16, 2.1) + '</div><b>' + (st === 'done' ? 'Listo' : st === 'wait' ? 'Revisando' : '+' + e.f) + '</b><em>' + esc(SH[e.id] || e.name.split(' ')[0]) + '</em><i>' + perTxt(e) + '</i></div>';
     }).join('') + '</div>';
     var fc = S.fcode ? S.fcode.code : '';
-    if (fc && !ts) h += '<div class="fcode" data-act="play" role="button" tabindex="0"><small>TU CÓDIGO PARA JUGAR</small><b>' + fc + '</b><span>Dáselo al cajero. Cuando lo registre, sale como canjeado y te da tu turno.</span></div>';
+    if (fc && !ts) h += '<div class="fcode" data-act="play" role="button" tabindex="0"><small>TU CÓDIGO PARA JUGAR</small><b>' + fc + '</b><span>Dáselo al cajero. Cuando lo registre, sale como canjeado y te da tu turno. Tus fichas no se gastan hasta entonces.</span></div><p class="hr" style="margin-top:8px"><u data-act="fcode-off" role="button" tabindex="0" style="cursor:pointer;color:#F2A27E">No usarlas ahora</u></p>';
     else if (ts && paused()) h += '<div class="fcode"><small>CÓDIGO CANJEADO · ' + S.turn.n + ' OPORTUNIDADES</small><b style="font-size:20px;letter-spacing:0">Turno en pausa</b><span>La Sala de Juegos se cerró por ahora. Tu turno se reanuda apenas el local la abra. No pierdes tus oportunidades.</span></div>';
     else if (ts) h += '<div class="fcode"><small>CÓDIGO CANJEADO · ' + S.turn.n + ' OPORTUNIDADES</small><b style="font-size:22px;letter-spacing:0">' + (ts === 'ready' ? '¡Es tu turno!' : 'Tu turno: ' + S.turn.at) + '</b><span>' + (ts === 'ready' ? 'Acércate a la zona de juegos. El personal te entrega los dardos, tapitas o aros.' : 'Te esperamos a esa hora en la zona de juegos.') + '</span></div>';
     else h += '<div class="cj' + (n && S.cfg.playMode !== 'off' ? '' : ' dis') + '" data-act="play" role="button" tabindex="0">' + line(P_PLAY, '#DC795A', 16, 2.4) + (n ? 'Usar mis ' + n + ' fichas' : 'Gana fichas para jugar') + '</div>';
@@ -5682,10 +5682,11 @@ var M77LOGO = {
       renderFin();
       sheet('ov-qr', '<h2>Tu código para jugar</h2><p class="t">Muéstralo o díctalo en caja. El cajero lo registra y te da tu turno: ahora mismo si no hay mucha gente, o a una hora.</p>' +
         '<div class="bigcode">' + esc(S.fcode.code) + '</div><p class="t" style="text-align:center">' + S.fichas + ' fichas · vale solo hoy</p>' +
+        '<p class="t" style="text-align:center;font-size:12.5px"><b style="color:#072E43">Tus fichas no se gastan</b> hasta que el cajero registre el código. Si no lo usas, vence a medianoche y conservas tus fichas.</p>' +
         (S.adult ? '<label class="ck"><input type="checkbox" id="ads-ok"' + (S.fcode.ads ? ' checked' : '') + '><span>Acepto que Muelle 77 use el video de mi turno en sus redes y publicidad.</span></label>' :
           '<p class="t" style="font-size:12px">Tu turno se graba solo para control del local. Por ser menor de edad no se usa en publicidad.</p>') +
         '<p class="t" style="font-size:12px">Todos los turnos se graban para comprobar los premios. Al terminar te pasamos tu video.</p>' +
-        '<div class="btn ghost" data-act="close" role="button" tabindex="0">Listo</div>');
+        '<div class="btn ghost" data-act="close" role="button" tabindex="0">Listo</div><div class="btn ghost" data-act="fcode-off" role="button" tabindex="0" style="color:#B4553A">No usarlas ahora</div>');
       var ck = $('#ads-ok'); if (ck) ck.addEventListener('change', function () { var v = ck.checked; callC('fichasCodigo', { ads: v }).then(function (x) { if (!x.ok) ck.checked = !v; }); });
     });
   }
@@ -6033,6 +6034,7 @@ var M77LOGO = {
     if (act === 'staff-pin-go') { var spe = $('#sp-err');  }
     if (act === 'vote') return vote(t.getAttribute('data-id'));
     if (act === 'bio-on') return bioOn(t.getAttribute('data-k'));
+    if (act === 'fcode-off') return callC('fichasCodigo', { cancelar: true }).then(function (r) { if (!r.ok) return; S.fcode = null; closeOv(); renderFin(); toast('Listo. Conservas tus ' + (S.fichas || 0) + ' fichas para otro día.'); });
     if (act === 'sbio-on') return bioEnroll('s').then(function () {  toast('Listo. El panel se abre con tu huella.'); }, function () { toast('No se activó. Intenta otra vez.'); });
     if (act === 'sbio-off') { bioOff('s');  return toast('Listo. El panel ya no se abre con huella.'); }
     if (act === 'bio-ask') return offerBio('c');
