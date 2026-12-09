@@ -4035,7 +4035,6 @@ var M77LOGO = {
     return [
       { id: 'story', name: 'Historia etiquetando a @muelle.77', f: 2, per: 'day', kind: 'ig', how: 'Sube una historia en Instagram desde el Muelle etiquetando a @muelle.77. Escribe tu usuario y toca «Ya la subí»: el Muelle ve tu mención en Instagram y te suma las fichas.' },
       { id: 'reel', name: 'Reel o TikTok grabado en el Muelle', f: 5, per: 'week', kind: 'ig', how: 'Publica un reel o TikTok grabado en el local etiquetando a @muelle.77 y toca «Ya lo publiqué». El Muelle ve tu etiqueta y te suma las fichas.' },
-      { id: 'follow', name: 'Síguenos en Instagram y TikTok', f: 5, per: 'once', kind: 'staff', how: 'Sigue a @muelle.77 en Instagram y TikTok y muéstraselo al mesero en el local. Él te suma las fichas en el momento.' },
       { id: 'invite', name: 'Amigo que viene con tu código', f: 2, per: 'each', kind: 'auto', how: 'Cuando un amigo se registra con tu código y hace su primera compra, los dos ganan fichas.' }
     ];
   }
@@ -5043,11 +5042,11 @@ var M77LOGO = {
   function fotoAuto(e, st, paso, ia, used) {
     var I = S.ig || {}, ig = '@' + esc(S.cfg.igUser || String(S.cfg.ig || 'muelle.77').replace(/^@/, ''));
     var h = '<div class="c fsteps">' +
-      paso(1, !I.ok, I.ok, I.ok ? 'Ya recibimos tu código: @' + esc(I.user) : 'Envíanos tu código (solo la primera vez)', I.ok ? 'Desde ahora vemos solos cuando nos etiquetas.' :
-        I.cod ? 'Cópialo y mándalo por mensaje directo a ' + ig + '. Así sabremos que esa cuenta de Instagram es tuya:' : 'Te damos un código y nos lo mandas por mensaje directo a ' + ig + '. Solo la primera vez.',
+      paso(1, !I.ok, I.ok, I.ok ? 'Ya recibimos tu código: @' + esc(I.user) : 'Síguenos y envíanos tu código (solo la primera vez)', I.ok ? 'Desde ahora vemos solos cuando nos etiquetas. Recuerda seguirnos en ' + ig + ': solo damos fichas a quienes nos siguen.' :
+        I.cod ? 'Síguenos en ' + ig + ' y mándanos este código por mensaje directo. Así sabremos que esa cuenta de Instagram es tuya:' : 'Síguenos en ' + ig + ' y mándanos por mensaje directo el código que te damos. Solo la primera vez.',
         I.ok ? '' : I.cod ? '<div class="igcod"><b>' + esc(I.cod) + '</b><span data-act="ig-copy" role="button" tabindex="0">Copiar</span></div><span class="flink" data-act="ig-dm" role="button" tabindex="0">Abrir mensaje a ' + ig + ' en Instagram</span>' :
           '<div class="btn" data-act="ig-cod" role="button" tabindex="0" style="margin-top:8px">Obtener mi código</div>') +
-      paso(2, I.ok && !st, st === 'wait' || st === 'done', 'Tómate una foto y publícala etiquetando a ' + ig, 'En tu historia o en una foto de tu perfil. Tu cuenta debe ser pública o seguirnos.', I.ok && !st ? '<span class="flink" data-act="ig-open" role="button" tabindex="0">Copiar ' + ig + ' y abrir Instagram</span>' : '') +
+      paso(2, I.ok && !st, st === 'wait' || st === 'done', 'Tómate una foto y publícala etiquetando a ' + ig, 'En tu historia o en una foto de tu perfil. Solo cuenta si nos sigues en ' + ig + '.', I.ok && !st ? '<span class="flink" data-act="ig-open" role="button" tabindex="0">Copiar ' + ig + ' y abrir Instagram</span>' : '') +
       paso(3, st === 'wait', st === 'done', st === 'wait' ? 'Ya vimos tu publicación' : st === 'done' ? 'El Muelle aprobó tu publicación' : 'Nosotros la vemos solos', st === 'wait' ? 'Un socio la está revisando. Las fichas te llegan apenas la apruebe.' : st === 'done' ? 'La próxima semana puedes volver a ganar.' : 'En unos minutos aparece aquí. Un socio la aprueba y te llegan +' + e.f + ' fichas.') +
       '</div>';
     if (st === 'done') {
