@@ -4238,6 +4238,7 @@ var M77LOGO = {
     LOC.avisoDia = hoy; save(); setTimeout(function () { if (!$('.ov:not([hidden])')) openAviso(); }, 700);
   }
   function render(r) {
+    ;
     if (r === 'inicio') { renderHome(); avisoRacha(); }
     if (r === 'canje') renderCanje();
     if (r === 'coleccion') renderCol();
@@ -5007,13 +5008,25 @@ var M77LOGO = {
     }
     box.innerHTML = h;
   }
+  // abre la app de Instagram (no el navegador): en Android con un intent al paquete de Instagram, en iPhone con su esquema;
+  // si no tiene Instagram instalado, se abre la página web
+  function abrirIg(web, ios) {
+    var ua = navigator.userAgent || '';
+    if (/Android/i.test(ua)) { location.href = 'intent://' + web.replace(/^https:\/\//, '') + '#Intent;scheme=https;package=com.instagram.android;S.browser_fallback_url=' + encodeURIComponent(web) + ';end'; return; }
+    if (/iPhone|iPad|iPod/i.test(ua) && ios) {
+      var t = setTimeout(function () { if (!document.hidden) location.href = web; }, 1600);
+      document.addEventListener('visibilitychange', function f() { if (document.hidden) { clearTimeout(t); document.removeEventListener('visibilitychange', f); } });
+      location.href = ios; return;
+    }
+    window.open(web, '_blank', 'noopener');
+  }
   // Instagram automático: el cliente conecta su cuenta una vez (código por mensaje directo) y la app ve sola su mención
   function fotoAuto(e, st, paso, ia, used) {
     var I = S.ig || {}, ig = '@' + esc(S.cfg.igUser || String(S.cfg.ig || 'muelle.77').replace(/^@/, ''));
     var h = '<div class="c fsteps">' +
-      paso(1, !I.ok, I.ok, I.ok ? 'Instagram conectado: @' + esc(I.user) : 'Conecta tu Instagram (una sola vez)', I.ok ? 'Así vemos solos cuando nos etiquetas.' :
-        I.cod ? 'Envía este código por mensaje directo a ' + ig + ':' : 'Te damos un código y se lo mandas por mensaje directo a ' + ig + '.',
-        I.ok ? '' : I.cod ? '<div class="igcod"><b>' + esc(I.cod) + '</b><span data-act="ig-copy" role="button" tabindex="0">Copiar</span></div><a class="flink" href="https://ig.me/m/' + encodeURIComponent(S.cfg.igUser || 'muelle.77') + '" target="_blank" rel="noopener" data-act="ig-copy">Abrir mensaje a ' + ig + '</a>' :
+      paso(1, !I.ok, I.ok, I.ok ? 'Ya recibimos tu código: @' + esc(I.user) : 'Envíanos tu código (solo la primera vez)', I.ok ? 'Desde ahora vemos solos cuando nos etiquetas.' :
+        I.cod ? 'Cópialo y mándalo por mensaje directo a ' + ig + '. Así sabremos que esa cuenta de Instagram es tuya:' : 'Te damos un código y nos lo mandas por mensaje directo a ' + ig + '. Solo la primera vez.',
+        I.ok ? '' : I.cod ? '<div class="igcod"><b>' + esc(I.cod) + '</b><span data-act="ig-copy" role="button" tabindex="0">Copiar</span></div><span class="flink" data-act="ig-dm" role="button" tabindex="0">Abrir mensaje a ' + ig + ' en Instagram</span>' :
           '<div class="btn" data-act="ig-cod" role="button" tabindex="0" style="margin-top:8px">Obtener mi código</div>') +
       paso(2, I.ok && !st, st === 'wait' || st === 'done', 'Tómate una foto y publícala etiquetando a ' + ig, 'En tu historia o en una foto de tu perfil. Tu cuenta debe ser pública o seguirnos.', I.ok && !st ? '<span class="flink" data-act="ig-open" role="button" tabindex="0">Copiar ' + ig + ' y abrir Instagram</span>' : '') +
       paso(3, st === 'wait', st === 'done', st === 'wait' ? 'Ya vimos tu publicación' : st === 'done' ? 'El Muelle aprobó tu publicación' : 'Nosotros la vemos solos', st === 'wait' ? 'Un socio la está revisando. Las fichas te llegan apenas la apruebe.' : st === 'done' ? 'La próxima semana puedes volver a ganar.' : 'En unos minutos aparece aquí. Un socio la aprueba y te llegan +' + e.f + ' fichas.') +
@@ -5032,7 +5045,9 @@ var M77LOGO = {
   function igCli(act) {
     if (act === 'ig-cod') return callC('igCodigo').then(function (r) { if (r.ok) render('fotos'); });
     if (act === 'ig-copy') return copiar((S.ig || {}).cod || '', 'Código copiado. Pégalo en el mensaje a @' + (S.cfg.igUser || 'muelle.77') + '.');
-    if (act === 'ig-open') { var u = '@' + (S.cfg.igUser || 'muelle.77'); copiar(u, u + ' copiado. Pégalo en tu historia.'); window.open('https://www.instagram.com/', '_blank', 'noopener'); }
+    var cu = S.cfg.igUser || 'muelle.77';
+    if (act === 'ig-dm') { copiar((S.ig || {}).cod || '', 'Código copiado. Pégalo en el mensaje a @' + cu + '.'); return abrirIg('https://ig.me/m/' + encodeURIComponent(cu), 'instagram://user?username=' + encodeURIComponent(cu)); }
+    if (act === 'ig-open') { var u = '@' + cu; copiar(u, u + ' copiado. Pégalo en tu historia.'); abrirIg('https://www.instagram.com/', 'instagram://story-camera'); }
   }
   /* ---------- Fotos del mes ---------- */
   var HEART = '', FOTO = '';
@@ -5940,7 +5955,7 @@ var M77LOGO = {
     if (act === 'img-share') return imgShare();
     
     if (act === 'ig-on' || act === 'ig-now' || act === 'ig-off') return igAdm(act);
-    if (act === 'ig-cod' || act === 'ig-copy' || act === 'ig-open') return igCli(act);
+    if (act === 'ig-cod' || act === 'ig-copy' || act === 'ig-open' || act === 'ig-dm') return igCli(act);
     
     if (act === 'pf-see') return sheet('ov-qr', '<h2>Captura del cliente</h2><img src="' + esc(t.getAttribute('data-img')) + '" alt="" style="width:100%;border-radius:16px;margin-top:10px"><div class="btn ghost" data-act="close" role="button" tabindex="0">Cerrar</div>');
     if (act === 'play') return openPlay();
