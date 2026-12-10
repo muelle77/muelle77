@@ -1332,6 +1332,7 @@ html,body{overscroll-behavior-y:none}
 .fpill .coin::after{inset:4px;border-width:1.5px}
 .fpill b{font:700 17px/1 'Josefin Sans';margin-top:3px}
 .fpill span{font:600 11px 'DM Sans';opacity:.85}
+.fin .earn2{flex-wrap:wrap;row-gap:8px}
 
 </style>
 </head><body>
@@ -4035,7 +4036,9 @@ var M77LOGO = {
     return [
       { id: 'story', name: 'Historia etiquetando a @muelle.77', f: 2, per: 'day', kind: 'ig', how: 'Sube una historia en Instagram desde el Muelle etiquetando a @muelle.77. Escribe tu usuario y toca «Ya la subí»: el Muelle ve tu mención en Instagram y te suma las fichas.' },
       { id: 'reel', name: 'Reel o TikTok grabado en el Muelle', f: 5, per: 'week', kind: 'ig', how: 'Publica un reel o TikTok grabado en el local etiquetando a @muelle.77 y toca «Ya lo publiqué». El Muelle ve tu etiqueta y te suma las fichas.' },
-      { id: 'invite', name: 'Amigo que viene con tu código', f: 2, per: 'each', kind: 'auto', how: 'Cuando un amigo se registra con tu código y hace su primera compra, los dos ganan fichas.' }
+      { id: 'invite', name: 'Amigo que viene con tu código', f: 2, per: 'each', kind: 'auto', how: 'Cuando un amigo se registra con tu código y hace su primera compra, los dos ganan fichas.' },
+      { id: 'visita', name: 'Cada visita con factura', f: 1, per: 'visit', kind: 'auto', how: 'Cada vez que vienes y sumas sellos con tu factura, te llega 1 ficha sola (una por día).' },
+      { id: 'avisos', name: 'Activa los avisos en tu celular', f: 2, per: 'once', kind: 'auto', how: 'Activa los avisos de la app en tu celular y te llegan las fichas al instante.' }
     ];
   }
   var LEVELS;
@@ -4664,7 +4667,7 @@ var M77LOGO = {
     var pn = $('.pushn', s), show = installed() && !S.push && pushOkC() && !(LOC.pushNo && Date.now() - LOC.pushNo < 7 * 864e5) && !!S.stamps;
     if (!pn) { var t = $('.tide', s); if (!t) return; t.insertAdjacentHTML('afterend', '<div class="c pushn"></div>'); pn = $('.pushn', s); }
     pn.hidden = !show;
-    if (show) pn.innerHTML = '<div class="t"><b>Activa los avisos</b><span>Te avisamos antes de que se corte tu racha, cuando tu premio está listo y los días de sellos dobles.</span></div>' +
+    if (show) pn.innerHTML = '<div class="t"><b>Activa los avisos' + (earnState(earnName('avisos')) !== 'done' && earnName('avisos').f ? ' y gana +' + earnName('avisos').f + ' fichas' : '') + '</b><span>Te avisamos antes de que se corte tu racha, cuando tu premio está listo y los días de sellos dobles.</span></div>' +
       '<div class="bt"><span class="chip on" data-act="cpush-on" role="button" tabindex="0">Activar</span><span class="chip" data-act="push-no" role="button" tabindex="0">Ahora no</span></div>';
   }
   function renderNextPrize(s) {
@@ -5351,7 +5354,7 @@ var M77LOGO = {
   var P_CAM = '<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".8" fill="#fff"/>';
 
   var P_PLAY = '<path d="M7 4.5v15l12-7.5z"/>';
-  var EICON = { story: P_CAM, foto: P_CAM, reel: '<rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9.5v5l4.5-2.5z"/>', wa: '<path d="M4 20l1.4-4A8 8 0 1 1 8 18.6z"/>', follow: '<circle cx="9" cy="8" r="3.5"/><path d="M3 20c.5-3.5 3-5.5 6-5.5s5.5 2 6 5.5M18 8v6M15 11h6"/>', invite: '<path d="M4 12h12M12 6l6 6-6 6"/>' };
+  var EICON = { story: P_CAM, foto: P_CAM, reel: '<rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9.5v5l4.5-2.5z"/>', wa: '<path d="M4 20l1.4-4A8 8 0 1 1 8 18.6z"/>', follow: '<circle cx="9" cy="8" r="3.5"/><path d="M3 20c.5-3.5 3-5.5 6-5.5s5.5 2 6 5.5M18 8v6M15 11h6"/>', invite: '<path d="M4 12h12M12 6l6 6-6 6"/>', visita: '<path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/>', reelig: '<rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9.5v5l4.5-2.5z"/>', avisos: '<path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/>', cumple: '<path d="M4 20h16v-7H4zM4 15.5c2 1 4-1 6 0s4 1 6 0 3-.5 4 0"/><path d="M12 13V9M12 6.5V5"/>' };
   var DAYN = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'];
   var MES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
 
@@ -5386,8 +5389,8 @@ var M77LOGO = {
     return (all ? 'Todos los días' : p.days.slice().sort().map(function (d) { return DAYN[d].slice(0, 3); }).join(', ')) + ' de ' + p.from + ' a ' + p.to;
   }
   // how often each one pays, shown on the tile and in its sheet so nobody misunderstands
-  function perTxt(e) { return { day: '1 al día', week: '1 por semana', once: '1 sola vez', each: 'por cada amigo' }[e.per] || ''; }
-  function perLong(e) { return { day: 'Vale 1 vez al día (máximo 7 por semana).', week: 'Vale 1 vez por semana.', once: 'Vale 1 sola vez.', each: 'Vale por cada amigo que venga.' }[e.per] || ''; }
+  function perTxt(e) { return { day: '1 al día', week: '1 por semana', once: '1 sola vez', each: 'por cada amigo', visit: 'por visita', year: '1 al año' }[e.per] || ''; }
+  function perLong(e) { return { day: 'Vale 1 vez al día (máximo 7 por semana).', week: 'Vale 1 vez por semana.', once: 'Vale 1 sola vez.', each: 'Vale por cada amigo que venga.', visit: 'Vale 1 vez por cada día que vienes.', year: 'Vale 1 vez al año.' }[e.per] || ''; }
   function earnState(e) { return (S.earnSt || {})[e.id] || ''; }
   function renderFin() {
     expire();
@@ -5398,9 +5401,9 @@ var M77LOGO = {
     var sube = S.user && LOC.fvis != null && n > LOC.fvis ? n - LOC.fvis : 0; if (S.user && LOC.fvis !== n) { LOC.fvis = n; save(); }
     var h = '<div class="ftop fbig"><div class="fcoin' + (sube ? ' pop' : '') + '"><div class="coin"><b>' + n + '</b></div>' + (sube ? '<em>+' + sube + '</em>' : '') + '</div>' +
       '<div class="t"><small>TUS FICHAS PARA JUGAR</small><b>' + (n ? 'Tienes ' + n + ' ficha' + (n > 1 ? 's' : '') : 'Aún no tienes fichas') + '</b><span>' + (n ? n + ' oportunidad' + (n > 1 ? 'es' : '') + ' de juego en el Muelle. ' + nextExp() : 'Gánalas gratis compartiendo en tus redes. 1 ficha = 1 oportunidad de juego.') + (giftedIn() ? ' ' + giftedIn() + ' te las regalaron.' : '') + '</span></div></div>';
-    var SH = { story: 'Historia', reel: 'Reel/TikTok', follow: 'Síguenos', invite: 'Amigo', foto: 'Tu foto' };
+    var SH = { story: 'Historia', reel: 'Reel/TikTok', follow: 'Síguenos', invite: 'Amigo', foto: 'Tu foto', visita: 'Visita', reelig: 'Reel', avisos: 'Avisos', cumple: 'Cumpleaños' };
     if (X('historias')) h += imgCard();
-    var ORD = { foto: 0, invite: 1, follow: 2 };
+    var ORD = { visita: 0, foto: 1, reelig: 2, invite: 3, avisos: 4, cumple: 5 };
     h += '<div class="earn2">' + S.cfg.earn.slice().sort(function (a, b) { return (a.id in ORD ? ORD[a.id] : 9) - (b.id in ORD ? ORD[b.id] : 9); }).filter(function (e) { return e.kind !== 'img' && !(e.per === 'once' && earnState(e) === 'done'); }).map(function (e) {
       var st = earnState(e);
       return '<div class="e2' + (st ? ' ' + st : '') + '" data-act="earn" data-id="' + e.id + '" role="button" tabindex="0" title="' + esc(e.name) + '"><div class="ei">' + line(st === 'done' ? P_CHECK : EICON[e.id] || P_PLUS, '#fff', 16, 2.1) + '</div><b>' + (st === 'done' ? 'Listo' : st === 'wait' ? 'Revisando' : '+' + e.f) + '</b><em>' + esc(SH[e.id] || e.name.split(' ')[0]) + '</em><i>' + perTxt(e) + '</i></div>';
@@ -5468,7 +5471,8 @@ var M77LOGO = {
     if (st === 'done') return toast(e.per === 'day' ? 'Ya ganaste esta hoy. Vuelve mañana.' : e.per === 'week' ? 'Ya ganaste esta semana. Vuelve la próxima.' : 'Ya ganaste estas fichas.');
     var tag = ' Ganas <b>' + e.f + ' ficha' + (e.f > 1 ? 's' : '') + '</b>. <b>' + perLong(e) + '</b>';
     if (kind === 'img') return openImg();
-    if (kind === 'auto') return sheet('ov-qr', '<h2>' + esc(e.name) + '</h2><p class="t">' + esc(e.how) + ' <b>' + perLong(e) + '</b></p><div class="btn" data-go="invitar" role="button" tabindex="0">Invitar amigos</div><div class="btn ghost" data-act="close" role="button" tabindex="0">Cerrar</div>');
+    if (kind === 'auto') { var ab = id === 'invite' ? '<div class="btn" data-go="invitar" role="button" tabindex="0">Invitar amigos</div>' : id === 'avisos' ? '<div class="btn" data-act="cpush-on" role="button" tabindex="0">Activar los avisos</div>' : id === 'reelig' && (S.ig || {}).ok ? '<span class="flink" data-act="ig-open" role="button" tabindex="0">Copiar ' + esc(S.cfg.ig) + ' y abrir Instagram</span>' : '';
+      return sheet('ov-qr', '<h2>' + esc(e.name) + '</h2><p class="t">' + esc(e.how) + ' Ganas <b>' + e.f + ' ficha' + (e.f > 1 ? 's' : '') + '</b>. <b>' + perLong(e) + '</b>' + (id === 'reelig' && !(S.ig || {}).ok ? ' Primero envíanos tu código en «Tu foto en el Muelle».' : '') + '</p>' + ab + '<div class="btn ghost" data-act="close" role="button" tabindex="0">Cerrar</div>'); }
     if (kind === 'staff') return sheet('ov-qr', '<h2>' + esc(e.name) + '</h2><p class="t">' + esc(e.how) + tag + '</p>' +
       '<a class="btn" href="' + esc(igUrl()) + '" target="_blank" rel="noopener" style="display:flex;text-decoration:none">Abrir ' + esc(S.cfg.ig) + ' en Instagram</a><div class="btn ghost" data-act="close" role="button" tabindex="0">Listo</div>');
     var me = (S.user && S.user.ig) || '', reel = e.id === 'reel', fo = e.id === 'foto';
@@ -5845,7 +5849,7 @@ var M77LOGO = {
       if (pm !== 'granted') { toast('Sin permiso no podemos avisarte. Puedes activarlo después en Tu cuenta.'); return; }
       return navigator.serviceWorker.ready.then(function (r) { return r.pushManager.getSubscription().then(function (sb) { return sb || r.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: unb64u(S.cfg.vapid) }); }); })
         .then(function (sb) { return callC('avisoCliente', { endpoint: sb.endpoint }); })
-        .then(function (r) { if (r && r.ok) { closeOv(); toast('Listo. Te avisaremos antes de que se acabe tu racha o venza tu premio.'); } });
+        .then(function (r) { if (r && r.ok) { closeOv(); renderFin(); toast(r.fAvisos ? '¡Listo! Ganaste ' + r.fAvisos + ' fichas por activar los avisos.' : 'Listo. Te avisaremos antes de que se acabe tu racha o venza tu premio.'); } });
     }).catch(function () { toast('No se pudieron activar los avisos en este celular.'); });
   }
   function cpushOff() {
