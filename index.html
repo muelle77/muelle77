@@ -1334,6 +1334,8 @@ html,body{overscroll-behavior-y:none}
 .fpill span{font:600 11px 'DM Sans';opacity:.85}
 .fin .earn2{flex-wrap:wrap;row-gap:8px}
 
+.fsigue{margin-top:14px;padding:14px 16px;text-align:center}.fsigue span:first-child{display:block;font:500 13px/1.45 'DM Sans';color:#6A7C86}.fsigue .flink{display:inline-block;margin-top:8px;font:700 13px 'DM Sans';color:#DC795A;text-decoration:underline;cursor:pointer}
+
 </style>
 </head><body>
 <div id="stage"><div id="app">
@@ -4899,6 +4901,7 @@ var M77LOGO = {
       (pushOkC() ? (S.push ? '<div class="pushb on" style="margin-top:10px">' + line(P_CHECK, '#3E8E6E', 15, 3) + 'Avisos activos en este celular · <u data-act="cpush-off" role="button" tabindex="0" style="cursor:pointer">Quitar</u></div>' : '<div class="pushb act" data-act="cpush-on" role="button" tabindex="0" style="margin-top:10px">Activar avisos de sellos y premios</div>') : '') +
       instBtn() +
       '<div class="mlinks"><span data-act="hist" role="button" tabindex="0">Mi historial</span><span data-act="claim" role="button" tabindex="0">¿Te falta un sello?</span><span data-act="rules" role="button" tabindex="0">Cómo funciona el club</span><span data-act="priv" role="button" tabindex="0">Aviso de privacidad</span><span data-act="my-photos" role="button" tabindex="0">Mis fotos y permisos</span><span data-act="baja" role="button" tabindex="0">Eliminar mi cuenta</span></div>' +
+      '<div class="btn ghost2" data-act="salir-c" role="button" tabindex="0" style="margin-top:12px">Cerrar sesión</div>' +
       '<div class="btn ghost" data-act="close" role="button" tabindex="0">Cerrar</div>');
   }
   // botón «Instalar»: en Android/Chrome abre el aviso de instalación del propio teléfono; en iPhone muestra los pasos
@@ -5045,13 +5048,17 @@ var M77LOGO = {
   function fotoAuto(e, st, paso, ia, used) {
     var I = S.ig || {}, ig = '@' + esc(S.cfg.igUser || String(S.cfg.ig || 'muelle.77').replace(/^@/, ''));
     var h = '<div class="c fsteps">' +
-      paso(1, !I.ok, I.ok, I.ok ? 'Ya recibimos tu código: @' + esc(I.user) : 'Síguenos y envíanos tu código (solo la primera vez)', I.ok ? 'Desde ahora vemos solos cuando nos etiquetas. Recuerda seguirnos en ' + ig + ': solo damos fichas a quienes nos siguen.' :
-        I.cod ? 'Síguenos en ' + ig + ' y mándanos este código por mensaje directo. Así sabremos que esa cuenta de Instagram es tuya:' : 'Síguenos en ' + ig + ' y mándanos por mensaje directo el código que te damos. Solo la primera vez.',
+      paso(1, !I.ok, I.ok, I.ok ? 'Ya recibimos tu código: @' + esc(I.user) : 'Envíanos tu código (solo la primera vez)', I.ok ? 'Desde ahora vemos solos cuando nos etiquetas.' :
+        I.cod ? 'Cópialo y mándalo por mensaje directo a ' + ig + '. Así sabremos que esa cuenta de Instagram es tuya:' : 'Te damos un código y nos lo mandas por mensaje directo a ' + ig + '. Solo la primera vez.',
         I.ok ? '' : I.cod ? '<div class="igcod"><b>' + esc(I.cod) + '</b><span data-act="ig-copy" role="button" tabindex="0">Copiar</span></div><span class="flink" data-act="ig-dm" role="button" tabindex="0">Abrir mensaje a ' + ig + ' en Instagram</span>' :
           '<div class="btn" data-act="ig-cod" role="button" tabindex="0" style="margin-top:8px">Obtener mi código</div>') +
-      paso(2, I.ok && !st, st === 'wait' || st === 'done', 'Tómate una foto y publícala etiquetando a ' + ig, 'En tu historia o en una foto de tu perfil. Solo cuenta si nos sigues en ' + ig + '.', I.ok && !st ? '<span class="flink" data-act="ig-open" role="button" tabindex="0">Copiar ' + ig + ' y abrir Instagram</span>' : '') +
+      paso(2, I.ok && !st, st === 'wait' || st === 'done', 'Tómate una foto y publícala etiquetando a ' + ig, 'Lo mejor es en tu historia: la vemos siempre. En una foto o reel de tu perfil, solo si tu cuenta es pública.', I.ok && !st ? '<span class="flink" data-act="ig-open" role="button" tabindex="0">Copiar ' + ig + ' y abrir Instagram</span>' : '') +
       paso(3, st === 'wait', st === 'done', st === 'wait' ? 'Ya vimos tu publicación' : st === 'done' ? 'El Muelle aprobó tu publicación' : 'Nosotros la vemos solos', st === 'wait' ? 'Un socio la está revisando. Las fichas te llegan apenas la apruebe.' : st === 'done' ? 'La próxima semana puedes volver a ganar.' : 'En unos minutos aparece aquí. Un socio la aprueba y te llegan +' + e.f + ' fichas.') +
       '</div>';
+    // Invitación suave a seguirnos (11-dic-2026, Fabricio): NO es requisito para ganar fichas
+    var cuS = String(S.cfg.igUser || S.cfg.ig || 'muelle.77').replace(/^@/, '');
+    h += '<div class="c fsigue"><span>¿Aún no nos sigues? Síguenos para enterarte de promos y sellos dobles. Es opcional: las fichas te llegan igual.</span>' +
+      '<span class="flink" data-act="pf-sigue" data-u="' + esc(cuS) + '" role="button" tabindex="0">Ver ' + ig + ' en Instagram</span></div>';
     if (st === 'done') {
       h += '<div class="c fdone"><b>¡Ganaste ' + e.f + ' fichas esta semana!</b>' +
         (!ia ? '<span>Tu foto de regalo con IA se activa muy pronto.</span>' : used ? '<span>Ya creaste tu foto de regalo de esta semana.</span><div class="btn ghost" data-act="img-open" role="button" tabindex="0">Ver mi foto de regalo</div>' :
@@ -5800,6 +5807,19 @@ var M77LOGO = {
     if (PRIV_ASKED || !S.user || S.user.priv !== false || !LOC.t) return;
     PRIV_ASKED = true; setTimeout(function () { if ($$('.ov:not([hidden])').length) return; openPrivacy(true); }, 600);
   }
+  // Cerrar sesión (11-dic-2026, Fabricio): para un celular compartido; no borra nada
+  function salirCliente() {
+    var u = S.user || {};
+    sheet('ov-qr', '<div class="cfg"><h2>¿Cerrar sesión?</h2><p class="t">Sales de la cuenta de <b>' + esc(u.name || '') + '</b> en este celular. <b>No se borra nada:</b> tus sellos, fichas y premios quedan guardados.</p>' +
+      '<p class="t">Para volver a entrar toca «Ya tengo cuenta» y usa tu celular y tu fecha de nacimiento. Los avisos se apagan en este celular.</p>' +
+      '<div class="btn" data-act="salir-c-go" role="button" tabindex="0">Cerrar sesión</div>' + CLOSE('Cancelar') + '</div>');
+  }
+  function salirClienteGo() {
+    function fin() { LOC.t = null; LOC.snap = null; bioOff('c'); Object.assign(S, emptyMe()); save(); closeOv(); go('registro'); toast('Cerraste sesión. Tus sellos quedan guardados.'); }
+    if (!S.push) return fin();
+    var sbp = pushOk() ? navigator.serviceWorker.ready.then(function (r) { return r.pushManager.getSubscription(); }).catch(function () { return null; }) : Promise.resolve(null);
+    sbp.then(function (sb) { if (sb) sb.unsubscribe().catch(function () { }); return callC('avisoCliente', { quitar: true }, { quiet: true }).catch(function () { }); }).then(fin, fin);
+  }
   function openDeleteAccount() {
     sheet('ov-qr', '<div class="cfg"><h2>Eliminar mi cuenta</h2><p class="t">Se borran tu nombre, celular, fecha de nacimiento, usuario de redes y tus fotos. <b>Pierdes tus sellos, fichas y premios sin canjear.</b> Las ventas quedan sin tu nombre, solo para la contabilidad del local.</p>' +
       '<h3>PARA CONFIRMAR ESCRIBE BAJA</h3><input class="field" id="bj-txt" autocomplete="off" maxlength="6" placeholder="BAJA">' + errBox('bj-err') +
@@ -5962,6 +5982,8 @@ var M77LOGO = {
     if (act === 'priv-reg') { e.preventDefault(); return openPrivacy(false); }
     if (act === 'priv-ok') return callC('privacidadAceptar', {}).then(function (r) { if (r.ok) { closeOv(); toast('Gracias. Puedes ver el aviso cuando quieras en Tu cuenta.'); } });
     if (act === 'baja') return openDeleteAccount();
+    if (act === 'salir-c') return salirCliente();
+    if (act === 'salir-c-go') return salirClienteGo();
     if (act === 'baja-go') return bajaGo();
     if (act === 'my-photos') { S.fseg = 1; closeOv(); return go('fotos'); }
     if (act === 'ph-pub') return photoPub(t);
@@ -5993,6 +6015,7 @@ var M77LOGO = {
     if (act === 'ig-on' || act === 'ig-now' || act === 'ig-off') return igAdm(act);
     if (act === 'ig-cod' || act === 'ig-copy' || act === 'ig-open' || act === 'ig-dm') return igCli(act);
     
+    if (act === 'pf-sigue') { var pu = t.getAttribute('data-u') || ''; return abrirIg('https://www.instagram.com/' + encodeURIComponent(pu) + '/', 'instagram://user?username=' + encodeURIComponent(pu)); }
     if (act === 'pf-see') return sheet('ov-qr', '<h2>Captura del cliente</h2><img src="' + esc(t.getAttribute('data-img')) + '" alt="" style="width:100%;border-radius:16px;margin-top:10px"><div class="btn ghost" data-act="close" role="button" tabindex="0">Cerrar</div>');
     if (act === 'play') return openPlay();
 
