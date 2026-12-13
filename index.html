@@ -1415,6 +1415,32 @@ body .fin .e2 i{font-size:10px;line-height:1.2;margin-top:3px;white-space:normal
 .podio .vac{opacity:.55}
 .podio .me b{color:#B4553A}
 .rkyo{margin:10px 0 0;padding:10px 12px;border-radius:14px;background:#F6EEDF;font:600 13px/1.4 'DM Sans',sans-serif;color:#072E43}
+.rankx .rksw{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid #F0E3CC}
+.rankx .rksw .t{flex:1;min-width:0}
+.rankx .rksw b{display:block;font:700 15px 'DM Sans';color:#072E43}
+.rankx .rksw em{display:block;font:500 12px/1.35 'DM Sans';color:#6A7C86;font-style:normal;margin-top:2px}
+/* concurso de fotos sencillo (13-dic-2026): una tarjeta debajo de las fichas */
+#s-fotos .fcon{margin-top:26px}
+#s-fotos .fcon .sh2+.fgrid,#s-fotos .fcon .fcard+.sh2{margin-top:22px}
+#s-fotos .fcon[hidden]{display:none}
+#s-fotos .fcard{padding:16px;border-radius:24px;background:linear-gradient(150deg,#0B3A55,#072E43);color:#fff;box-shadow:0 14px 30px -18px rgba(7,46,67,.7)}
+#s-fotos .fcard small{display:block;font:700 10.5px 'DM Sans',sans-serif;letter-spacing:.08em;color:#F0A07E}
+#s-fotos .fcard .ftema{display:block;margin-top:4px;font:700 21px/1.2 'Josefin Sans','DM Sans',sans-serif;color:#fff}
+#s-fotos .fcpz{display:flex;align-items:center;gap:8px;margin-top:12px;padding:10px 12px;border-radius:14px;background:linear-gradient(120deg,#FFE9A6,#F4C95D);color:#5E3D00;font:500 13.5px/1.35 'DM Sans',sans-serif}
+#s-fotos .fcpz svg{flex:none}
+#s-fotos .fcpz b{font-weight:700}
+#s-fotos .fcd{display:block;margin:10px 0 12px;font:600 12px 'DM Sans',sans-serif;font-style:normal;color:#BFD3DE}
+#s-fotos .fcme{display:flex;align-items:center;gap:12px;margin:2px 0 12px;padding:10px;border-radius:16px;background:rgba(255,255,255,.08)}
+#s-fotos .fcme img{flex:none;width:56px;height:56px;border-radius:12px;object-fit:cover}
+#s-fotos .fcme b{display:block;font:700 15px 'DM Sans',sans-serif;color:#fff}
+#s-fotos .fcme span{display:block;margin-top:2px;font:500 12.5px/1.35 'DM Sans',sans-serif;color:#D6E6EE}
+#s-fotos .fcard .btn{margin-top:0}
+#s-fotos .fcard .fwa{background:linear-gradient(180deg,#3FD07A,#25A85A);box-shadow:0 8px 18px -8px rgba(37,168,90,.8)}
+#s-fotos .fnote{margin:10px 0 0;font:500 12px/1.4 'DM Sans',sans-serif;color:#BFD3DE}
+#s-fotos .fmore{display:inline-block;margin-top:10px;font:700 12.5px 'DM Sans',sans-serif;color:#F0A07E;text-decoration:underline;cursor:pointer}
+#s-fotos .fgrid .votes{display:inline-flex;align-items:center;gap:4px}
+#s-fotos .fgrid .vbtn{cursor:pointer;opacity:.6}
+#s-fotos .fgrid .vbtn.on{opacity:1;color:#FF8A6B}
 
 </style>
 </head><body>
@@ -5256,48 +5282,40 @@ var M77LOGO = {
   }
   /* ---------- Fotos del mes ---------- */
   var HEART = '', FOTO = '';
+  /* concurso de fotos sencillo (Fabricio 13-dic-2026): las fichas siempre arriba y, debajo, una sola tarjeta del concurso.
+     Solo gana la más votada; el cliente pide votos a sus amigos y, para votar, ellos se registran en la app */
+  var HEART_SVG = '<svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><path d="M12 21s-7.5-4.6-7.5-10.5A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.9C19.5 16.4 12 21 12 21z"/></svg>';
   function renderFotos(fresh) {
     var s = sec('fotos');
-    if (!X('fotoMes')) return renderFotoSimple(s);
-    if (!HEART) { var hv = $('.votes svg', s); HEART = hv ? hv.outerHTML : '♥'; }
-    var box = $('.fbox', s);
-    if (!box) { $$('.lead,.grid', s).forEach(function (x) { x.remove(); }); $('.seg', s).insertAdjacentHTML('afterend', '<div class="fbox"></div>'); box = $('.fbox', s); }
-    var mes = ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre'][new Date().getMonth()];
-    $('.top .chip', s).textContent = mes;
-    $$('.seg div', s).forEach(function (x, i) { x.classList.toggle('on', i === S.fseg); x.setAttribute('role', 'button'); x.setAttribute('tabindex', '0'); });
-    if (fresh !== false) callC('galeria', {}, { quiet: true, again: true }).then(function (r) { if (r.ok) { S.fotos = r.fotos || []; S.fpend = r.misPendientes || 0; S.fwin = r.ganadoras || []; S.mias = r.mias || []; renderFotos(false); } });
-    var F = S.fotos || [], MES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
-    // contest banner: theme of the month, the two prizes and how long is left
-    var nd = new Date(), last = new Date(nd.getFullYear(), nd.getMonth() + 1, 0).getDate(), left = last - nd.getDate();
-    var banner = '<div class="cbn"><small>CONCURSO DE ' + MES[nd.getMonth()].toUpperCase() + '</small><b>«' + esc(S.cfg.fotoTema || 'Tu foto en el Muelle') + '»</b>' +
-      '<div class="cpz"><span>' + line(P_GIFT, '#FFD9C4', 15, 2.2) + '<i>Más creativa</i>' + esc(S.cfg.fotoPlato || 'Plato de la casa') + '</span><span>' + line('<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>', '#FFD9C4', 15, 2.2) + '<i>Más votada</i>' + (S.cfg.fotoFichas || 10) + ' fichas</span></div>' +
-      '<em>' + (left ? (left > 1 ? 'Faltan ' : 'Falta ') + left + ' día' + (left > 1 ? 's' : '') + ' · cierra el ' + last + ' de ' + MES[nd.getMonth()] : 'Hoy es el último día') + '</em>' +
-      '<div class="btn" data-act="foto-up" role="button" tabindex="0">Subir mi foto</div></div>';
-    function vt(f, sz) { return f.own ? '<span class="votes" style="color:#9A8462">' + HEART + ' ' + f.votes + '</span>' : '<span class="votes" data-act="vote" data-id="' + esc(f.id) + '" role="button" tabindex="0" aria-label="Votar" style="' + (f.mine ? '' : 'opacity:.55') + '">' + HEART + ' ' + f.votes + '</span>'; }
-    function img(f) { return f.img ? '<img class="ph" src="' + esc(f.img) + '" alt="" style="width:100%;height:100%;object-fit:cover">' : ''; }
-    function tile(f) { return '<div class="ph2' + (f.own ? ' mine' : '') + '">' + img(f) + (f.own ? '<span class="tag">TU FOTO</span><span class="pvot" data-act="votos" data-id="' + esc(f.id) + '" role="button" tabindex="0">Pedir votos</span>' : '') + '<div class="ft">' + esc(f.who) + ' ' + vt(f) + '</div></div>'; }
-    var h = '';
-    if (S.fseg === 0) {
-      h = banner;
-      if (!F.length) h += '<div class="c" style="margin-top:14px;padding:18px;text-align:center;font:500 13px/1.45 DM Sans;color:#6A7C86">Todavía no hay fotos este mes.<br><b style="color:#072E43">Sé el primero:</b> sube tu foto con el tema del mes y pide votos a tus amigos.</div>';
-      else {
-        var L = F[0];
-        h += '<div class="lead">' + img(L) + '<div class="crown">VA GANANDO</div><div class="ov"><div class="av">' + esc(L.who.charAt(0).toUpperCase()) + '</div><div><b>' + esc(L.who) + '</b><small>' + (L.t ? '“' + esc(L.t) + '”' : '') + '</small></div>' + vt(L) + '</div></div>' +
-          (F.length > 1 ? '<div class="grid">' + F.slice(1).map(tile).join('') + '</div>' : '');
-      }
-    } else if (S.fseg === 1) {
-      var mine = F.filter(function (f) { return f.own; });
-      h = (mine.length ? '<p style="font:500 12.5px/1.4 DM Sans;color:#6A7C86;margin:12px 2px 0">Toca <b style="color:#072E43">Pedir votos</b> para compartir tu foto. Quien se registra con tu enlace también cuenta como tu invitado.</p>' : '') + (mine.length ? '<div class="grid">' + mine.map(tile).join('') + '</div>' : '') +
-        '<div class="c" style="margin-top:14px;padding:16px;font:500 13px/1.45 DM Sans;color:#6A7C86">' + (S.fpend ? 'Tienes <b style="color:#072E43">' + S.fpend + ' foto' + (S.fpend > 1 ? 's' : '') + ' en revisión</b>. El local la aprueba antes de publicarla.' : mine.length ? 'Puedes subir hasta 3 fotos al mes.' : 'Aún no subiste fotos este mes. Puedes subir hasta 3.') + '</div>' +
-        ((S.mias || []).length ? '<div class="c mfc">' + myPhotos() + '</div>' : '');
+    renderFin(); // las fichas para reclamar siempre arriba, aunque el cliente entre directo a esta pestaña
+    renderFotoSimple(s);
+    var box = $('.fcon', s);
+    if (!X('fotoMes')) { if (box) box.hidden = true; return; }
+    if (!box) { var an = $('.fsim', s) || $('.fin', s); if (!an) return; an.insertAdjacentHTML('afterend', '<div class="fcon"></div>'); box = $('.fcon', s); }
+    box.hidden = false;
+    if (fresh !== false && S.user) callC('galeria', {}, { quiet: true, again: true }).then(function (r) { if (r.ok) { S.fotos = r.fotos || []; S.fpend = r.misPendientes || 0; renderFotos(false); } });
+    var F = S.fotos || [], nd = new Date(), last = new Date(nd.getFullYear(), nd.getMonth() + 1, 0).getDate(), left = last - nd.getDate();
+    var gana = S.cfg.fotoGana === 'fichas' ? (S.cfg.fotoFichas || 10) + ' fichas' : (S.cfg.fotoPlato || 'Plato de la casa');
+    var mias = F.filter(function (f) { return f.own; }), yo = mias[0], pos = yo ? F.indexOf(yo) + 1 : 0;
+    function vt(f) { return f.own ? '<span class="votes">' + HEART_SVG + ' ' + f.votes + '</span>' : '<span class="votes vbtn' + (f.mine ? ' on' : '') + '" data-act="vote" data-id="' + esc(f.id) + '" role="button" tabindex="0" aria-label="Votar">' + HEART_SVG + ' ' + f.votes + '</span>'; }
+    function tile(f) { return '<div class="ph2' + (f.own ? ' mine' : '') + '">' + (f.img ? '<img class="ph" src="' + esc(f.img) + '" alt="" style="width:100%;height:100%;object-fit:cover">' : '') + (f.own ? '<span class="tag">TU FOTO</span>' : '') + '<div class="ft">' + esc(f.who) + ' ' + vt(f) + '</div></div>'; }
+    var h = '<div class="sh2"><h3>Concurso de fotos</h3></div><div class="c fcard"><small>CONCURSO DE ' + MES[nd.getMonth()].toUpperCase() + '</small><b class="ftema">«' + esc(S.cfg.fotoTema || 'Tu foto en el Muelle') + '»</b>' +
+      '<div class="fcpz">' + line(P_GIFT, '#7A5200', 18, 2.2) + '<span>La foto más votada gana <b>' + esc(gana) + '</b></span></div>' +
+      '<em class="fcd">' + (left ? (left > 1 ? 'Quedan ' + left + ' días' : 'Queda 1 día') : 'Hoy es el último día') + ' · cierra el ' + last + ' de ' + MES[nd.getMonth()] + '</em>';
+    if (yo) {
+      var falta = pos > 1 ? F[0].votes - yo.votes + 1 : 0;
+      h += '<div class="fcme">' + (yo.img ? '<img src="' + esc(yo.img) + '" alt="">' : '') + '<div><b>' + (pos === 1 ? '¡Tu foto va primera!' : 'Tu foto va ' + pos + '.º de ' + F.length) + '</b><span>' + yo.votes + (yo.votes === 1 ? ' voto' : ' votos') +
+        (pos > 1 ? ' · te faltan ' + falta + (falta === 1 ? ' voto' : ' votos') + ' para el 1.º' : ' · que nadie te alcance') + '</span></div></div>' +
+        '<div class="btn fwa" data-act="votos" data-id="' + esc(yo.id) + '" role="button" tabindex="0">Pide votos a tus amigos</div>' +
+        '<p class="fnote">Tus amigos votan desde la app del Muelle. Solo tienen que registrarse.</p>' +
+        (mias.length < 3 ? '<span class="fmore" data-act="foto-up" role="button" tabindex="0">Subir otra foto</span>' : '');
+    } else if (S.fpend) {
+      h += '<p class="fnote">Tu foto está en revisión. Apenas el Muelle la apruebe, podrás pedir votos a tus amigos.</p>';
     } else {
-      var W = S.fwin || [];
-      h = '<div class="c" style="margin-top:14px;padding:14px 16px;font:500 12.5px/1.45 DM Sans;color:#6A7C86">Cada mes hay dos ganadoras: <b style="color:#072E43">la más creativa</b>, que elige el Muelle, y <b style="color:#072E43">la más votada</b>, que eligen ustedes.</div>' +
-        (W.length ? '<div class="grid">' + W.map(function (f) {
-          var m = MES[+String(f.mes).slice(5, 7) - 1] || '';
-          return '<div class="ph2">' + img(f) + '<span class="tag" style="background:' + (f.creativa ? '#072E43' : '#DC795A') + '">' + (f.creativa && f.votada ? 'CREATIVA Y VOTADA' : f.creativa ? 'MÁS CREATIVA' : 'MÁS VOTADA') + '</span><div class="ft">' + esc(f.who) + ' <span style="font-weight:600">' + esc(m) + '</span></div></div>';
-        }).join('') + '</div>' : '<p style="font:500 13px DM Sans;color:#6A7C86;text-align:center;padding:10px 0">Las primeras ganadoras salen al cierre de este mes.</p>');
+      h += '<div class="btn" data-act="foto-up" role="button" tabindex="0">Subir mi foto</div><p class="fnote">Sube tu foto con el tema del mes y pide votos a tus amigos.</p>';
     }
+    h += '</div>';
+    if (F.length) h += '<div class="sh2"><h3>Vota por tus favoritas</h3></div><div class="grid fgrid">' + F.map(tile).join('') + '</div>';
     box.innerHTML = h;
   }
   function pickFoto(f) {
@@ -5454,7 +5472,11 @@ var M77LOGO = {
   /* ---------- Cumpleaños ---------- */
   function renderBday() {
     $('#s-cumple .wt h1').innerHTML = '¡Feliz cumpleaños,<br>' + esc(S.user ? S.user.name : '') + '!';
-    $('#s-cumple .gift b').textContent = S.cfg.bday;
+    var B = S.bday || {}, nf = B.f || parseInt(S.cfg.bday, 10) || 10, s = sec('cumple');
+    $('#s-cumple .gift b').textContent = B.entregado ? '¡Ya recibiste tus ' + nf + ' fichas!' : 'Te regalamos ' + nf + ' fichas';
+    var gs = $('#s-cumple .gift small'); if (gs) gs.textContent = 'Regalo de cumpleaños del Muelle 77';
+    var q = $('.qrw', s); if (q) q.innerHTML = '<ol style="margin:0"><li><span class="nn">1</span><span>Ven al Muelle esta semana' + (B.hasta ? ', hasta el ' + esc(B.hasta) : '') + '.</span></li><li><span class="nn">2</span><span>Suma sellos con tu factura, como siempre.</span></li><li><span class="nn">3</span><span>Tus <b>' + nf + ' fichas</b> llegan solas para jugar en la Sala.</span></li></ol>';
+    var vl = $('.val', s); if (vl) vl.textContent = 'Una vez al año · en la semana de tu cumpleaños';
   }
 
   /* ---------- Panel del local ---------- */
@@ -5573,8 +5595,8 @@ var M77LOGO = {
     return (all ? 'Todos los días' : p.days.slice().sort().map(function (d) { return DAYN[d].slice(0, 3); }).join(', ')) + ' de ' + p.from + ' a ' + p.to;
   }
   // how often each one pays, shown on the tile and in its sheet so nobody misunderstands
-  function perTxt(e) { return { day: '1 al día', week: '1 por semana', once: '1 sola vez', each: 'por cada amigo', visit: 'por visita', year: '1 al año' }[e.per] || ''; }
-  function perLong(e) { return { day: 'Vale 1 vez al día (máximo 7 por semana).', week: 'Vale 1 vez por semana.', once: 'Vale 1 sola vez.', each: 'Vale por cada amigo que venga.', visit: 'Vale 1 vez por cada día que vienes.', year: 'Vale 1 vez al año.' }[e.per] || ''; }
+  function perTxt(e) { var V = S.cfg && S.cfg.visitaF; if (e.id === 'visita' && V && +V.paso) return 'por cada $' + V.paso; return { day: '1 al día', week: '1 por semana', once: '1 sola vez', each: 'por cada amigo', visit: 'por visita', year: '1 al año' }[e.per] || ''; }
+  function perLong(e) { return { day: 'Vale 1 vez al día (máximo 7 por semana).', week: 'Vale 1 vez por semana.', once: 'Vale 1 sola vez.', each: 'Vale por cada amigo que venga.', visit: (S.cfg && S.cfg.visitaF && +S.cfg.visitaF.paso ? '1 ficha por cada $' + S.cfg.visitaF.paso + ' de tu factura, máximo ' + S.cfg.visitaF.max + ' por visita. ' : '') + 'Vale 1 vez por cada día que vienes.', year: 'Vale 1 vez al año.' }[e.per] || ''; }
   function earnState(e) { return (S.earnSt || {})[e.id] || ''; }
   function renderFin() {
     expire();
@@ -5588,7 +5610,7 @@ var M77LOGO = {
     var SH = { story: 'Historia', reel: 'Reel/TikTok', follow: 'Síguenos', invite: 'Amigo', foto: 'Tu foto', visita: 'Visita', reelig: 'Reel', avisos: 'Avisos', cumple: 'Cumpleaños' };
     if (X('historias')) h += imgCard();
     var ORD = { visita: 0, foto: 1, reelig: 2, invite: 3, avisos: 4, cumple: 5 };
-    h += '<div class="earn2">' + S.cfg.earn.slice().sort(function (a, b) { return (a.id in ORD ? ORD[a.id] : 9) - (b.id in ORD ? ORD[b.id] : 9); }).filter(function (e) { return e.kind !== 'img' && !(e.per === 'once' && earnState(e) === 'done'); }).map(function (e) {
+    h += '<div class="earn2">' + S.cfg.earn.slice().sort(function (a, b) { return (a.id in ORD ? ORD[a.id] : 9) - (b.id in ORD ? ORD[b.id] : 9); }).filter(function (e) { return e.kind !== 'img' && !(e.per === 'once' && earnState(e) === 'done') && !(e.id === 'avisos' && S.push); }).map(function (e) {
       var st = earnState(e);
       return '<div class="e2' + (st ? ' ' + st : '') + '" data-act="earn" data-id="' + e.id + '" role="button" tabindex="0" title="' + esc(e.name) + '"><div class="ei">' + line(st === 'done' ? P_CHECK : EICON[e.id] || P_PLUS, '#fff', 16, 2.1) + '</div><b>' + (st === 'done' ? 'Listo' : st === 'wait' ? 'Revisando' : '+' + e.f) + '</b><em>' + esc(SH[e.id] || e.name.split(' ')[0]) + '</em><i>' + perTxt(e) + '</i></div>';
     }).join('') + '</div>';
@@ -5935,7 +5957,7 @@ var M77LOGO = {
     var av = $('#k-avg'); if (av) av.innerHTML = kedAvg();
   }
   // Ajustes del programa en tarjetas (13-dic-2026): cada tema en su tarjeta cerrada con un resumen; se abre una a la vez
-  var CFG_GRUPO = { 'SELLOS': 'sellos', 'SELLOS SEGÚN EL VALOR DE LA FACTURA': 'sellos', 'PRIMERA VISITA': 'sellos', 'SELLOS POR NIVEL': 'sellos', 'RACHA (+1 SELLO POR VOLVER)': 'racha', 'COFRE SORPRESA': 'cofre', 'CLUB VIP (VISITAS EN 12 MESES)': 'vip',
+  var CFG_GRUPO = { 'SELLOS': 'sellos', 'SELLOS SEGÚN EL VALOR DE LA FACTURA': 'sellos', 'PRIMERA VISITA': 'sellos', 'SELLOS POR NIVEL': 'sellos', 'RACHA (+1 SELLO POR VOLVER)': 'racha', 'COFRE SORPRESA': 'cofre', 'RANKING DEL MES': 'ranking', 'CLUB VIP (VISITAS EN 12 MESES)': 'vip',
     'FICHAS POR ACCIÓN': 'fichas', 'REGALAR FICHAS': 'fichas', 'SALA DE JUEGOS (HORARIO)': 'juegos', 'JUEGOS DEL LOCAL': 'juegos', 'CONTROL DE PREMIOS': 'juegos', 'CUMPLEAÑOS': 'cumple', 'CONCURSO DE FOTOS': 'fotos',
     'CREA TU IMAGEN (IA)': 'ia', 'TARJETAS DE REGALO': 'tarjetas', 'SEGURIDAD': 'seguridad', 'MÁS OPCIONES PARA LOS CLIENTES': 'mas' };
   function cfgCards(FF, rc, ko, vi) {
@@ -5946,6 +5968,7 @@ var M77LOGO = {
       sellos: ['🎟️', 'Sellos', (c.tiersOn ? '1 sello cada ' + money(T.paso) : '1 por factura') + ' · vencen a los ' + c.marea + ' días'],
       racha: ['🔥', 'Racha', rc.on ? 'Encendida · ' + rc.n + ' visitas = +1 sello' : 'Apagada'],
       cofre: ['🎁', 'Cofre sorpresa', ko.on ? 'Encendido · ' + kOn + ' sorpresa' + (kOn === 1 ? '' : 's') + ' prendida' + (kOn === 1 ? '' : 's') : 'Apagado'],
+      ranking: ['🏆', 'Ranking del mes', (FF.rank || {}).on !== false ? 'Visible · premio: ' + ((FF.rank || {}).premio || '') : 'Oculto para los clientes'],
       vip: ['👑', 'Club VIP', vi.on ? 'Encendido · ' + vi.niveles.map(function (x) { return x.n + ' ' + x.v; }).join(', ') : 'Apagado'],
       fichas: ['🪙', 'Fichas', 'Cuántas da cada acción y regalos'],
       juegos: ['🎯', 'Juegos y premios', gOn + ' juego' + (gOn === 1 ? '' : 's') + ' prendido' + (gOn === 1 ? '' : 's') + ' · ' + c.play.from + ' a ' + c.play.to],
@@ -5973,6 +5996,7 @@ var M77LOGO = {
   function openCfg() {
     var rc = (S.cfg && S.cfg.racha) || { on: true, dias: 15, n: 3, gap: 1 }, FF = S.cfgFull || S.cfg || {};
     var mi = FF.mision || { on: true, visitas: 4, monto: 100, premio: 'Cóctel premium', costo: 8 }, ko = FF.cofre || { on: true, maxMes: 60, items: [] };
+    var rk = FF.rank || { on: true, premio: 'Postre de la casa', costo: 0 };
     var vi = FF.vip || { on: true, niveles: [{ n: 'Bronce', v: 5 }, { n: 'Plata', v: 12 }, { n: 'Oro', v: 24 }], regalo: 'Postre de la casa', costo: 3 };
     
     var c = S.cfg;
@@ -6095,15 +6119,7 @@ var M77LOGO = {
     });
   }
   /* ---------- (37) mis fotos: permisos y eliminar ---------- */
-  function myPhotos() {
-    var M = S.mias || [];
-    if (!M.length) return '';
-    return '<h3 class="mfh">TUS FOTOS Y PERMISOS</h3>' + M.map(function (f) {
-      return '<div class="mf"><div class="th">' + (f.img ? '<img src="' + esc(f.img) + '" alt="">' : line(P_CAM, '#B9AC97', 22, 2)) + '</div><div class="t"><b>' + esc(f.t || 'Sin título') + '</b><em>' + (f.st === 'ok' ? 'En el concurso' : 'En revisión') + '</em>' +
-        '<label class="ck sm"><input type="checkbox" data-act="ph-pub" data-id="' + esc(f.id) + '"' + (f.pub ? ' checked' : '') + '><span>Puede usarse en publicidad</span></label></div>' +
-        '<span class="ed" data-act="ph-del" data-id="' + esc(f.id) + '" role="button" tabindex="0">Eliminar</span></div>';
-    }).join('');
-  }
+  
   function photoPub(el) {
     var id = el.getAttribute('data-id'), pub = el.checked;
     callC('fotoPermiso', { id: id, pub: pub }).then(function (r) { if (!r.ok) { el.checked = !pub; return; } S.mias = r.mias; toast(pub ? 'Diste permiso para usarla en publicidad.' : 'Quitaste el permiso de publicidad.'); });
@@ -6508,7 +6524,7 @@ var M77LOGO = {
 </script>
 <script>if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(()=>{})}</script>
 <script>/* se actualiza sola: si publicamos una versión nueva, la carga al volver a la app (nunca con una hoja abierta o escribiendo) */
-window.M77BUILD='85faadab60c7';(function(){if(location.protocol==='file:')return;var busy=0;function libre(){var a=document.activeElement;return !document.querySelector('.ov:not([hidden])')&&!(a&&/INPUT|TEXTAREA|SELECT/.test(a.tagName))}
+window.M77BUILD='91ed654e4e5e';(function(){if(location.protocol==='file:')return;var busy=0;function libre(){var a=document.activeElement;return !document.querySelector('.ov:not([hidden])')&&!(a&&/INPUT|TEXTAREA|SELECT/.test(a.tagName))}
 function chk(){if(busy||document.hidden)return;busy=1;fetch('version.json?x='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){busy=0;if(j&&j.v&&j.v!==window.M77BUILD&&libre()){var k='m77upd';try{if(sessionStorage.getItem(k)===j.v)return;sessionStorage.setItem(k,j.v)}catch(e){}location.replace(location.pathname+'?v='+j.v+location.hash)}}).catch(function(){busy=0})}
 document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()});setInterval(chk,180000);setTimeout(chk,8000)})();</script>
 </body></html>
