@@ -1380,6 +1380,41 @@ body .fin .e2 i{font-size:10px;line-height:1.2;margin-top:3px;white-space:normal
 .gcfg.off{opacity:.75}
 .kver{margin-top:16px;text-align:center}.kver small{display:block;font:700 10.5px 'DM Sans';letter-spacing:1.2px;text-transform:uppercase;color:#8A949A;margin-bottom:6px}
 .kver div{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}.kver span{font:600 12px 'DM Sans';color:#072E43;background:#FFF1DE;border:1px solid #F1D9C4;border-radius:999px;padding:5px 10px}
+/* ranking del mes con psicología (13-dic-2026): tarjeta en Inicio, cuenta regresiva y podio */
+#s-inicio .rkhome{margin:14px 0 0;padding:14px 16px;border-radius:24px;display:flex;gap:14px;align-items:center;background:linear-gradient(135deg,#0B3A55,#072E43);color:#fff;box-shadow:0 12px 30px -16px rgba(7,46,67,.6);cursor:pointer}
+#s-inicio .rkhome[hidden]{display:none}
+.rkhome .rkp{flex:none;width:64px;height:64px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;background:linear-gradient(160deg,#FFE9A6,#E9B84A);color:#5E3D00;box-shadow:0 0 0 4px rgba(255,233,166,.25)}
+.rkhome .rkp small{font:700 9px 'DM Sans',sans-serif;text-transform:uppercase;letter-spacing:.06em}
+.rkhome .rkp b{font:700 24px/1 'Josefin Sans','DM Sans',sans-serif}
+.rkhome .t{flex:1;min-width:0}
+.rkhome p{margin:0;font:500 13.5px/1.4 'DM Sans',sans-serif;color:#D6E6EE}
+.rkhome p b{color:#fff}
+.rkhome .rkcd{display:inline-flex;align-items:center;gap:6px;margin-top:8px;padding:5px 10px;border-radius:999px;background:#FFE9A6;color:#5E3D00;font:600 12px/1.3 'DM Sans',sans-serif}
+.rkhome .rkcd svg{flex:none}
+.rkh{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.rkh em{font:700 11.5px 'DM Sans',sans-serif;font-style:normal;color:#B4553A;background:#FCE6DC;padding:5px 10px;border-radius:999px;white-space:nowrap}
+.rkpz{position:relative;overflow:hidden;display:flex;align-items:center;gap:12px;margin:12px 0 6px;padding:14px;border-radius:18px;background:linear-gradient(120deg,#FFE9A6,#F4C95D 55%,#E9B84A);color:#5E3D00;box-shadow:0 10px 22px -12px rgba(160,110,10,.7)}
+.rkpz small{display:block;font:700 10.5px 'DM Sans',sans-serif;text-transform:uppercase;letter-spacing:.06em;opacity:.8}
+.rkpz b{display:block;font:700 19px/1.2 'Josefin Sans','DM Sans',sans-serif}
+.rkpz svg{flex:none}
+.rkpz .sh{position:absolute;top:0;bottom:0;left:-40%;width:30%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.75),transparent);transform:skewX(-20deg);animation:rkshine 3.2s ease-in-out infinite}
+@keyframes rkshine{0%,55%{left:-40%}100%{left:130%}}
+@media (prefers-reduced-motion:reduce){.rkpz .sh{animation:none;display:none}}
+.podio{display:flex;align-items:flex-end;gap:8px;margin:14px 0 6px}
+.podio .pd{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;text-align:center}
+.podio .md{width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;font:700 16px 'DM Sans',sans-serif;color:#072E43;box-shadow:0 4px 10px -4px rgba(0,0,0,.35)}
+.podio .p1 .md{width:50px;height:50px;font-size:20px;background:linear-gradient(160deg,#FFE9A6,#E9B84A);color:#5E3D00}
+.podio .p2 .md{background:linear-gradient(160deg,#F2F4F6,#C3CBD2)}
+.podio .p3 .md{background:linear-gradient(160deg,#F6D2B5,#C98A5A);color:#4A2810}
+.podio b{display:block;max-width:100%;margin-top:6px;font:700 13px 'DM Sans',sans-serif;color:#072E43;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.podio span{font:600 11.5px 'DM Sans',sans-serif;color:#6A7C86}
+.podio .bs{width:100%;margin-top:6px;border-radius:12px 12px 4px 4px;display:flex;align-items:flex-start;justify-content:center;padding-top:6px;font:700 13px 'DM Sans',sans-serif;color:#fff}
+.podio .p1 .bs{height:64px;background:linear-gradient(180deg,#E9B84A,#C9922B)}
+.podio .p2 .bs{height:46px;background:linear-gradient(180deg,#B9C3CB,#8F9BA5)}
+.podio .p3 .bs{height:34px;background:linear-gradient(180deg,#C98A5A,#A26535)}
+.podio .vac{opacity:.55}
+.podio .me b{color:#B4553A}
+.rkyo{margin:10px 0 0;padding:10px 12px;border-radius:14px;background:#F6EEDF;font:600 13px/1.4 'DM Sans',sans-serif;color:#072E43}
 
 </style>
 </head><body>
@@ -4361,7 +4396,7 @@ var M77LOGO = {
     rl.hidden = !venc && !(ra && ra.n > 0);
     rl.innerHTML = line('<path d="M12 7v5l3 2"/><circle cx="12" cy="12" r="9"/>', '#FFD9C4', 13, 2.4) + (venc ? '<b>Tus sellos vencen:</b> ven antes del ' + fin.getDate() + ' de ' + MES[fin.getMonth()] + ' y se renuevan' :
       ra && ra.n > 0 ? '<b>Racha ' + ra.n + ' de ' + ra.of + '</b> · ven antes del ' + fdate(dia(ra.hasta)) : '');
-    renderRachaCard(s); renderCofre(s); renderMision(s); renderVipChip(s); insNuevas();
+    renderRachaCard(s); renderCofre(s); renderMision(s); renderRankHome(s); renderVipChip(s); insNuevas();
     renderFin();
     var pz = $('.przc', s), P = S.prizes || [];
     if (!pz) { mc.insertAdjacentHTML('afterend', '<div class="c przc"></div>'); pz = $('.przc', s); }
@@ -4465,6 +4500,23 @@ var M77LOGO = {
         '<p>Ven <b>' + M.visitas.of + ' veces</b> este mes y consume <b>' + money(M.monto.of) + '</b> en total para ganar <b>' + esc(M.premio) + '</b>.</p>' +
         '<div class="ml"><span>Visitas</span><em>' + M.visitas.v + ' de ' + M.visitas.of + '</em></div>' + bar(M.visitas.v, M.visitas.of) +
         '<div class="ml"><span>Consumo</span><em>' + money(M.monto.v) + ' de ' + money(M.monto.of) + '</em></div>' + bar(M.monto.v, M.monto.of));
+  }
+  /* ---------- ranking del mes en Inicio: tu puesto, cuánto te falta para subir y la cuenta regresiva ---------- */
+  var P_CUP = '<path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M8 20h8M9.5 17h5"/>';
+  function ordinal(n) { return n + '.º'; }
+  function diasTxt(d) { return d <= 0 ? 'Último día' : d === 1 ? 'Queda 1 día' : 'Quedan ' + d + ' días'; }
+  function sellosTxt(n) { return n + (n === 1 ? ' sello' : ' sellos'); }
+  function renderRankHome(s) {
+    var R = S.rank, el = $('.rkhome', s), ref = $('.msnx:not([hidden])', s) || $('.rcx:not([hidden])', s) || $('.mc', s);
+    if (!R || R.oculto || !S.user || !ref) { if (el) el.hidden = true; return; }
+    if (!el) { ref.insertAdjacentHTML('afterend', '<div class="rkhome" data-go="coleccion" role="button" tabindex="0"></div>'); el = $('.rkhome', s); }
+    el.hidden = false;
+    var mes = R.mes || MES[new Date().getMonth()], me = R.me, d = R.dias == null ? 0 : R.dias, big, txt;
+    if (me && me.p === 1) { big = '1.º'; txt = '<b>¡Vas primero en el ranking de ' + mes + '!</b> Sigue sumando sellos para que nadie te pase.'; }
+    else if (me) { big = ordinal(me.p); txt = '<b>Vas ' + ordinal(me.p) + ' en el ranking de ' + mes + '.</b> ' + (me.sube ? 'Te faltan ' + sellosTxt(me.sube.faltan) + ' para pasar al ' + ordinal(me.sube.p) + '.' : ''); }
+    else { big = '–'; txt = '<b>Todavía no estás en el ranking de ' + mes + '.</b> ' + (R.entra && R.entra.faltan > 1 ? 'Con ' + sellosTxt(R.entra.faltan) + ' entras al top 5.' : 'Con tu próxima visita ya entras.'); }
+    el.innerHTML = '<div class="rkp"><small>Puesto</small><b>' + big + '</b></div><div class="t"><p>' + txt + '</p>' +
+      '<div class="rkcd">' + line(P_CUP, '#7A5200', 14, 2.2) + '<span><b>' + diasTxt(d) + '</b> para ganar ' + esc(R.premio) + '</span></div></div>';
   }
   var VIPB = ['Insignia de cliente y saludo por tu nombre', 'Pruebas primero los platos nuevos y sellos dobles en la semana de tu cumpleaños', 'Mesa apartada en días llenos y un regalo al año'];
   function renderVipChip(s) {
@@ -4688,11 +4740,20 @@ var M77LOGO = {
   function renderRank(b) {
     if (!b) return;
     var R = S.rank; b.hidden = !R; if (!R) return;
-    var mes = MES[new Date().getMonth()], top = R.top || [], meIn = top.some(function (x) { return x.me; });
-    function fila(x) { return '<div class="rk' + (x.me ? ' me' : '') + '"><i class="m' + Math.min(x.p, 4) + '">' + x.p + '</i><b>' + esc(x.n) + (x.me ? ' (tú)' : '') + '</b><span>' + x.s + (x.s === 1 ? ' sello' : ' sellos') + '</span></div>'; }
-    b.innerHTML = '<div class="rkh"><b>Ranking de ' + mes + '</b><span>' + line(P_GIFT, '#DC795A', 13, 2.4) + esc(R.premio) + ' para el primero</span></div>' +
-      (top.length ? top.map(fila).join('') + (!meIn && R.me ? '<div class="rkdots">···</div>' + fila({ p: R.me.p, n: (S.user ? S.user.name.split(' ')[0] : 'Tú'), s: R.me.s, me: true }) : '') : '<p class="rkno">Nadie suma sellos todavía este mes. ¡Sé el primero!</p>') +
-      '<p class="rkft">Cuentan los sellos que ganas en ' + mes + '. Cierra el ' + esc(R.fin || '') + '. ' +
+    var mes = R.mes || MES[new Date().getMonth()], top = R.top || [], meIn = top.some(function (x) { return x.me; }), d = R.dias == null ? 0 : R.dias;
+    function fila(x) { return '<div class="rk' + (x.me ? ' me' : '') + '"><i class="m' + Math.min(x.p, 4) + '">' + x.p + '</i><b>' + esc(x.n) + (x.me ? ' (tú)' : '') + '</b><span>' + sellosTxt(x.s) + '</span></div>'; }
+    function podio(x, k) {
+      if (!x) return '<div class="pd p' + k + ' vac"><div class="md">' + k + '</div><b>Libre</b><span>¡Puede ser tuyo!</span><div class="bs"></div></div>';
+      return '<div class="pd p' + k + (x.me ? ' me' : '') + '"><div class="md">' + k + '</div><b>' + esc(x.n) + (x.me ? ' (tú)' : '') + '</b><span>' + sellosTxt(x.s) + '</span><div class="bs">' + k + '.º</div></div>';
+    }
+    var me = R.me, yo = me ? (me.p === 1 ? '¡Vas primero! Sigue sumando para que nadie te pase.' : 'Vas ' + ordinal(me.p) + (me.sube ? '. Te faltan ' + sellosTxt(me.sube.faltan) + ' para pasar al ' + ordinal(me.sube.p) + '.' : '.')) :
+      R.oculto ? '' : 'Todavía no estás. ' + (R.entra && R.entra.faltan > 1 ? 'Con ' + sellosTxt(R.entra.faltan) + ' entras al top 5.' : 'Con tu próxima visita ya entras.');
+    b.innerHTML = '<div class="rkh"><b>Ranking de ' + mes + '</b><em>' + diasTxt(d) + '</em></div>' +
+      '<div class="rkpz"><div class="sh"></div>' + line(P_GIFT, '#7A5200', 30, 2) + '<div><small>Premio para el primero</small><b>' + esc(R.premio) + '</b></div></div>' +
+      (top.length ? '<div class="podio">' + podio(top[1], 2) + podio(top[0], 1) + podio(top[2], 3) + '</div>' + top.slice(3).map(fila).join('') +
+        (!meIn && me ? '<div class="rkdots">···</div>' + fila({ p: me.p, n: (S.user ? S.user.name.split(' ')[0] : 'Tú'), s: me.s, me: true }) : '') : '<p class="rkno">Nadie suma sellos todavía este mes. ¡Sé el primero!</p>') +
+      (yo ? '<p class="rkyo">' + yo + '</p>' : '') +
+      '<p class="rkft">Cuentan los sellos que ganas en ' + mes + '. Cierra el ' + esc(R.fin || '') + ' y empieza de cero el día 1. ' +
       (R.oculto ? 'No apareces en el ranking · <u data-act="rank-show" role="button" tabindex="0">Volver a aparecer</u>' : '<u data-act="rank-hide" role="button" tabindex="0">No quiero aparecer</u>') + '</p>';
   }
   function rankSet(ocultar) { callC('rankingOcultar', { ocultar: ocultar }).then(function (r) { if (!r.ok) return; render('coleccion'); toast(ocultar ? 'Listo. Ya no apareces en el ranking.' : 'Listo. Vuelves a aparecer en el ranking.'); }); }
@@ -5418,7 +5479,7 @@ var M77LOGO = {
     if (c.contains('whob')) return P ? 'caja' : 'hoy';
     if (c.contains('sell') || c.contains('gcards') || c.contains('facsim')) return 'caja'; // simulador de facturas a la vista en Caja (Fabricio prueba las apps)
     if (c.contains('dobx')) return 'hoy';
-    if (c.contains('rankx')) return 'clientes';
+    if (c.contains('rankx') || c.contains('retx')) return 'clientes';
     if (c.contains('sala') || c.contains('wins')) return 'caja';
     if (P) return 'nada';
     if (c.contains('today') || c.contains('kp') || c.contains('claims') || c.contains('proofs') || x === secs[0]) return 'hoy';
@@ -6239,7 +6300,7 @@ var M77LOGO = {
 
     if (act === 'prize-find') { var pcv = (($('#pz-code') || {}).value || '').toUpperCase().replace(/[^A-Z0-9]/g, ''); if (pcv.length !== 8) return toast('El código del premio tiene 8 letras y números.');  }
 
-    if (act === 'ret-edit') { S.retOpen = 1; S.retEd = null; S.rkEd = null; S.retForce = 1;  }
+    if (act === 'ret-edit') { S.retOpen = 1; S.retEd = null; S.rkEd = null; S.retForce = 1;  var rx = $('.retx'); if (rx && rx.scrollIntoView) rx.scrollIntoView({ behavior: 'smooth', block: 'center' }); var pz = $('#rk-pz'); if (pz) try { pz.focus({ preventScroll: true }); } catch (e) { } return; }
     if (act === 'ret-cancel') { S.retOpen = 0; S.retEd = null; S.rkEd = null;  }
     if (act === 'cfg-open') return openCfg();
     if (act === 'ret-add') { var ra; if (ra.length >= 6) return toast('Máximo 6 retos.'); ra.push({ t: '', how: '', n: 1, p: 'f', on: true }); S.retForce = 1;  }
@@ -6447,7 +6508,7 @@ var M77LOGO = {
 </script>
 <script>if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(()=>{})}</script>
 <script>/* se actualiza sola: si publicamos una versión nueva, la carga al volver a la app (nunca con una hoja abierta o escribiendo) */
-window.M77BUILD='18b166b84e51';(function(){if(location.protocol==='file:')return;var busy=0;function libre(){var a=document.activeElement;return !document.querySelector('.ov:not([hidden])')&&!(a&&/INPUT|TEXTAREA|SELECT/.test(a.tagName))}
+window.M77BUILD='85faadab60c7';(function(){if(location.protocol==='file:')return;var busy=0;function libre(){var a=document.activeElement;return !document.querySelector('.ov:not([hidden])')&&!(a&&/INPUT|TEXTAREA|SELECT/.test(a.tagName))}
 function chk(){if(busy||document.hidden)return;busy=1;fetch('version.json?x='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){busy=0;if(j&&j.v&&j.v!==window.M77BUILD&&libre()){var k='m77upd';try{if(sessionStorage.getItem(k)===j.v)return;sessionStorage.setItem(k,j.v)}catch(e){}location.replace(location.pathname+'?v='+j.v+location.hash)}}).catch(function(){busy=0})}
 document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()});setInterval(chk,180000);setTimeout(chk,8000)})();</script>
 </body></html>
