@@ -1441,6 +1441,22 @@ body .fin .e2 i{font-size:10px;line-height:1.2;margin-top:3px;white-space:normal
 #s-fotos .fgrid .votes{display:inline-flex;align-items:center;gap:4px}
 #s-fotos .fgrid .vbtn{cursor:pointer;opacity:.6}
 #s-fotos .fgrid .vbtn.on{opacity:1;color:#FF8A6B}
+/* 13-dic-2026: tarjeta corta de la foto cuando ya conectó su Instagram */
+#s-fotos .fcomp,.fcomp{margin-top:12px;padding:14px 16px}.fcomp b{display:block;font:600 16px/1.3 'Josefin Sans';color:#072E43}.fcomp.ok b{color:#3E8E6E}.fcomp span{display:block;font:500 12.5px/1.45 'DM Sans';color:#6A7C86;margin-top:4px}.fcomp .flink{color:#C8553D;font-weight:700;margin-top:8px;cursor:pointer}
+/* 13-dic-2026: felicitación de cumpleaños al abrir la app */
+.bdv small{display:block;font:700 11px/1 'DM Sans';letter-spacing:2px;color:#C8553D;margin-top:4px}.bdv h2{margin:6px 0 10px}
+.bdcake{font-size:64px;line-height:1;animation:cofshake .6s ease-in-out 3}
+.bdgift{display:inline-flex;align-items:center;gap:8px;background:linear-gradient(135deg,#FFE7A3,#F5C04A);border-radius:999px;padding:10px 18px;margin:2px 0 6px;box-shadow:0 6px 18px rgba(214,154,30,.35)}
+.bdgift b{font:700 20px 'Josefin Sans';color:#5A3D00}.bdgift span{font:600 13px 'DM Sans';color:#7A5200}
+/* 13-dic-2026: Guardar por tarjeta y Deshacer pequeño centrado */
+.cfg .cs-save{margin-top:14px}.cfg .cs-save .btn{margin-top:0}
+.cfg .cs-q{background:#FFF4E2;border:1px solid #EBCF9F;border-radius:14px;padding:12px 14px;font:500 13px/1.4 'DM Sans';color:#072E43}
+.cfg .cs-q b{font:700 14px 'Josefin Sans'}.cfg .cs-q ul{margin:6px 0 10px 18px;padding:0}.cfg .cs-q li{margin:3px 0}
+.cfg .cs-q .row2 .btn{margin:0}
+.cfg details.cs.dirty>summary .ct b:after{content:' · sin guardar';font:600 11px 'DM Sans';color:#B4553A}
+.cfg .cfg-undo{margin:18px 0 6px;text-align:center;font:500 12px/1.4 'DM Sans';color:#6A7C86}
+.cfg .cfg-undo span{display:inline-block;color:#0F4562;font-weight:700;text-decoration:underline;cursor:pointer}
+.cfg .cfg-undo small{display:block;font-size:11px}
 
 </style>
 </head><body>
@@ -4422,7 +4438,7 @@ var M77LOGO = {
     rl.hidden = !venc && !(ra && ra.n > 0);
     rl.innerHTML = line('<path d="M12 7v5l3 2"/><circle cx="12" cy="12" r="9"/>', '#FFD9C4', 13, 2.4) + (venc ? '<b>Tus sellos vencen:</b> ven antes del ' + fin.getDate() + ' de ' + MES[fin.getMonth()] + ' y se renuevan' :
       ra && ra.n > 0 ? '<b>Racha ' + ra.n + ' de ' + ra.of + '</b> · ven antes del ' + fdate(dia(ra.hasta)) : '');
-    renderRachaCard(s); renderCofre(s); renderMision(s); renderRankHome(s); renderVipChip(s); insNuevas();
+    renderRachaCard(s); renderCofre(s); renderMision(s); renderRankHome(s); renderVipChip(s); insNuevas(); bdayNueva();
     renderFin();
     var pz = $('.przc', s), P = S.prizes || [];
     if (!pz) { mc.insertAdjacentHTML('afterend', '<div class="c przc"></div>'); pz = $('.przc', s); }
@@ -4506,8 +4522,8 @@ var M77LOGO = {
       if (!r.ok) { closeOv(); return; }
       setTimeout(function () {
         var p = r.cofre || {}, ic = p.k === 'sello' ? '<b class="big">+' + (p.n || 1) + '</b><span>sello' + (p.n > 1 ? 's' : '') + '</span>' : p.k === 'desc' ? line(P_GIFT, '#DC795A', 54, 2) : '<b class="big">+' + p.n + '</b><span>ficha' + (p.n > 1 ? 's' : '') + '</span>';
-        var txt = p.k === 'sello' ? (p.n > 1 ? 'Se sumaron' : 'Se sumó') + ' a tu tarjeta.' : p.k === 'desc' ? 'Para tu próxima visita. Muestra el código en caja; vale ' + (p.dias || 15) + ' días.' : 'Úsalas en los juegos de la Sala.';
-        o.innerHTML = '<div class="dim" data-act="close"></div><div class="sheet sheet-in"><div class="grab"></div><div class="cofo done"><div class="prz">' + ic + '</div><h2>¡Ganaste ' + esc(p.k === 'desc' ? 'un descuento' : p.t) + '!</h2><p class="t">' + txt + '</p>' +
+        var txt = p.k === 'sello' ? (p.n > 1 ? 'Se sumaron' : 'Se sumó') + ' a tu tarjeta.' : p.k === 'desc' ? (p.min ? 'En tu próxima cuenta desde ' + money(p.min) + '. ' : 'Para tu próxima visita. ') + 'Muestra el código en caja; vale ' + (p.dias || 15) + ' días.' : 'Úsalas en los juegos de la Sala.';
+        o.innerHTML = '<div class="dim" data-act="close"></div><div class="sheet sheet-in"><div class="grab"></div><div class="cofo done"><div class="prz">' + ic + '</div><h2>¡Ganaste ' + esc(p.t || 'un premio') + '!</h2><p class="t">' + txt + '</p>' +
           (p.k === 'desc' && p.code ? '<div class="btn" data-act="prize-show" data-code="' + esc(p.code) + '" role="button" tabindex="0">Ver mi código</div>' : '') +
           ((S.cofres || []).length ? '<div class="btn" data-act="cofre-open" role="button" tabindex="0">Abrir el siguiente cofre</div>' : '') +
           '<div class="btn ghost" data-act="close" role="button" tabindex="0">Listo</div>' + kverHtml() + '</div></div>';
@@ -4607,6 +4623,19 @@ var M77LOGO = {
     sheet('ov-qr', '<div class="cofo insv">' + (nueva ? '<div class="burst"></div>' : '') + medal(b, 110) + '<h2>' + (nueva ? '¡Nueva medalla!' : esc(insNom(b))) + '</h2>' +
       '<p class="t">' + (nueva ? '<b>' + esc(insNom(b)) + '</b>. ' + (medF(b, b.lvl) ? 'Te regalamos <b>' + fTxt(medF(b, b.lvl)) + '</b>. ' : '') : '') + (b.tiers ? (b.lvl >= 3 ? '¡La tienes en oro! Lo más alto.' : b.lvl ? 'Siguiente: ' + TIER[b.lvl + 1] + '.' : 'Aún no la tienes.') : esc(b.d) + '. ' + (b.on ? '' : 'Aún no la tienes.') + ' Medalla ' + RAR[b.rar].toLowerCase() + '.' + (medF(b) && !nueva ? ' Da ' + fTxt(medF(b)) + '.' : '')) + '</p>' + tiers + prog +
       (b.on ? '<div class="btn" data-act="ins-share" data-id="' + b.id + '" role="button" tabindex="0">Compartir en mis historias</div>' : '') + '<div class="btn ghost" data-act="close" role="button" tabindex="0">Listo</div></div>');
+  }
+  // 13-dic-2026 (Fabricio): el día de su cumpleaños, al abrir la app se le abre una felicitación con su regalo (una vez al año)
+  function bdayNueva() {
+    var B = S.bday; if (!S.user || !B || !B.entregado || !B.anio || LOC.bdv === B.anio) return;
+    LOC.bdv = B.anio; save();
+    setTimeout(function () { if (!$('.ov:not([hidden])')) bdayVer(); }, 700);
+  }
+  function bdayVer() {
+    var B = S.bday || {}, nf = B.f || parseInt(S.cfg.bday, 10) || 10;
+    sheet('ov-qr', '<div class="cofo bdv"><div class="burst"></div><div class="bdcake">🎂</div><small>MUELLE 77 TE DESEA</small><h2>¡Feliz cumpleaños,<br>' + esc(primer(S.user.name)) + '!</h2>' +
+      '<div class="bdgift">' + line(P_PLUS, '#7A5200', 18, 3) + '<b>' + nf + ' fichas</b><span>de regalo</span></div>' +
+      '<p class="t">Ya están en tu app. Ven a celebrar con tus amigos y úsalas en la Sala de Juegos para ganar premios.</p>' +
+      '<div class="btn" data-act="bday-fichas" role="button" tabindex="0">Ver mis fichas</div><div class="btn ghost" data-act="close" role="button" tabindex="0">Gracias</div></div>');
   }
   // avisa cada medalla nueva o que sube de nivel (la primera vez solo guarda las que ya tenía)
   function insNuevas() {
@@ -5220,19 +5249,16 @@ var M77LOGO = {
     if (!e) { box.innerHTML = '<div class="c fs0"><p class="t">Muy pronto podrás ganar fichas publicando tu foto en el Muelle.</p></div>'; return; }
     var st = earnState(e), ia = !!(S.img && S.img.on), used = S.img && S.img.used, ig = esc(S.cfg.ig);
     function paso(n, on, ok, t, sub, extra) { return '<div class="fp' + (on ? ' on' : '') + (ok ? ' ok' : '') + '"><div class="nn">' + (ok ? line(P_CHECK, '#fff', 14, 3) : n) + '</div><div class="tx"><b>' + t + '</b><span>' + sub + '</span>' + (extra || '') + '</div></div>'; }
-    var h = '<div class="c fhero"><small>TU FOTO EN EL MUELLE</small><b>Publícala y te regalamos</b><div class="fgift"><span>' + line(P_PLUS, '#FFD9C4', 14, 3) + e.f + ' fichas</span><span>' + line(P_SPARK, '#FFD9C4', 14, 2.2) + 'Tu foto con IA</span></div><em>1 vez por semana</em></div>';
-    if (S.cfg.igAuto) { box.innerHTML = h + fotoAuto(e, st, paso, ia, used); return; }
+    var h = '<div class="c fhero"><small>TU FOTO EN EL MUELLE</small><b>Publícala y te regalamos</b><div class="fgift"><span>' + line(P_PLUS, '#FFD9C4', 14, 3) + e.f + ' fichas</span></div><em>1 vez por semana</em></div>';
+    if (S.cfg.igAuto) { box.innerHTML = ((S.ig || {}).ok ? '' : h) + fotoAuto(e, st, paso, ia, used); return; }
     h += '<div class="c fsteps">' +
       paso(1, !st, st === 'wait' || st === 'done', 'Tómate una foto en el Muelle', 'Tú solo, con tus amigos o con tu plato.') +
       paso(2, !st, st === 'wait' || st === 'done', 'Publícala etiquetando a ' + ig, 'En Instagram o Facebook, en tu historia o en tu perfil.', st ? '' : '<a class="flink" href="' + esc(igUrl()) + '" target="_blank" rel="noopener">Abrir ' + ig + ' en Instagram</a>') +
       paso(3, !st || st === 'wait', st === 'done', st === 'wait' ? 'Estamos revisando tu publicación' : st === 'done' ? 'El Muelle confirmó tu publicación' : 'Toca «Ya la publiqué»', st === 'wait' ? 'Te avisamos apenas la veamos. No tienes que hacer nada más.' : st === 'done' ? 'La próxima semana puedes volver a ganar.' : 'Escribes tu usuario una sola vez y el Muelle revisa tu etiqueta.') +
       '</div>';
     if (!st) h += '<div class="btn" data-act="earn" data-id="foto" data-aqui="1" role="button" tabindex="0">Ya la publiqué</div>';
-    if (st === 'done') {
-      h += '<div class="c fdone"><b>¡Ganaste ' + e.f + ' fichas esta semana!</b>' +
-        (!ia ? '<span>Tu foto de regalo con IA se activa muy pronto.</span>' : used ? '<span>Ya creaste tu foto de regalo de esta semana.</span><div class="btn ghost" data-act="img-open" role="button" tabindex="0">Ver mi foto de regalo</div>' :
-          '<span>Ahora elige una foto tuya y te la convertimos en una imagen de playa con IA.</span><div class="btn" data-act="img-open" role="button" tabindex="0">' + line(P_SPARK, '#fff', 16, 2.2) + ' Crear mi foto de regalo</div>') + '</div>';
-    }
+    // 13-dic-2026 (Fabricio): sin foto de regalo con IA; solo un mensaje corto cuando ya ganó
+    if (st === 'done') h += '<div class="c fdone"><b>¡Listo! Ganaste ' + e.f + ' fichas esta semana</b><span>La próxima semana puedes volver a ganar.</span></div>';
     box.innerHTML = h;
   }
   // abre la app de Instagram (no el navegador): en Android con un intent al paquete de Instagram, en iPhone con su esquema;
@@ -5250,6 +5276,12 @@ var M77LOGO = {
   // Instagram automático: el cliente conecta su cuenta una vez (código por mensaje directo) y la app ve sola su mención
   function fotoAuto(e, st, paso, ia, used) {
     var I = S.ig || {}, ig = '@' + esc(S.cfg.igUser || String(S.cfg.ig || 'muelle.77').replace(/^@/, ''));
+    // 13-dic-2026 (Fabricio): cuando ya nos mandó su código, los pasos desaparecen y queda una sola tarjeta corta
+    if (I.ok) {
+      return '<div class="c fcomp' + (st === 'done' ? ' ok' : '') + '"><b>' + (st === 'done' ? '¡Listo! Ganaste ' + e.f + ' fichas esta semana' : st === 'wait' ? 'Ya vimos tu publicación' : 'Publica una foto etiquetando a ' + ig) + '</b>' +
+        '<span>' + (st === 'done' ? 'La próxima semana puedes volver a ganar.' : st === 'wait' ? 'Un socio la está revisando. Las fichas te llegan apenas la apruebe.' : 'En tu historia la vemos sola. +' + e.f + ' fichas, una vez por semana.') + '</span>' +
+        (!st ? '<span class="flink" data-act="ig-open" role="button" tabindex="0">Copiar ' + ig + ' y abrir Instagram</span>' : '') + '</div>';
+    }
     var h = '<div class="c fsteps">' +
       paso(1, !I.ok, I.ok, I.ok ? 'Ya recibimos tu código: @' + esc(I.user) : 'Envíanos tu código (solo la primera vez)', I.ok ? 'Desde ahora vemos solos cuando nos etiquetas.' :
         I.cod ? 'Cópialo y mándalo por mensaje directo a ' + ig + '. Así sabremos que esa cuenta de Instagram es tuya:' : 'Te damos un código y nos lo mandas por mensaje directo a ' + ig + '. Solo la primera vez.',
@@ -5262,11 +5294,6 @@ var M77LOGO = {
     var cuS = String(S.cfg.igUser || S.cfg.ig || 'muelle.77').replace(/^@/, '');
     h += '<div class="c fsigue"><span>¿Aún no nos sigues? Síguenos para enterarte de promos y sellos dobles. Es opcional: las fichas te llegan igual.</span>' +
       '<span class="flink" data-act="pf-sigue" data-u="' + esc(cuS) + '" role="button" tabindex="0">Ver ' + ig + ' en Instagram</span></div>';
-    if (st === 'done') {
-      h += '<div class="c fdone"><b>¡Ganaste ' + e.f + ' fichas esta semana!</b>' +
-        (!ia ? '<span>Tu foto de regalo con IA se activa muy pronto.</span>' : used ? '<span>Ya creaste tu foto de regalo de esta semana.</span><div class="btn ghost" data-act="img-open" role="button" tabindex="0">Ver mi foto de regalo</div>' :
-          '<span>Ahora elige una foto tuya y te la convertimos en una imagen de playa con IA.</span><div class="btn" data-act="img-open" role="button" tabindex="0">' + line(P_SPARK, '#fff', 16, 2.2) + ' Crear mi foto de regalo</div>') + '</div>';
-    }
     return h;
   }
   function copiar(txt, ok) {
@@ -5475,8 +5502,9 @@ var M77LOGO = {
     var B = S.bday || {}, nf = B.f || parseInt(S.cfg.bday, 10) || 10, s = sec('cumple');
     $('#s-cumple .gift b').textContent = B.entregado ? '¡Ya recibiste tus ' + nf + ' fichas!' : 'Te regalamos ' + nf + ' fichas';
     var gs = $('#s-cumple .gift small'); if (gs) gs.textContent = 'Regalo de cumpleaños del Muelle 77';
-    var q = $('.qrw', s); if (q) q.innerHTML = '<ol style="margin:0"><li><span class="nn">1</span><span>Ven al Muelle esta semana' + (B.hasta ? ', hasta el ' + esc(B.hasta) : '') + '.</span></li><li><span class="nn">2</span><span>Suma sellos con tu factura, como siempre.</span></li><li><span class="nn">3</span><span>Tus <b>' + nf + ' fichas</b> llegan solas para jugar en la Sala.</span></li></ol>';
-    var vl = $('.val', s); if (vl) vl.textContent = 'Una vez al año · en la semana de tu cumpleaños';
+    // 13-dic-2026 (Fabricio): las fichas llegan solas el día del cumpleaños, sin tener que venir
+    var q = $('.qrw', s); if (q) q.innerHTML = '<ol style="margin:0"><li><span class="nn">1</span><span>Tus <b>' + nf + ' fichas</b> ' + (B.entregado ? 'ya están en tu app' : 'llegan solas el día de tu cumpleaños') + '.</span></li><li><span class="nn">2</span><span>Ven al Muelle con tus amigos y celébralo.</span></li><li><span class="nn">3</span><span>Úsalas en la Sala de Juegos y gana premios.</span></li></ol>';
+    var vl = $('.val', s); if (vl) vl.textContent = 'Una vez al año · regalo del Muelle 77';
   }
 
   /* ---------- Panel del local ---------- */
@@ -5926,7 +5954,7 @@ var M77LOGO = {
   var GED = [];
 
   // sorpresas del cofre (13-dic-2026): cada una con su interruptor; la de 1 ficha siempre queda prendida
-  var KED = [], KTIPO = [['fichas', 'Fichas'], ['sello', 'Sellos'], ['premio', 'Premio en caja']];
+  var KED = [], KTIPO = [['fichas', 'Fichas'], ['sello', 'Sellos'], ['premio', 'Premio en caja'], ['descuento', 'Descuento %']];
   function kedHtml() {
     var tot = KED.reduce(function (a, x) { return a + (x.on || x.fijo ? Math.max(0, +x.chance || 0) : 0); }, 0);
     return KED.map(function (x, i) {
@@ -5934,21 +5962,23 @@ var M77LOGO = {
       return '<div class="kit' + (on ? '' : ' off') + '"><div class="kh"><input class="field" id="k-n' + i + '" maxlength="40" placeholder="Nombre, ej. Postre gratis" value="' + esc(x.n || '') + '" aria-label="Nombre de la sorpresa ' + (i + 1) + '">' +
         (x.fijo ? '<span class="ksw on fx" title="Siempre prendida">Siempre</span>' : '<span class="ksw' + (on ? ' on' : '') + '" data-act="k-sw" data-i="' + i + '" role="switch" aria-checked="' + on + '" tabindex="0"><i></i></span>') + '</div>' +
         '<div class="row2" style="grid-template-columns:1.3fr 1fr;margin-top:6px"><div><label class="mini" for="k-t' + i + '">Tipo</label>' + (x.fijo ? '<input class="field" value="Fichas" disabled id="k-t' + i + '">' : '<select class="field" id="k-t' + i + '" data-k="tipo">' + KTIPO.map(function (t) { return '<option value="' + t[0] + '"' + (x.tipo === t[0] ? ' selected' : '') + '>' + t[1] + '</option>'; }).join('') + '</select>') + '</div>' +
-        (x.tipo === 'premio' ? '<div><label class="mini" for="k-c' + i + '">Te cuesta</label><div class="pre"><span>$</span><input class="field" id="k-c' + i + '" inputmode="decimal" value="' + (x.costo || 0) + '"></div></div>' : '<div><label class="mini" for="k-v' + i + '">Cuántos</label><input class="field" id="k-v' + i + '" inputmode="numeric" value="' + (x.v || 1) + '"></div>') + '</div>' +
+        (x.tipo === 'premio' ? '<div><label class="mini" for="k-c' + i + '">Te cuesta</label><div class="pre"><span>$</span><input class="field" id="k-c' + i + '" inputmode="decimal" value="' + (x.costo || 0) + '"></div></div>' : x.tipo === 'descuento' ? '<div><label class="mini" for="k-v' + i + '">Descuento (%)</label><input class="field" id="k-v' + i + '" inputmode="numeric" value="' + (+x.v >= 5 ? x.v : 10) + '"></div>' : '<div><label class="mini" for="k-v' + i + '">Cuántos</label><input class="field" id="k-v' + i + '" inputmode="numeric" value="' + (x.v || 1) + '"></div>') + '</div>' +
+        (x.tipo === 'descuento' ? '<div class="row2" style="margin-top:6px"><div><label class="mini" for="k-c' + i + '">Te cuesta (aprox.)</label><div class="pre"><span>$</span><input class="field" id="k-c' + i + '" inputmode="decimal" value="' + (x.costo === undefined || x.costo === '' ? 2 : x.costo) + '"></div></div><p class="hint" style="margin:0;align-self:end">Código para la próxima cuenta desde la factura mínima. Vale 15 días.</p></div>' : '') +
         '<div class="row2" style="margin-top:6px"><div><label class="mini" for="k-p' + i + '">Sale de cada 100</label><input class="field" id="k-p' + i + '" inputmode="numeric" value="' + (x.chance || 0) + '"></div><div><label class="mini" for="k-m' + i + '">Máximo al mes</label><input class="field" id="k-m' + i + '" inputmode="numeric" placeholder="Sin tope" value="' + (+x.max ? x.max : '') + '"' + (x.tipo === 'fichas' ? ' disabled' : '') + '></div></div>' +
         '<div class="kf"><span>' + (on ? 'Hoy sale ' + pct + ' de cada 100 cofres' : 'Apagada: no sale') + '</span>' + (x.fijo ? '' : '<span data-act="k-del" data-i="' + i + '" role="button" tabindex="0" class="kdel">Eliminar</span>') + '</div></div>';
     }).join('') + (KED.length < 8 ? '<div class="btn ghost" data-act="k-add" role="button" tabindex="0" style="margin-top:8px">+ Agregar sorpresa</div>' : '') +
       '<p class="hint" id="k-avg">' + kedAvg() + '</p>';
   }
   function kedAvg() {
-    var tot = 0, c = 0; KED.forEach(function (x) { if (!(x.on || x.fijo)) return; var w = Math.max(0, +x.chance || 0); tot += w; if (x.tipo === 'premio') c += w * (+String(x.costo).replace(',', '.') || 0); });
+    var tot = 0, c = 0; KED.forEach(function (x) { if (!(x.on || x.fijo)) return; var w = Math.max(0, +x.chance || 0); tot += w; if (x.tipo === 'premio' || x.tipo === 'descuento') c += w * (+String(x.costo).replace(',', '.') || 0); });
     return 'Cada cofre te cuesta en promedio <b>' + money(tot ? c / tot : 0) + '</b> (sin contar fichas y sellos). Las sorpresas con costo dejan de salir al llegar a su máximo, al tope del mes o al tope de Control de costos; entonces sale +1 ficha.';
   }
   function kedLeer() {
     function v(id) { var e = $('#' + id); return e ? (e.value || '').trim() : ''; }
     return KED.map(function (x, i) {
       var tipo = x.fijo ? 'fichas' : (v('k-t' + i) || x.tipo);
-      return Object.assign({}, x, { n: v('k-n' + i), tipo: tipo, v: tipo === 'premio' ? 1 : (+v('k-v' + i) || x.v || 1), costo: tipo === 'premio' ? (v('k-c' + i) || x.costo || 0) : 0, chance: v('k-p' + i), max: tipo === 'fichas' ? 0 : (+v('k-m' + i) || 0) });
+      var vv = tipo === 'premio' ? 1 : (+v('k-v' + i) || x.v || 1); if (tipo === 'descuento' && x.tipo !== 'descuento') vv = 10;
+      return Object.assign({}, x, { n: v('k-n' + i), tipo: tipo, v: vv, costo: tipo === 'premio' || tipo === 'descuento' ? (v('k-c' + i) || (tipo === 'descuento' && x.tipo !== 'descuento' ? 2 : x.costo) || 0) : 0, chance: v('k-p' + i), max: tipo === 'fichas' ? 0 : (+v('k-m' + i) || 0) });
     });
   }
   function kedRefresh() {
@@ -5965,10 +5995,10 @@ var M77LOGO = {
     var c = S.cfg, T = c.tiers && !Array.isArray(c.tiers) ? c.tiers : { paso: 15, max: 3 }, gOn = (c.games || []).filter(function (g) { return g.on; }).length;
     var kOn = (ko.items || []).filter(function (x) { return x.on || x.fijo; }).length;
     var G = {
-      sellos: ['🎟️', 'Sellos', (c.tiersOn ? '1 sello cada ' + money(T.paso) : '1 por factura') + ' · vencen a los ' + c.marea + ' días'],
+      sellos: ['🎟️', 'Sellos', (c.tiersOn ? '1 sello cada ' + money(T.paso) : '1 por factura') + ' · vencen a los ' + Math.max(1, Math.round((+c.marea || 180) / 30)) + ' meses sin venir'],
       racha: ['🔥', 'Racha', rc.on ? 'Encendida · ' + rc.n + ' visitas = +1 sello' : 'Apagada'],
       cofre: ['🎁', 'Cofre sorpresa', ko.on ? 'Encendido · ' + kOn + ' sorpresa' + (kOn === 1 ? '' : 's') + ' prendida' + (kOn === 1 ? '' : 's') : 'Apagado'],
-      ranking: ['🏆', 'Ranking del mes', (FF.rank || {}).on !== false ? 'Visible · premio: ' + ((FF.rank || {}).premio || '') : 'Oculto para los clientes'],
+      ranking: ['🏆', 'Ranking del mes', (FF.rank || {}).on !== false ? 'Visible · premio: ' + ((FF.rank || {}).tipo === 'fichas' ? ((+(FF.rank || {}).fichas || 10) + ' fichas') : ((FF.rank || {}).premio || '')) : 'Oculto para los clientes'],
       vip: ['👑', 'Club VIP', vi.on ? 'Encendido · ' + vi.niveles.map(function (x) { return x.n + ' ' + x.v; }).join(', ') : 'Apagado'],
       fichas: ['🪙', 'Fichas', 'Cuántas da cada acción y regalos'],
       juegos: ['🎯', 'Juegos y premios', gOn + ' juego' + (gOn === 1 ? '' : 's') + ' prendido' + (gOn === 1 ? '' : 's') + ' · ' + c.play.from + ' a ' + c.play.to],
@@ -5991,6 +6021,65 @@ var M77LOGO = {
       }
       if (cur) cur.appendChild(el);
     });
+    // 13-dic-2026 (Fabricio): cada tarjeta tiene su «Guardar», solo cuando cambió algo, con confirmación
+    Object.keys(made).forEach(function (k) {
+      var d = made[k];
+      $('.cb', d).insertAdjacentHTML('beforeend', '<div class="cs-save" hidden><div class="cs-q" hidden></div><div class="btn" data-act="cs-save" role="button" tabindex="0">Guardar cambios</div></div>');
+      d.addEventListener('toggle', function () { if (!d.open && cfgCambios(d).length) toast('Tienes cambios sin guardar en ' + $('.ct b', d).textContent + '.'); });
+    });
+    cfgTrack(box);
+  }
+  function cfgLabel(el, d) {
+    var id = el.id, lb = id && $('label[for="' + id + '"]', d);
+    if (lb) return lb.textContent.trim();
+    var row = el.closest('.lvrow'); if (row) { var t = row.querySelector('span,b'); if (t) return t.textContent.trim(); }
+    var prev = el.previousElementSibling; if (prev && prev.classList.contains('mini')) return prev.textContent.trim();
+    return $('.ct b', d).textContent;
+  }
+  function cfgSnap(d) {
+    var out = [], kit = {}, seen = {};
+    $$('input,select,textarea,.osw.pick', $('.cb', d)).forEach(function (el) {
+      if (el.type === 'hidden' || el.closest('.cs-save')) return;
+      var v = el.classList.contains('osw') ? $$('.on', el).map(function (x) { return x.textContent.trim(); }).join(', ') : (el.type === 'checkbox' ? (el.checked ? 'sí' : 'no') : String(el.value || '').trim());
+      var grp = el.closest('#c-kit') ? 'Sorpresas del cofre' : el.closest('#c-games') ? 'Juegos del local' : el.closest('#c-pd') ? 'Días de juegos' : '';
+      if (grp) { kit[grp] = (kit[grp] || '') + '|' + v; return; }
+      if (el.closest('.osw.pick') && !el.classList.contains('osw')) return;
+      var key = el.id || ('x' + out.length); if (seen[key]) return; seen[key] = 1;
+      out.push({ k: key, l: cfgLabel(el, d), v: v });
+    });
+    Object.keys(kit).forEach(function (g) { out.push({ k: g, l: g, v: kit[g], grp: 1 }); });
+    return out;
+  }
+  function cfgCambios(d) {
+    if (!d._ov) return [];
+    var A = {}; d._ov.forEach(function (x) { A[x.k] = x; });
+    var r = [];
+    cfgSnap(d).forEach(function (x) {
+      var o = A[x.k]; if (o && o.v === x.v) return;
+      if (x.grp) r.push(x.l + ': cambiaron'); else r.push(x.l + ': ' + (o ? (o.v || '—') : '—') + ' → ' + (x.v || '—'));
+    });
+    return r;
+  }
+  function cfgTrack(box) {
+    $$('details.cs', box).forEach(function (d) { d._ov = cfgSnap(d); });
+    function mark(e) {
+      var d = e.target.closest && e.target.closest('details.cs'); if (!d || e.target.closest('.cs-save')) return;
+      setTimeout(function () {
+        var ch = cfgCambios(d).length > 0, sv = $('.cs-save', d);
+        d.classList.toggle('dirty', ch); sv.hidden = !ch;
+        if (!ch) { $('.cs-q', d).hidden = true; $('[data-act="cs-save"]', d).hidden = false; }
+      }, 30);
+    }
+    ['input', 'change', 'click'].forEach(function (ev) { box.addEventListener(ev, mark); });
+  }
+  function csSave(btn) {
+    var d = btn.closest('details.cs'), ch = cfgCambios(d), q = $('.cs-q', d);
+    // se guarda todo junto: si otra tarjeta quedó con cambios sin guardar, también se muestran
+    $$('#ov-qr details.cs').forEach(function (o) { if (o !== d) cfgCambios(o).forEach(function (x) { ch.push($('.ct b', o).textContent + ' › ' + x); }); });
+    if (!ch.length) { $('.cs-save', d).hidden = true; return; }
+    q.innerHTML = '<b>¿Guardar estos cambios?</b><ul>' + ch.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' +
+      '<div class="row2"><div class="btn ghost" data-act="cs-no" role="button" tabindex="0">Cancelar</div><div class="btn" data-act="cs-ok" role="button" tabindex="0">Sí, guardar</div></div>';
+    q.hidden = false; btn.hidden = true;
   }
   function kedRedraw() { KED = kedLeer(); $('#c-kit').innerHTML = kedHtml(); }
   function openCfg() {
@@ -6281,6 +6370,10 @@ var M77LOGO = {
     if (act === 'recover') return openRecover();
     if (act === 'recover-go') return doRecover();
 
+    if (act === 'cs-save') return csSave(t);
+    
+    if (act === 'cs-no') { var dq = t.closest('details.cs'); $('.cs-q', dq).hidden = true; $('[data-act="cs-save"]', dq).hidden = false; return; }
+
     if (act === 'prizes') return openPrizes(+t.getAttribute('data-l'));
     if (act === 'pz-copy') return pzCopy();
     if (act === 'pz-save') return pzSave();
@@ -6304,6 +6397,8 @@ var M77LOGO = {
     if (act === 'pf-sigue') { var pu = t.getAttribute('data-u') || ''; return abrirIg('https://www.instagram.com/' + encodeURIComponent(pu) + '/', 'instagram://user?username=' + encodeURIComponent(pu)); }
     if (act === 'pf-see') return sheet('ov-qr', '<h2>Captura del cliente</h2><img src="' + esc(t.getAttribute('data-img')) + '" alt="" style="width:100%;border-radius:16px;margin-top:10px"><div class="btn ghost" data-act="close" role="button" tabindex="0">Cerrar</div>');
     if (act === 'play') return openPlay();
+
+    if (act === 'bday-fichas') { closeOv(); location.hash = '#fotos'; return; }
 
     if (act === 'vf') { VF = t.getAttribute('data-v'); return renderAdsVids(sec('panel')); }
     if (act === 'vstar') { var vs = (S.vids || []).filter(function (x) { return String(x.id) === t.getAttribute('data-id'); })[0]; if (!vs) return; vs.star = !vs.star; renderAdsVids(sec('panel'));  }
@@ -6524,7 +6619,7 @@ var M77LOGO = {
 </script>
 <script>if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(()=>{})}</script>
 <script>/* se actualiza sola: si publicamos una versión nueva, la carga al volver a la app (nunca con una hoja abierta o escribiendo) */
-window.M77BUILD='91ed654e4e5e';(function(){if(location.protocol==='file:')return;var busy=0;function libre(){var a=document.activeElement;return !document.querySelector('.ov:not([hidden])')&&!(a&&/INPUT|TEXTAREA|SELECT/.test(a.tagName))}
+window.M77BUILD='1953140cc703';(function(){if(location.protocol==='file:')return;var busy=0;function libre(){var a=document.activeElement;return !document.querySelector('.ov:not([hidden])')&&!(a&&/INPUT|TEXTAREA|SELECT/.test(a.tagName))}
 function chk(){if(busy||document.hidden)return;busy=1;fetch('version.json?x='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){busy=0;if(j&&j.v&&j.v!==window.M77BUILD&&libre()){var k='m77upd';try{if(sessionStorage.getItem(k)===j.v)return;sessionStorage.setItem(k,j.v)}catch(e){}location.replace(location.pathname+'?v='+j.v+location.hash)}}).catch(function(){busy=0})}
 document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()});setInterval(chk,180000);setTimeout(chk,8000)})();</script>
 </body></html>
